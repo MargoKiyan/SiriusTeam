@@ -31,7 +31,7 @@ git pull origin main
 
 ### 2. Встановлення Godot
 
-Завантажте **Godot Engine** з офіційного сайту:
+Завантажте **Godot Engine** з офіційного сайту або зі Steam:
 
 https://godotengine.org/download/
 
