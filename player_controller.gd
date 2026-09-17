@@ -18,7 +18,7 @@ class_name PlayerController
 
 #@onready var enemy_default: EnemyDefault = $EnemyDefault
 
-# Multiplayer-и лише для того щоб в Інспекторі було простіше налаштовувати
+# Multiplier-и лише для того щоб в Інспекторі було простіше налаштовувати
 var speed_multiplier = 10
 var target_speed = speed * speed_multiplier
 var acceleration_multiplier = 54
