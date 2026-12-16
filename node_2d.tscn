@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://db74immqu5wrp"]
+
+[sub_resource type="GDScript" id="GDScript_y32ns"]
+script/source = "extends Node2D
+
+var coins: int = 0
+"
+
+[node name="Node2D" type="Node2D" unique_id=1014197118]
+script = SubResource("GDScript_y32ns")

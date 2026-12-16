@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cwbuey3o4v4k"]
+
+[ext_resource type="Script" uid="uid://c82ubmnohaif5" path="res://scenes/objects/collectibles/coin.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dcpp43ug2hn6i" path="res://assets/trials/mechanisms.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="Hitbox"]
+size = Vector2(20, 16)
+
+[node name="Battery" type="Area2D" unique_id=670788219]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1")
+
+[node name="Cell" type="Sprite2D" parent="." unique_id=1561386605]
+texture = ExtResource("2")
+region_enabled = true
+region_rect = Rect2(105, 0, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1736786640]
+shape = SubResource("Hitbox")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,17 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PROSTHESIS · Chapter 01</title>
+<style>body{margin:4vw auto;max-width:1152px;background:#0c141d;color:#f6ddbb;font:17px system-ui;padding:0 12px}
+h1{font-size:clamp(23px,4vw,36px);letter-spacing:.04em;margin-bottom:8px}p{color:#92cfc7}
+select,button{background:#1b303a;color:inherit;border:1px solid #977a52;padding:11px;font:inherit}figure{position:relative;margin:16px 0;border:1px solid #a4774e}img{width:100%;display:block}
+#new{position:absolute;inset:0}input{width:100%;margin:0;accent-color:#eaa95b}nav{display:flex;gap:8px}select{flex:1}
+figure:after{content:"";position:absolute;left:var(--p);width:2px;top:0;bottom:0;background:#fbc274}footer{display:flex;justify-content:space-between}</style>
+<h1>PROSTHESIS · Кімнати глави 01</h1><p>Пересувайте повзунок, щоб порівняти той самий вхід до і після змін.</p><nav><button id="prev" aria-label="Попередня">←</button><select id="room" aria-label="Кімната"></select><button id="next" aria-label="Наступна">→</button></nav>
+<figure><img id="old" alt="Початковий стан"><img id="new" alt="Оновлений стан"></figure>
+<input id="split" type="range" min="0" max="100" value="50" aria-label="Межа порівняння"><footer><span>Після</span><span>До</span></footer>
+<script>const files=['01-area_1_lab.png', '02-area_2.png', '03-calibration.png', '04-load_frame.png', '05-test_bay.png', '06-area_3.png', '07-lift_well.png', '08-counterweight.png', '09-bus_bars.png', '10-windbreak.png', '11-west_truss.png', '12-skybridge.png', '13-gale_deck.png', '14-sorting_floor.png', '15-switchyard.png', '16-press_line.png', '17-rolling_mill.png', '18-signal_vault.png', '19-watch_room.png', '20-return_loop.png', '21-crown_channel.png', '22-uplink.png'];
+const choice=document.querySelector("select"),slider=document.querySelector("input"),current=document.getElementById("new");
+files.forEach(n=>choice.add(new Option(n.slice(0,-4).replaceAll("_"," "),n)));
+function show(){document.getElementById("old").src="before/"+choice.value;current.src="after/"+choice.value;}
+function splitAt(){current.style.clipPath="inset(0 "+(100-slider.value)+"% 0 0)";document.querySelector("figure").style.setProperty("--p",slider.value+"%");}
+choice.onchange=show;slider.oninput=splitAt;
+function move(k){choice.selectedIndex=(choice.selectedIndex+k+files.length)%files.length;show()}
+document.querySelector("#next").onclick=()=>move(1);document.querySelector("#prev").onclick=()=>move(-1);show();splitAt();</script></html>

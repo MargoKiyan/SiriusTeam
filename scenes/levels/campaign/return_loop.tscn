@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://djcxd8lxbbe0j"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/return_loop_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=942119919]
+script = ExtResource("room")
+title = "5 / RETURN LOOP"
+lesson = "Climb the brass wall. Transfer to the far ring before dashing to the receiver."
+line = "Morgan: The return line is intact. One more switch."
+theme_id = 4
+bounds = Rect2(0, -208, 804, 524)
+kill_y = 254
+decks = Array[Rect2]([Rect2(0, 158, 159, 36), Rect2(192, 141, 54, 30), Rect2(244, 67, 16, 133), Rect2(260, 67, 107, 32), Rect2(619, 90, 185, 39)])
+return_shelves = Array[Rect2]([Rect2(384, 157, 63, 8), Rect2(506, 174, 58, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(291, 67)])
+anchors = Array[Vector2]([Vector2(441, -43), Vector2(548, -42)])
+door_at = Vector2(748, 90)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=836290228]
+position = Vector2(44, 149)
+
+[node name="Player" parent="." unique_id=686939176 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(44, 149)
+fall_limit_y = 404

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cdvsbtkcvat32"]
+
+[ext_resource type="Texture2D" uid="uid://dmitolofim4pl" path="res://assets/campaign/architecture/service_board.png" id="board"]
+[ext_resource type="Texture2D" uid="uid://br4aa3t64n00r" path="res://assets/campaign/architecture/load_jig.png" id="jig"]
+[ext_resource type="PackedScene" path="res://scenes/levels/world_1/office/ceiling_fixture.tscn" id="lamp"]
+[ext_resource type="Texture2D" uid="uid://dueshabeppv8e" path="res://assets/campaign/architecture/load_frame_wall.png" id="wall"]
+
+[node name="LoadFrameDressing" type="Node2D" unique_id=24363705]
+z_index = -5
+texture_filter = 1
+
+[node name="SheetMetalWall" type="Sprite2D" parent="." unique_id=381850871]
+position = Vector2(0, -138)
+texture = ExtResource("wall")
+centered = false
+
+[node name="ToolBoard" type="Sprite2D" parent="." unique_id=1220874675]
+position = Vector2(23, 54)
+texture = ExtResource("board")
+centered = false
+
+[node name="HydraulicJig" type="Sprite2D" parent="." unique_id=2015202280]
+position = Vector2(217, -72)
+texture = ExtResource("jig")
+centered = false
+
+[node name="ReceivingGauge" type="Sprite2D" parent="." unique_id=1914770951]
+position = Vector2(521, -7)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("board")
+centered = false
+
+[node name="ExitToolRack" type="Sprite2D" parent="." unique_id=2096346937]
+position = Vector2(711, 26)
+texture = ExtResource("board")
+centered = false
+
+[node name="WorkLight" parent="." unique_id=1150737052 instance=ExtResource("lamp")]
+position = Vector2(89, -106)
+
+[node name="DockLight" parent="." unique_id=652925306 instance=ExtResource("lamp")]
+position = Vector2(573, -106)
+
+[node name="RailUnderJig" type="Polygon2D" parent="." unique_id=751643048]
+color = Color(0.29, 0.2, 0.19, 1)
+polygon = PackedVector2Array(283, 149, 305, 149, 305, 312, 282, 312)

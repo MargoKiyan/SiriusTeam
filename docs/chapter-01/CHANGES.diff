@@ -1,0 +1,2469 @@
+--- /dev/null
++++ b/assets/chapter/arch.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://pfd0ixp8ts3g"
++path="res://.godot/imported/arch.png-d44482a53d4f5090353ee7b90fe46693.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/arch.png"
++dest_files=["res://.godot/imported/arch.png-d44482a53d4f5090353ee7b90fe46693.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/brick.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://br3vfxcovyrly"
++path="res://.godot/imported/brick.png-0b6e36e75926ba0151467472bc728dbc.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/brick.png"
++dest_files=["res://.godot/imported/brick.png-0b6e36e75926ba0151467472bc728dbc.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/bridge.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://b6coxxtec2avs"
++path="res://.godot/imported/bridge.png-1b2a91821cee1ca1e42808840ea8898c.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/bridge.png"
++dest_files=["res://.godot/imported/bridge.png-1b2a91821cee1ca1e42808840ea8898c.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/clock.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://yebjpg108ajv"
++path="res://.godot/imported/clock.png-93ca279e8adda50026c24b8c0a3d2889.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/clock.png"
++dest_files=["res://.godot/imported/clock.png-93ca279e8adda50026c24b8c0a3d2889.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/crest.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://bconsorayutqv"
++path="res://.godot/imported/crest.png-db42b47196346123f6ef97e3bd7e5239.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/crest.png"
++dest_files=["res://.godot/imported/crest.png-db42b47196346123f6ef97e3bd7e5239.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/director.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://b567s5lwlvtn4"
++path="res://.godot/imported/director.png-a5d39b7a00492a4b03032964945988d6.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/director.png"
++dest_files=["res://.godot/imported/director.png-a5d39b7a00492a4b03032964945988d6.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/door.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://dl374mrld6fcx"
++path="res://.godot/imported/door.png-fba9c11c9624e22b3f6b4fd0f7ec3b7a.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/door.png"
++dest_files=["res://.godot/imported/door.png-fba9c11c9624e22b3f6b4fd0f7ec3b7a.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/gauge.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://b31mvegaosfli"
++path="res://.godot/imported/gauge.png-27b6cb950eb5a96acce29f3fe42e1ca0.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/gauge.png"
++dest_files=["res://.godot/imported/gauge.png-27b6cb950eb5a96acce29f3fe42e1ca0.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/hall.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://b7ies8vf2piag"
++path="res://.godot/imported/hall.png-78551fd20ce6a4d6286f45ef8aadaf73.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/hall.png"
++dest_files=["res://.godot/imported/hall.png-78551fd20ce6a4d6286f45ef8aadaf73.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/lamp.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://dcf35uutu4kt7"
++path="res://.godot/imported/lamp.png-6932b24ee391034d273ca779deaa916b.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/lamp.png"
++dest_files=["res://.godot/imported/lamp.png-6932b24ee391034d273ca779deaa916b.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/lantern.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://ct0e8f177hq45"
++path="res://.godot/imported/lantern.png-7522bd00979fb921414d26295d1a3265.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/lantern.png"
++dest_files=["res://.godot/imported/lantern.png-7522bd00979fb921414d26295d1a3265.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/valve.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://iyx8k2ovvktq"
++path="res://.godot/imported/valve.png-6a2f7ed83f10a6d0a1d110296759fe8d.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/valve.png"
++dest_files=["res://.godot/imported/valve.png-6a2f7ed83f10a6d0a1d110296759fe8d.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/vista.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://civmpmxpgc6sp"
++path="res://.godot/imported/vista.png-59a2fb807ed3bea8182646ca3c18cfb0.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/vista.png"
++dest_files=["res://.godot/imported/vista.png-59a2fb807ed3bea8182646ca3c18cfb0.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- /dev/null
++++ b/assets/chapter/window.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://b5bq30ysrvmi0"
++path="res://.godot/imported/window.png-78556c9a3f62df585c7507c0e2d8cee8.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/chapter/window.png"
++dest_files=["res://.godot/imported/window.png-78556c9a3f62df585c7507c0e2d8cee8.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- a/autoload/global.gd
++++ b/autoload/global.gd
+@@ -8,6 +8,8 @@
+ var energy_cells: int = 0
+ var current_level: int = 1
+ var is_game_started: bool = false
++var reduced_shake := false
++var reduced_flash := false
+ var is_paused: bool = false
+ 
+ var able_charge: bool = false
+--- a/autoload/save_manager.gd
++++ b/autoload/save_manager.gd
+@@ -39,6 +39,11 @@
+ 		data.spawn_id = "PlayerSpawn"
+ 	if not data.is_empty() and data.current_level == "power_shaft" and data.next_scene == SHAFT_PATH and data.story_progress.get("power_shaft_cleared", false):
+ 		data.next_scene = "res://scenes/levels/campaign/windbreak.tscn"
++	# The former end of the vertical slice now leads into the house.
++	if data.get("current_level") == "uplink" and data.next_scene.ends_with("/uplink.tscn") and data.story_progress.get("campaign_complete",false):
++		data.story_progress.erase("campaign_complete")
++		data.next_scene = "res://scenes/levels/house/vestibule.tscn"
++		data.unlocked_abilities = preload("res://scenes/game/campaign.gd").modules(data.next_scene)
+ 	return data
+ 
+ func _read_slot(path: String) -> Dictionary:
+--- a/scenes/entities/player/follow_camera.gd
++++ b/scenes/entities/player/follow_camera.gd
+@@ -27,6 +27,7 @@
+ var recoil: Tween
+ 
+ func impact() -> void:
++	if Global.reduced_shake: return
+ 	if recoil:
+ 		recoil.kill()
+ 	offset = Vector2(-1, 1)
+--- a/scenes/entities/player/grapple.gd
++++ b/scenes/entities/player/grapple.gd
+@@ -116,7 +116,9 @@
+ 			var drawn_origin := tick_origin.lerp(global_position, Engine.get_physics_interpolation_fraction())
+ 			end = to_local(anchor.global_position + global_position - drawn_origin)
+ 		draw_line(port, end, Color("131e24"), 3.0)
+-		draw_line(port, end, Color("f9edb7") if catch_flash > 0.0 else Color("a8d7b8"), 1.0)
++		draw_line(port, end, Color("f9edb7") if catch_flash > 0.0 and not Global.reduced_flash else Color("a8d7b8"), 1.0)
++		var thread := port.lerp(end,clampf(1.0-catch_flash/0.16,0,1))
++		draw_circle(thread,1.8,Color("d4a669"))
+ 		if catch_flash > 0.0:
+ 			draw_arc(end, 7.0 + (0.16 - catch_flash) * 31.0, 0.0, TAU, 12,
+ 				Color(1.0, 0.88, 0.62, catch_flash / 0.16), 1.0)
+--- a/scenes/entities/player/player.gd
++++ b/scenes/entities/player/player.gd
+@@ -63,6 +63,11 @@
+ var lift_momentum := Vector2.ZERO
+ var buffered_dash_aim := Vector2.ZERO
+ var grapple_buffer := 0.0
++var pulse_enabled := false
++var pulse_cooldown := 0.0
++var firing := false
++var hurt_time := 0.0
++var defeated := false
+ var is_attacking := false
+ var attack_timer := 0.0
+ @export_range(0.3, 0.8, 0.01) var attack_duration := 0.48
+@@ -180,6 +185,10 @@
+ 		dash_buffer = DASH_BUFFER_TIME
+ 		charge_dash(buffered_dash_aim)
+ 
++	if pulse_enabled and event.is_action_pressed("pulse") and not event.is_echo() and pulse_cooldown <= 0 and not is_dashing:
++		start_attack()
++		firing = true
++		pulse_cooldown = 0.86
+ 	if event.is_action_pressed("attack_left"):
+ 		start_attack(&"attack_left")
+ 
+@@ -264,6 +273,13 @@
+ 	var hit_start = 0.06 if attack_animation == &"attack_left" else 0.24
+ 	var hit_end = 0.24 if attack_animation == &"attack_left" else 0.42
+ 	var duration_scale := attack_duration / 0.48
++	if firing:
++		if previous_time < 0.08 and attack_timer >= 0.08:
++			get_parent().fire(global_position + Vector2(0,-10),Vector2(attack_direction,0),true)
++		if attack_timer >= 0.32:
++			firing = false
++			is_attacking = false
++		return
+ 	if attack_timer >= hit_start * duration_scale and previous_time < hit_end * duration_scale:
+ 		var origin := global_position + Vector2(0, -8)
+ 		var query = PhysicsShapeQueryParameters2D.new()
+@@ -297,6 +313,8 @@
+ 	wall_jump_lock = maxf(0.0, wall_jump_lock - delta)
+ 	dash_recovery = maxf(0.0, dash_recovery - delta)
+ 	_sample_lift(grounded, delta)
++	pulse_cooldown = maxf(0,pulse_cooldown-delta)
++	hurt_time = maxf(0,hurt_time-delta)
+ 	update_attack(delta)
+ 	direction = 0.0 if is_attacking else get_horizontal_input()
+ 	if direction != 0.0:
+@@ -510,6 +528,10 @@
+ 
+ 
+ func reset_at(point: Vector2) -> void:
++	pulse_cooldown = 0
++	hurt_time = 0
++	firing = false
++	defeated = false
+ 	global_position = point
+ 	reset_physics_interpolation()
+ 	velocity = Vector2.ZERO
+--- a/scenes/entities/player/player_animator.gd
++++ b/scenes/entities/player/player_animator.gd
+@@ -79,7 +79,7 @@
+ 	if next_animation == &"wall_climb":
+ 		animation_player.speed_scale = -signf(player_controller.velocity.y) if absf(player_controller.velocity.y) > 0.1 else 0.0
+ 	elif player_controller.is_attacking:
+-		animation_player.speed_scale = animation_player.get_animation(next_animation).length / player_controller.attack_duration
++		animation_player.speed_scale = animation_player.get_animation(next_animation).length / (0.32 if player_controller.firing else player_controller.attack_duration)
+ 	elif next_animation == &"dash":
+ 		animation_player.speed_scale = animation_player.get_animation(&"dash").length / player_controller.dash_duration
+ 	else:
+@@ -99,6 +99,28 @@
+ 	if not touching_wall:
+ 		climb_position = 0.0
+ 	_update_motion_pose(delta)
++	if player_controller.interaction_hold > 0.0:
++		# A brief lean into the desk. Keep the planted foot fixed.
++		var turn := -1.0 if sprite.flip_h else 1.0
++		var amount := sin(PI*clampf(player_controller.interaction_hold/0.23,0,1))
++		sprite.rotation = turn*0.12*amount
++		sprite.position.x += turn*roundf(2.5*amount)
++	else:
++		sprite.rotation = 0.0
++	if player_controller.firing:
++		sprite.position.x -= signf(player_controller.attack_direction) * maxf(0,2-absf(player_controller.attack_timer-0.1)*24)
++	modulate = Color("ebaa92") if player_controller.hurt_time > 0.55 and not Global.reduced_flash else Color.WHITE
++	if player_controller.hurt_time > 0.68 and not player_controller.is_dashing and not player_controller.is_attacking:
++		pose.visible = true
++		sprite.hide()
++		pose.position = base_sprite_position
++		pose.frame = 12 if player_controller.hurt_time>0.76 else 13
++		pose.flip_h = sprite.flip_h
++	if player_controller.defeated:
++		pose.visible = true
++		sprite.hide()
++		pose.frame = 16
++		pose.position = base_sprite_position
+ 
+ func _update_motion_pose(delta: float) -> void:
+ 	landing_time = maxf(0.0, landing_time - delta)
+--- a/scenes/game/campaign.gd
++++ b/scenes/game/campaign.gd
+@@ -4,13 +4,14 @@
+ const WORKSHOP := "res://scenes/levels/world_1/area_2.tscn"
+ const SHAFT := "res://scenes/levels/world_1/area_3.tscn"
+ const ROUTES := "res://scenes/levels/campaign/"
++const HOUSE := "res://scenes/levels/house/"
+ const TITLES := ["Prototype Workshop", "Power Shaft", "Outer Works", "Production Block", "The Last Relay"]
+ const CHAPTERS := [
+ 	[OFFICE, WORKSHOP, ROUTES + "calibration.tscn", ROUTES + "load_frame.tscn", ROUTES + "test_bay.tscn"],
+ 	[SHAFT, ROUTES + "lift_well.tscn", ROUTES + "counterweight.tscn", ROUTES + "bus_bars.tscn"],
+ 	[ROUTES + "windbreak.tscn", ROUTES + "west_truss.tscn", ROUTES + "skybridge.tscn", ROUTES + "gale_deck.tscn"],
+ 	[ROUTES + "sorting_floor.tscn", ROUTES + "switchyard.tscn", ROUTES + "press_line.tscn", ROUTES + "rolling_mill.tscn"],
+-	[ROUTES + "signal_vault.tscn", ROUTES + "watch_room.tscn", ROUTES + "return_loop.tscn", ROUTES + "crown_channel.tscn", ROUTES + "uplink.tscn"],
++	[ROUTES + "signal_vault.tscn", ROUTES + "watch_room.tscn", ROUTES + "return_loop.tscn", ROUTES + "crown_channel.tscn", ROUTES + "uplink.tscn", HOUSE + "vestibule.tscn", HOUSE + "archive.tscn", HOUSE + "study.tscn"],
+ ]
+ 
+ # The shaft lends a tether. The next room starts with Morgan's fitted reel.
+@@ -20,6 +21,7 @@
+ 	var result := ["run", "jump", "dash", "climb", "attack", "dash_strike"]
+ 	if chapter_of(path) >= 2 and path != SHAFT:
+ 		result.append("grapple")
++	if path.begins_with(HOUSE): result.append("pulse")
+ 	return result
+ 
+ static func chapter_of(path: String) -> int:
+--- a/scenes/game/main_game.gd
++++ b/scenes/game/main_game.gd
+@@ -40,6 +40,8 @@
+ 			hero.tether_borrowed = level_path == CAMPAIGN.SHAFT
+ 			hero.tether_enabled = hero.tether_borrowed or "grapple" in CAMPAIGN.modules(level_path)
+ 		level_holder.add_child(level)
++		if CAMPAIGN.chapter_of(level_path) and not level_path.contains("/house/"):
++			level.add_child(preload("res://scenes/levels/campaign/city_detail.gd").new())
+ 
+ func _clear_current_level() -> void:
+ 	for child in level_holder.get_children():
+--- a/scenes/game/soundscape.gd
++++ b/scenes/game/soundscape.gd
+@@ -24,6 +24,9 @@
+ 		AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(channel), settings.get_value("sound", channel, MIX[channel]))
+ 	if DisplayServer.get_name() == "headless":
+ 		return
++	var limiter := AudioEffectLimiter.new()
++	limiter.ceiling_db = -1.5
++	AudioServer.add_bus_effect(0,limiter)
+ 	for i in 8:
+ 		var voice := AudioStreamPlayer.new()
+ 		add_child(voice)
+@@ -32,6 +35,7 @@
+ 	rhythm = _loop(preload("res://assets/audio/flywheel.wav"), -60)
+ 
+ func shutdown() -> void:
++	if not get_child_count(): return
+ 	if rhythm_tween:
+ 		rhythm_tween.kill()
+ 	voices.clear()
+@@ -80,3 +84,16 @@
+ 			voice.pitch_scale = pitch
+ 			voice.play()
+ 			return
++
++func spatial(at: Node2D, id: String, pitch: float) -> void:
++	if voices.is_empty(): return
++	var voice := AudioStreamPlayer2D.new()
++	voice.stream = CUES[id]
++	voice.bus = "SFX"
++	voice.volume_db = -6
++	voice.max_distance = 880
++	voice.pitch_scale = pitch
++	at.get_parent().add_child(voice)
++	voice.global_position = at.global_position
++	voice.finished.connect(voice.queue_free)
++	voice.play()
+--- /dev/null
++++ b/scenes/levels/campaign/city_detail.gd
+@@ -0,0 +1,98 @@
++extends Node2D
++## Focal wall panel, secondary fixtures and a separate drifting foreground.
++const FEATURES := {
++	"area_1_lab": ["gauge", -113, -58, 18],
++	"area_2": ["arch", 52, -110, 50],
++	"calibration": ["valve", 246, -119, 62],
++	"load_frame": ["arch", 98, -104, 57],
++	"test_bay": ["clock", 193, -125, 172],
++	"area_3": ["gauge", 153, -111, 73],
++	"lift_well": ["window", 36, -106, 34],
++	"counterweight": ["crest", 243, -116, 37],
++	"bus_bars": ["bridge", 130, -110, 118],
++	"windbreak": ["lamp", 45, -41, 20],
++	"west_truss": ["arch", 260, -88, 85],
++	"skybridge": ["lamp", 89, -53, 26],
++	"gale_deck": ["crest", 18, -141, 38],
++	"sorting_floor": ["hall", 123, -97, 150],
++	"switchyard": ["gauge", 182, -92, 83],
++	"press_line": ["valve", 219, -86, 74],
++	"rolling_mill": ["window", 53, -100, 38],
++	"signal_vault": ["arch", 95, -94, 76],
++	"watch_room": ["vista", 149, -102, 188],
++	"return_loop": ["clock", 166, -112, 221],
++	"crown_channel": ["crest", 151, -102, 43],
++	"uplink": ["bridge", 94, -103, 163],
++}
++var wind := false
++var clock := 0.0
++var origin: Vector2
++var glow: GradientTexture2D
++var dust: Node2D
++
++func _ready() -> void:
++	var room = get_parent()
++	var key: String = room.scene_file_path.get_file().get_basename()
++	var f: Array = FEATURES[key]
++	origin = room.get_node("PlayerSpawn").position + Vector2(0,8)
++	z_index = -3
++	wind = key in ["windbreak","west_truss","skybridge","gale_deck"]
++	glow = GradientTexture2D.new()
++	glow.fill = GradientTexture2D.FILL_RADIAL
++	glow.fill_from = Vector2(0.5,0.5)
++	glow.fill_to = Vector2(1,0.5)
++	glow.gradient = Gradient.new()
++	glow.gradient.colors = PackedColorArray([Color("ffb45582"),Color("fa834000")])
++	var point := origin + Vector2(f[1],f[2])
++	_fixture(f[0],point,f[3])
++	if "decks" in room:
++		for i in room.decks.size():
++			var deck: Rect2 = room.decks[i]
++			if i > 0 and i % 2 == 0:
++				var pos := deck.position + Vector2(deck.size.x * 0.68,-48)
++				if point.distance_to(pos) > 125:
++					_fixture("lamp" if wind else ["window","valve","crest","arch","gauge"][room.theme_id],pos,24 if wind else 36)
++			# Brass rivets and a chain below the deck, never above the walk line.
++			for j in range(12,int(deck.size.x)-10,25):
++				_image(load("res://assets/chapter/brick.png"),deck.position + Vector2(j,deck.size.y+6),25,Color("717383"))
++	dust = Node2D.new()
++	dust.z_index = 5
++	add_child(dust)
++	dust.draw.connect(_motes)
++
++func _fixture(kind: String, point: Vector2, width: float) -> void:
++	var tex := load("res://assets/chapter/"+kind+".png") as Texture2D
++	var size := Vector2(width,width*tex.get_height()/tex.get_width())
++	if kind != "lamp":
++		_image(load("res://assets/chapter/brick.png"),point,width+6,Color("534353")).scale.y = (size.y+6)/46
++	_image(tex,point,width,Color("bbb2bd"))
++	_image(glow,point-Vector2(0,size.y*0.28),maxf(105,width),Color.WHITE)
++
++func _image(tex: Texture2D, point: Vector2, width: float, color: Color) -> Sprite2D:
++	var sprite := Sprite2D.new()
++	sprite.texture = tex
++	sprite.position = point.round()
++	sprite.scale = Vector2.ONE * width / tex.get_width()
++	sprite.modulate = color
++	add_child(sprite)
++	return sprite
++
++func _process(delta: float) -> void:
++	clock += delta
++	dust.queue_redraw()
++
++func _motes() -> void:
++	var center := get_viewport().get_camera_2d().get_screen_center_position()
++	for i in 42:
++		var drift := Vector2(-60,98) if wind else Vector2(4+i%6,-7-i%4)
++		var point := (Vector2(i*149,i*i*47)+drift*clock-center*1.12).posmodv(Vector2(640,380))+center-Vector2(320,190)
++		dust.draw_line(point,point+drift.normalized()*(7 if wind else 1.4),Color("a7dbef45") if wind else Color("ffc68662"))
++	if wind:
++		for band in 2:
++			var drift := fposmod(clock*12+band*350,710)-355
++			dust.draw_line(center+Vector2(drift,65+band*14),center+Vector2(drift+225,58+band*14),Color("badfed0a"),15)
++		return
++	if get_parent().scene_file_path.ends_with("area_1_lab.tscn"): return
++	for i in 4:
++		var t := fposmod(clock*0.44+i*0.25,1.0)
++		dust.draw_circle(origin+Vector2(77+sin(t*5)*5,6-54*t),3+8*t,Color(0.74,0.91,0.98,0.09*(1.0-t)))
+--- /dev/null
++++ b/scenes/levels/campaign/city_detail.gd.uid
+@@ -0,0 +1 @@
++uid://c1l6jjl5bxhl4
+--- a/scenes/levels/campaign/load_frame.tscn
++++ b/scenes/levels/campaign/load_frame.tscn
+@@ -12,7 +12,7 @@
+ Rect2(170, 30, 102, 138): "Hold [{up}] against the brass ladder. Settle on its cap before taking the trench.",
+ Rect2(279, -27, 93, 98): "Run to the white end line. Jump first, then dash [{dash}] over the pit."
+ })
+-line = "The bench is holding. Put the joint under load."
++line = "Assistant: The board saw you walk. Now they want to see what the joint can lift."
+ bounds = Rect2(0, -138, 862, 478)
+ kill_y = 248
+ decks = Array[Rect2]([Rect2(0, 153, 132, 35), Rect2(170, 138, 79, 34), Rect2(249, 55, 20, 121), Rect2(269, 55, 92, 33), Rect2(548, 83, 73, 34), Rect2(686, 135, 176, 36)])
+--- a/scenes/levels/campaign/rolling_mill.tscn
++++ b/scenes/levels/campaign/rolling_mill.tscn
+@@ -13,7 +13,7 @@
+ Rect2(308, 78, 102, 86): "The second press is out of phase. Stop at the lamp and read it separately.",
+ Rect2(572, 48, 93, 86): "The carrier takes the lower line to the last deck. A held jump clears the gap."
+ })
+-line = "Wait for the ram to clear the yellow witness marks."
++line = "Morgan: They stripped the safety stops off my joints. Who ordered this?"
+ theme_id = 3
+ bounds = Rect2(0, -140, 887, 499)
+ kill_y = 246
+--- a/scenes/levels/campaign/route_room.gd
++++ b/scenes/levels/campaign/route_room.gd
+@@ -155,12 +155,14 @@
+ 			layer.modulate = Color(0.65, 0.76, 0.88, 0.58)
+ 	var skyline := Parallax2D.new()
+ 	skyline.name = "DistantDistrict"
+-	skyline.scroll_scale = Vector2(0.18, 0.12)
++	var sector := ["windbreak","west_truss","skybridge","gale_deck"].find(scene_file_path.get_file().get_basename())
++	skyline.scroll_scale = Vector2(0.14 + sector * 0.035, 0.12)
+ 	dressing.add_child(skyline)
+ 	dressing.move_child(skyline, dressing.get_node("Dusk").get_index() + 1)
+ 	var city := Sprite2D.new()
+ 	city.texture = preload("res://assets/campaign/city_dusk.png")
+-	city.modulate = Color(0.77, 0.78, 0.88, 0.88)
++	city.modulate = [Color("c4c7e1df"),Color("eabca5df"),Color("97c3d6e0"),Color("ba9bbfee")][sector]
++	city.flip_h = sector in [1,3]
+ 	skyline.add_child(city)
+ 	get_viewport().size_changed.connect(_fit_skyline.bind(city, skyline))
+ 	_fit_skyline(city, skyline)
+@@ -406,7 +408,7 @@
+ 	scenery.queue_redraw()
+ 	IMPACT.burst(self, relay_at - Vector2(0, 24), Color("f4d995"), 1.3)
+ 	_cue(RELAY_SIGNAL)
+-	_show("The beacon answers. The convoy lights are coming on.", 3.0)
++	_show("Assistant: The relay traced the orders to the Director's house. I'm opening the gate.", 3.0)
+ 
+ func _fail(body: Node2D, reason: String) -> void:
+ 	if body != player or returning or changing_room:
+@@ -418,7 +420,7 @@
+ 	_show(reason, 0.5)
+ 	IMPACT.burst(self, player.global_position, Color("f79668"))
+ 	_cue(TRIP)
+-	return_fade.color = Color(0.20, 0.067, 0.063, 0.30)
++	return_fade.color = Color.TRANSPARENT if Global.reduced_flash else Color(0.20, 0.067, 0.063, 0.30)
+ 	if respawn_tween:
+ 		respawn_tween.kill()
+ 	respawn_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+--- a/scenes/levels/campaign/uplink.tscn
++++ b/scenes/levels/campaign/uplink.tscn
+@@ -20,7 +20,7 @@
+ chargers = Array[Vector2]([Vector2(529, 31), Vector2(738, 54)])
+ pulses = Array[Vector3]([Vector3(246, 123, 28)])
+ door_at = Vector2(1154, 85)
+-exit_label = "Return to the convoy"
++exit_label = "Enter the syndicate house"
+ signal_tower = true
+ relay_at = Vector2(1107, 85)
+ 
+--- /dev/null
++++ b/scenes/levels/house/archive.tscn
+@@ -0,0 +1,16 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://scenes/levels/house/house.gd" id="1"]
++[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="2"]
++
++[node name="Archive" type="Node2D"]
++script = ExtResource("1")
++encounter = 1
++
++[node name="PlayerSpawn" type="Marker2D" parent="."]
++position = Vector2(63, 144)
++
++[node name="Player" parent="." instance=ExtResource("2")]
++z_index = 3
++position = Vector2(63, 144)
++fall_limit_y = 360
+--- /dev/null
++++ b/scenes/levels/house/house.gd
+@@ -0,0 +1,296 @@
++extends Node2D
++const FOE = preload("res://scenes/levels/house/syndicate.gd")
++const FX = preload("res://scenes/objects/trials/impact.gd")
++const BOLT = preload("res://scenes/levels/house/pulse.gd")
++const UI = preload("res://scenes/ui/shared/menu_layout.gd")
++const WAVES := [[0,1],[2,3],[4]]
++const TITLES := ["THE VESTIBULE","THE PRIVATE ARCHIVE","THE DIRECTOR'S STUDY"]
++const LINES := [
++	"Assistant: You're inside. I've routed the spare charge to your wrist.",
++	"Morgan: These are our patient files. The syndicate picked its recruits here.",
++	"Director: You gave us the joints, Doctor. I gave them a purpose."
++]
++@export var encounter := 0
++@onready var player: PlatformerHeroController = $Player
++@onready var game = get_tree().current_scene
++var foe
++var wave := 0
++var life := 5
++var cleared := false
++var door_at := Vector2(379,152)
++@onready var layer := CanvasLayer.new()
++var status: Label
++var message: Label
++var prompt: Label
++var veil: ColorRect
++var health: ProgressBar
++var caption := ""
++var time := 0.0
++var collapse := 0.0
++var final_time := -1.0
++var fall := 0.0
++@onready var door := Sprite2D.new()
++var transitioning := false
++
++func _frame_camera() -> void:
++	var size := get_viewport_rect().size
++	$Player/Camera2D.zoom = Vector2.ONE*minf(size.x/424,size.y/228)
++
++func _ready() -> void:
++	var cam := $Player/Camera2D as Camera2D
++	cam.top_level = true
++	cam.position = Vector2(210,81)
++	cam.offset = Vector2.ZERO
++	cam.position_smoothing_enabled = false
++	get_viewport().size_changed.connect(_frame_camera)
++	_frame_camera()
++	texture_filter = TEXTURE_FILTER_NEAREST
++	player.pulse_enabled = true
++	game.get_node("UILayer/HUD").configure_trial(true,false)
++	_solid(Vector2(210,182),Vector2(448,60))
++	_solid(Vector2(0,55),Vector2(16,202))
++	_solid(Vector2(420,55),Vector2(16,202))
++	_solid(Vector2(210,-32),Vector2(420,16))
++	for x in [119,300]:
++		var ring := preload("res://scenes/objects/trials/grapple_anchor.gd").new()
++		ring.position = Vector2(x,21)
++		add_child(ring)
++	door.texture = preload("res://assets/chapter/door.png")
++	door.position = door_at-Vector2(0,32)
++	add_child(door)
++	door.modulate = Color("867279")
++	_panel()
++	_begin()
++
++func _solid(at: Vector2, size: Vector2) -> void:
++	var body := StaticBody2D.new()
++	body.position = at
++	body.collision_layer = 256
++	body.collision_mask = 0
++	var collider := CollisionShape2D.new()
++	var shape := RectangleShape2D.new()
++	shape.size = size
++	collider.shape = shape
++	body.add_child(collider)
++	add_child(body)
++
++func _begin() -> void:
++	life = 5
++	wave = 0
++	player.cinematic_locked = false
++	player.get_node("PlayerAnimator").rotation = 0
++	player.reset_at($PlayerSpawn.position)
++	_spawn()
++	_say(LINES[encounter],3.4)
++
++func _spawn() -> void:
++	foe = FOE.new()
++	foe.role = WAVES[encounter][wave]
++	foe.seconds = 2.8 if wave == 0 else 0.8
++	foe.position = Vector2(328 if player.position.x<210 else 86,136)
++	add_child(foe)
++	health.max_value = foe.hp
++
++func _panel() -> void:
++	layer.layer = 8
++	add_child(layer)
++	Global.pause_state_changed.connect(_pause_changed)
++	var top := PanelContainer.new()
++	layer.add_child(top)
++	top.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
++	top.offset_left = -281
++	top.offset_right = 281
++	top.offset_top = 18
++	var column := VBoxContainer.new()
++	top.add_child(column)
++	status = UI.label(column,"",22)
++	health = ProgressBar.new()
++	health.show_percentage = false
++	health.custom_minimum_size.y = 7
++	var fill := StyleBoxFlat.new()
++	fill.bg_color = Color("da8655")
++	health.add_theme_stylebox_override("fill",fill)
++	column.add_child(health)
++	prompt = UI.label(column,"",20)
++	prompt.modulate = Color("a6e2d9")
++	var lower := PanelContainer.new()
++	layer.add_child(lower)
++	lower.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
++	lower.offset_left = 244
++	lower.offset_right = -34
++	lower.offset_top = -81
++	lower.offset_bottom = -18
++	message = UI.label(lower,"",22)
++	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	veil = ColorRect.new()
++	layer.add_child(veil)
++	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	veil.color = Color.TRANSPARENT
++	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	lower.z_index = 1
++
++func _pause_changed(paused: bool) -> void:
++	layer.visible = not paused
++
++func _say(line: String, duration: float) -> void:
++	caption = line
++	time = duration
++
++func _key(action: String) -> String:
++	for event in InputMap.action_get_events(action):
++		if event is InputEventKey:
++			return OS.get_keycode_string(event.physical_keycode if event.physical_keycode else event.keycode)
++	return "?"
++
++func _physics_process(delta: float) -> void:
++	if transitioning: return
++	time -= delta
++	if final_time >= 0:
++		if not cleared: _finale(delta)
++		return
++	if fall>0:
++		fall -= delta
++		veil.color = Color(0.06,0.04,0.08,1.0-absf(fall-0.5)*2)
++		if fall<=0:
++			veil.color = Color.TRANSPARENT
++			foe.set_physics_process(false)
++			foe.queue_free()
++			_begin()
++	elif cleared:
++		prompt.text = "[%s] Enter" % _key("interact") if player.position.distance_to(door_at)<30 else "Passage open   /   East door"
++		if time <= 0: caption = "The stairwell leads to the private archive." if encounter==0 else "The Director is upstairs."
++	elif is_instance_valid(foe):
++		health.value = foe.hp
++		status.text = "%s    /    %s    %d · %d" % [TITLES[encounter],foe.NAMES[foe.role],foe.hp,health.max_value]
++		prompt.text = "MORGAN  %d/5     •     %s%s" % [life,"PHASE %d    /    "%foe.phase if encounter==2 else "",foe.hint()]
++		if time<=0:
++			caption = "[%s] Pulse %s     LMB  Strike     [%s] Dash     [%s] Hold to grapple" % [_key("pulse"),"ready" if player.pulse_cooldown<=0 else "%.1fs"%player.pulse_cooldown,_key("dash"),_key("charge")]
++	message.text = caption
++
++func _unhandled_input(event: InputEvent) -> void:
++	if event.is_echo() or not event.is_action_pressed("interact") or transitioning: return
++	if cleared and (encounter==2 or player.position.distance_to(door_at)<30): _advance()
++
++func _advance() -> void:
++	var flags := [{"house_entered":true},{"archive_exposed":true},{"director_defeated":true,"house_destroyed":true}][encounter] as Dictionary
++	transitioning = game.advance_room(flags)
++	if not transitioning:
++		_say("Save failed. Press [%s] to retry." % _key("interact"),99)
++		message.text = caption
++
++func fire(at: Vector2, aim: Vector2, friendly: bool) -> void:
++	if player.cinematic_locked: return
++	var bolt := BOLT.new()
++	bolt.position = at
++	bolt.friendly = friendly
++	bolt.velocity = aim*(360 if friendly else 158)
++	bolt.z_index = 4
++	add_child(bolt)
++	Global.audio.spatial(bolt,"spring",1.62 if friendly else 0.85)
++	FX.burst(self,at,Color("ffd486"),0.42)
++
++func impact(point: Vector2) -> void:
++	FX.burst(self,point,Color("ffbb59"),1.4)
++	$Player/Camera2D.impact()
++	Global.audio.cue("contact",-5,0.85)
++
++func _clear_shots() -> void:
++	for child in get_children():
++		if child is BOLT:
++			child.set_physics_process(false)
++			child.queue_free()
++
++func hurt() -> void:
++	if player.is_dashing or player.hurt_time>0 or player.cinematic_locked or cleared: return
++	player.hurt_time = 0.85
++	life -= 1
++	impact(player.position)
++	if life <= 0:
++		_clear_shots()
++		player.cinematic_locked = true
++		player.grapple.release(false)
++		player.defeated = true
++		fall = 1
++		create_tween().tween_property($Player/PlayerAnimator,"rotation",-1.38,0.35)
++		_say("Returning to the house checkpoint…",1)
++
++func defeat() -> void:
++	_clear_shots()
++	health.value = 0
++	if encounter == 2:
++		player.cinematic_locked = true
++		player.grapple.release(false)
++		final_time = 0
++		Global.audio.set_intensity(false)
++		return
++	await get_tree().create_timer(0.8,false,true).timeout
++	wave += 1
++	if wave < WAVES[encounter].size():
++		foe.queue_free()
++		_spawn()
++		_say("Jump the incoming pulse." if encounter==0 else "Dash through the shield or wait for the guard to tire.",2.2)
++	else:
++		cleared = true
++		door.modulate = Color("a2ffdd")
++		Global.audio.cue("ratchet")
++
++func _finale(delta: float) -> void:
++	final_time += delta
++	status.text = "THE LAST ORDER"
++	prompt.text = "Signal open   /   City broadcast"
++	if final_time < 3.4:
++		message.text = "Director: The company is the syndicate, Morgan. Every joint carries our override."
++	elif final_time < 6.6:
++		message.text = "Morgan: You heard him. Send the override codes to every clinic."
++	elif final_time < 9:
++		message.text = "Director: Then this house comes down with us."
++	elif final_time < 11.4:
++		if final_time-delta<9:
++			Global.audio.cue("thrust",-2,0.52)
++			if not Global.reduced_shake: create_tween().tween_property(self,"collapse",96,2)
++		if Engine.get_physics_frames()%14==0:
++			impact(Vector2(randi_range(14,406),randi_range(0,148)))
++		queue_redraw()
++		veil.color = Color(0.046,0.039,0.075,clampf((final_time-9)/2,0,1))
++		message.text = "The Director trips the demolition switch."
++	else:
++		message.text = "The house falls. Neither Dr Morgan nor the Director survives."
++		if final_time > 15 and not cleared:
++			cleared = true
++			_advance()
++
++func _draw() -> void:
++	draw_set_transform(Vector2(0,collapse))
++	var base := Color("111422")
++	draw_rect(Rect2(-780,-460,2000,1100),base)
++	var art := [preload("res://assets/chapter/arch.png"),preload("res://assets/chapter/lantern.png"),preload("res://assets/chapter/hall.png")][encounter] as Texture2D
++	for i in range(-1,4):
++		var x := 140*i
++		var panel := art
++		if i == 1:
++			panel = [preload("res://assets/chapter/vista.png"),preload("res://assets/chapter/arch.png"),preload("res://assets/chapter/clock.png")][encounter]
++		elif i == 2:
++			panel = [preload("res://assets/chapter/lantern.png"),preload("res://assets/chapter/hall.png"),preload("res://assets/chapter/arch.png")][encounter]
++		draw_texture_rect(panel,Rect2(x,-23,140,175),false,Color("938eaa"))
++		if i == 1 and encounter != 1:
++			for y in [35,89]:
++				draw_line(Vector2(x,y),Vector2(x+140,y),base,4)
++			for offset in [45,95]:
++				draw_line(Vector2(x+offset,-24),Vector2(x+offset,152),base,4)
++		draw_rect(Rect2(x,82,140,70),Color("0c102550"))
++		for row in 6:
++			draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(x-10,-24+row*30,20,30),false)
++		draw_texture_rect(preload("res://assets/chapter/crest.png"),Rect2(x-11,-9,23,58),false)
++		if i<1 or i>2: continue
++		var point := Vector2(119 if i==1 else 300,21)
++		draw_line(point,point-Vector2(0,65),Color("b79268"),2)
++	for i in range(-1,10):
++		draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(i*48,152,48,46),false)
++	draw_rect(Rect2(0,-29,420,9),Color("3a2b36"))
++	draw_line(Vector2.ZERO-Vector2(0,20),Vector2(420,-20),Color("b38652"),2)
++	draw_line(Vector2(-12,153),Vector2(432,153),Color("dcac73"),3)
++	draw_rect(Rect2(-48,167,545,40),Color("111422bc"))
++	if final_time > 9:
++		for i in 58:
++			var p := Vector2(i*79%420,fposmod((final_time-9)*(150+i*3)+i*54,240)-50)
++			draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(p,Vector2(9+i%13,8)),false)
+--- /dev/null
++++ b/scenes/levels/house/house.gd.uid
+@@ -0,0 +1 @@
++uid://ct5ocd08j7x3v
+--- /dev/null
++++ b/scenes/levels/house/pulse.gd
+@@ -0,0 +1,31 @@
++extends Node2D
++const FX = preload("res://scenes/objects/trials/impact.gd")
++var friendly: bool
++var velocity: Vector2
++var lifetime := 2.4
++
++func _physics_process(delta: float) -> void:
++	lifetime -= delta
++	var end := global_position + velocity*delta
++	# Sweep the whole step. The enemy has a second layer just for pulses.
++	var ray := PhysicsRayQueryParameters2D.create(global_position,end,260 if friendly else 257)
++	ray.collide_with_areas = friendly
++	ray.hit_from_inside = true
++	var hit := get_world_2d().direct_space_state.intersect_ray(ray)
++	if not hit.is_empty():
++		if friendly and hit.collider.has_method("take_hit"):
++			hit.collider.take_hit("pulse")
++		elif not friendly and hit.collider == get_parent().player:
++			get_parent().hurt()
++		FX.burst(self.get_parent(),hit.position,Color("ffc377"),0.6)
++		queue_free()
++	elif lifetime <= 0:
++		queue_free()
++	else:
++		global_position = end
++
++func _draw() -> void:
++	var color := Color("71eff0") if friendly else Color("ff7a54")
++	draw_line(-velocity.normalized()*14,Vector2.ZERO,Color(color,0.55),2)
++	draw_circle(Vector2.ZERO,3,color)
++	draw_circle(Vector2.ZERO,1,Color.WHITE)
+--- /dev/null
++++ b/scenes/levels/house/pulse.gd.uid
+@@ -0,0 +1 @@
++uid://dfj01yrevduhc
+--- /dev/null
++++ b/scenes/levels/house/study.tscn
+@@ -0,0 +1,16 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://scenes/levels/house/house.gd" id="1"]
++[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="2"]
++
++[node name="Study" type="Node2D"]
++script = ExtResource("1")
++encounter = 2
++
++[node name="PlayerSpawn" type="Marker2D" parent="."]
++position = Vector2(63, 144)
++
++[node name="Player" parent="." instance=ExtResource("2")]
++z_index = 3
++position = Vector2(63, 144)
++fall_limit_y = 360
+--- /dev/null
++++ b/scenes/levels/house/syndicate.gd
+@@ -0,0 +1,171 @@
++extends Area2D
++
++const FX = preload("res://scenes/objects/trials/impact.gd")
++const NAMES := ["Collector","Lookout","Piston runner","House guard","The Director"]
++const SPRITES := [2,1,3,1,3]
++const HEALTH := [3,3,4,4,9]
++enum { CLOSE, SHOT, RAM, SHIELD, CHIEF }
++var role: int
++var room
++var actor: PlatformerHeroController
++var hp: int
++var mode := "hunt"
++var seconds := 0.6
++var elapsed := 0.0
++var stagger := 0.0
++var face := -1.0
++var aim := Vector2.LEFT
++var pattern := ""
++var last_move := ""
++var skin := Sprite2D.new()
++var animation := ""
++var reel := 0.0
++var dash_hits := false
++var phase: int:
++	get: return 1 if role != CHIEF else clampi(1 + floori((9-hp)/3.0),1,3)
++
++func _ready() -> void:
++	room = get_parent()
++	actor = room.player
++	hp = HEALTH[role]
++	collision_layer = 5
++	collision_mask = 0
++	var box := CollisionShape2D.new()
++	var shape := RectangleShape2D.new()
++	shape.size = Vector2(26,38) if role == CHIEF else Vector2(16,32)
++	box.shape = shape
++	add_child(box)
++	add_child(skin)
++	skin.scale = Vector2.ONE * 0.48
++	skin.position.y = -15
++	skin.texture_filter = TEXTURE_FILTER_NEAREST
++	skin.show_behind_parent = true
++	if role == SHIELD: skin.modulate = Color("99c8ea")
++	if role == CHIEF: skin.modulate = Color("e9ab89")
++	_play("Idle")
++
++func _play(action: String) -> void:
++	if action != animation:
++		animation = action
++		reel = 0
++		skin.texture = load("res://assets/game_assets/characters/Gangsters_%d/%s.png" % [SPRITES[role],action])
++		skin.hframes = skin.texture.get_width() >> 7
++	skin.flip_h = face < 0
++	var loop := action in ["Walk","Idle"]
++	var frame := int(reel*12)
++	skin.frame = frame % skin.hframes if loop else mini(frame,skin.hframes-1)
++
++func _state(next: String, duration: float) -> void:
++	mode = next
++	seconds = duration
++	elapsed = 0
++
++func _physics_process(delta: float) -> void:
++	reel += delta
++	queue_redraw()
++	if hp <= 0:
++		_play("Dead")
++		return
++	if actor.cinematic_locked: return
++	elapsed += delta
++	seconds -= delta
++	stagger = maxf(0,stagger-delta)
++	var gap := actor.position-Vector2(0,8)-position
++	if not actor.is_dashing: dash_hits = false
++	if actor.is_dashing and not dash_hits and gap.length() < 23:
++		dash_hits = true
++		take_hit("dash")
++		if hp <= 0: return
++	var pose := "Idle"
++	match mode:
++		"hunt":
++			if absf(gap.x) > 1: face = signf(gap.x)
++			if role in [CLOSE,SHIELD] and absf(gap.x)>26:
++				position.x += face*delta*(64 if role == CLOSE else 82)
++				pose = "Walk"
++			elif seconds <= 0:
++				pattern = ["hook","bolt","rush","hook","rush"][role]
++				if role == CHIEF:
++					if phase == 2 or (phase == 3 and last_move == "rush"): pattern = "quake"
++				last_move = pattern
++				aim = gap.normalized() if gap.length() > 0 else Vector2(face,0)
++				_state("warn",0.76 if phase < 3 else 0.56)
++				Global.audio.spatial(self,"alert",0.8 if pattern == "quake" else 1.16)
++		"warn":
++			if seconds <= 0:
++				_state("strike",0.48 if pattern=="rush" else 0.23)
++				if pattern == "bolt": room.fire(position,aim,false)
++				else: Global.audio.spatial(self,"thrust",0.7)
++				if pattern == "quake": room.impact(position+Vector2(0,15))
++		"strike":
++			pose = "Shot" if pattern == "bolt" else ("Attack" if role in [RAM,CHIEF] else "Attack_1")
++			match pattern:
++				"hook":
++					if absf(gap.x)<42 and absf(gap.y)<27 and gap.x*face >= -6: room.hurt()
++				"rush":
++					position.x = clampf(position.x+face*delta*490,28,392)
++					if absf(gap.x)<24 and absf(gap.y)<26: room.hurt()
++				"quake":
++					if actor.position.y>125: room.hurt()
++			if seconds <= 0: _state("open",1.24 if phase < 3 else 0.94)
++		"open":
++			if seconds <= 0: _state("hunt",0.32)
++	_play("Hurt" if stagger>0 else pose)
++
++func armoured() -> bool:
++	return role in [SHIELD,CHIEF] and mode != "open" or role == RAM and mode in ["warn","strike"]
++
++func take_hit(kind := "melee") -> void:
++	if hp <= 0 or stagger > 0 or actor.cinematic_locked: return
++	if armoured() and not (kind=="dash" and role==SHIELD):
++		FX.burst(room,position,Color("90c8ed"))
++		Global.audio.spatial(self,"ratchet",1.35)
++		return
++	hp = maxi(0,hp-(1 if kind=="pulse" else 2))
++	stagger = 0.17
++	room.impact(position)
++	if role == CLOSE and mode=="warn": _state("open",0.44)
++	if hp == 0:
++		set_deferred("collision_layer",0)
++		_state("dead",0)
++		room.defeat()
++
++func hint() -> String:
++	if mode=="dead": return "Down"
++	if mode=="open": return "EXPOSED   /   Counter now"
++	if mode in ["warn","strike"]:
++		return {"hook":"HOOK   /   Step back","bolt":"PULSE   /   Jump","rush":"RUSH   /   Dash through","quake":"FLOOR SURGE   /   Jump or grapple"}[pattern]
++	return "Guard up" if armoured() else "Closing in" if role==CLOSE else "Tracking"
++
++func _draw() -> void:
++	if not hp: return
++	if role in [CHIEF,RAM,SHIELD]:
++		var joint := Vector2(face*(13+2*sin(reel*7)),0)
++		draw_line(Vector2(-face*5,-8),joint,Color("1a1b29"),8)
++		draw_line(Vector2(-face*5,-9),joint,Color("a97147"),4)
++		draw_circle(joint,6,Color("272235"))
++		draw_arc(joint,5,0,TAU,10,Color("dfa763"),2)
++		draw_circle(joint,2,Color("ff9564") if armoured() else Color("8affe4"))
++		if role == CHIEF:
++			for side in [-1,1]:
++				var pin := Vector2(10*side,-11)
++				draw_line(pin,Vector2(side*8,14),Color("332735"),6)
++				draw_line(pin,Vector2(side*8,14),Color("996342"),2)
++				draw_circle(pin,7,Color("513844"))
++				draw_arc(pin,6,0,TAU,10,Color("efbb77"),1)
++				draw_circle(pin,phase,Color("ff7148"))
++				for tooth in 6:
++					var v := Vector2.from_angle(tooth*TAU/6+reel*side*phase)
++					draw_line(pin+v*5,pin+v*8,Color("bc864f"),2)
++			draw_texture_rect(preload("res://assets/chapter/director.png"),Rect2(-6,-23,12,13),false)
++		if armoured(): draw_arc(Vector2.ZERO,23, -1.1 if face>0 else 2.04,1.1 if face>0 else 4.24,15,Color("87d8f8"),1.5)
++	if mode in ["warn","strike"]:
++		var ink := Color("ffa659") if mode=="warn" else Color("fc6347")
++		var end := Vector2(42*face,0)
++		if pattern=="bolt": end = aim*410
++		if pattern=="rush": end = Vector2(235*face,0)
++		if pattern=="quake":
++			draw_line(Vector2(-position.x,13),Vector2(420-position.x,13),ink,3 if mode=="warn" else 12)
++		else:
++			draw_line(Vector2.ZERO,end,Color(ink,0.65),1.5 if mode=="warn" else 3)
++		draw_arc(Vector2(0,-32),6,-PI/2,-PI/2+TAU*elapsed/maxf(0.01,elapsed+seconds),18,ink,2)
+--- /dev/null
++++ b/scenes/levels/house/syndicate.gd.uid
+@@ -0,0 +1 @@
++uid://hxj1tjqcn8k0
+--- /dev/null
++++ b/scenes/levels/house/vestibule.tscn
+@@ -0,0 +1,16 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://scenes/levels/house/house.gd" id="1"]
++[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="2"]
++
++[node name="Vestibule" type="Node2D"]
++script = ExtResource("1")
++encounter = 0
++
++[node name="PlayerSpawn" type="Marker2D" parent="."]
++position = Vector2(63, 144)
++
++[node name="Player" parent="." instance=ExtResource("2")]
++z_index = 3
++position = Vector2(63, 144)
++fall_limit_y = 360
+--- a/scenes/levels/world_1/area_3.tscn
++++ b/scenes/levels/world_1/area_3.tscn
+@@ -90,7 +90,7 @@
+ script = ExtResource("trial")
+ chapter = 3
+ room_width = 1056
+-arrival_hint = "Assistant: Borrow my reel. Hold {charge} at the green ring. Release to swing free."
++arrival_hint = "Assistant: The lift is out. Borrow my reel. Hold {charge} at the ring, then release."
+ 
+ [node name="Surroundings" type="Node2D" parent="." unique_id=473007241]
+ z_index = -5
+--- a/scenes/levels/world_1/lab_level.gd
++++ b/scenes/levels/world_1/lab_level.gd
+@@ -121,7 +121,7 @@
+ 	Global.audio.cue("ratchet")
+ 	tutorial.interacted(id)
+ 	match id:
+-		"desk": tutorial_ui.say("Thirty, and every step hurts. Time to try my own design.")
++		"desk": tutorial_ui.say("The company wants a demonstration. I'll test the joint on my own leg.")
+ 		"computer": tutorial_ui.say("Company order: reserve the new joints for employees. Why?")
+ 		"blueprint":
+ 			tutorial_ui.say("Assistant: I left the actuator on the fitting bench. Try it tonight.", 5)
+--- a/scenes/levels/world_1/trials/trial_level.gd
++++ b/scenes/levels/world_1/trials/trial_level.gd
+@@ -90,6 +90,8 @@
+ 	reel_calibrated = true
+ 	player.tether_borrowed = false
+ 	_play_cue(FIT_SOUND)
++	player.get_node("Camera2D").impact()
++	Global.audio.cue("ratchet",-8,1.2)
+ 	IMPACT.burst(self, player.global_position, READY_COLOR)
+ 	_show_message("Morgan: I have the tension setting. My reel is online.", 2.8)
+ 	_queue_resume_write()
+@@ -160,7 +162,7 @@
+ 	if animate:
+ 		_play_cue(FIT_SOUND)
+ 		IMPACT.burst(self, player.global_position, READY_COLOR, 1.4)
+-		_show_message("Actuator online   /   [%s] Dash   /   LMB Strike" % _key_hint("dash"), 2.2)
++		_show_message("Company trial live   /   [%s] Dash   /   LMB Strike" % _key_hint("dash"), 2.2)
+ 		_queue_resume_write()
+ 
+ func _hide_barrier(barrier: AnimatableBody2D) -> void:
+@@ -267,7 +269,7 @@
+ 	_play_cue(TRIP_SOUND)
+ 	_show_message(reason, 0.25)
+ 	var flash: ColorRect = $RoomUI/Flash
+-	flash.color = Color(0.20, 0.067, 0.063, 0.30)
++	flash.color = Color.TRANSPARENT if Global.reduced_flash else Color(0.20, 0.067, 0.063, 0.30)
+ 	if respawn_tween:
+ 		respawn_tween.kill()
+ 	respawn_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+--- a/scenes/objects/trials/impact.gd
++++ b/scenes/objects/trials/impact.gd
+@@ -15,7 +15,7 @@
+ 	if DisplayServer.get_name() == "headless":
+ 		return
+ 	var effect := new()
+-	effect.tint = color
++	effect.tint = Color(color, color.a * (0.32 if Global.reduced_flash else 1.0))
+ 	effect.spread = strength
+ 	effect.heading = aim
+ 	effect.z_index = 4 if aim.is_zero_approx() else 2
+@@ -33,6 +33,7 @@
+ func _draw() -> void:
+ 	var color := Color(tint, tint.a * (1.0 - time / 0.22))
+ 	if not heading.is_zero_approx():
++		draw_arc(-heading * time * 54, 4 + time * 32, heading.angle()-1.45, heading.angle()+1.45, 10, color)
+ 		for offset in [-5.0, 1.0, 6.0]:
+ 			var start: Vector2 = -heading * (3.0 + time * 100.0) + heading.orthogonal() * offset
+ 			var tail := start - heading * (16.0 + time * 20.0)
+--- a/scenes/objects/trials/patrol_drone.gd
++++ b/scenes/objects/trials/patrol_drone.gd
+@@ -135,7 +135,7 @@
+ 			var drift := fposmod(float(i) * 0.31 + remaining, 1.0)
+ 			draw_rect(Rect2(-5 + i * 2, -10 - floorf(6.0 * drift), 2, 2),
+ 				Color(0.69, 0.88, 0.81, 0.50 * (1.0 - drift)))
+-	if shield_flash > 0.0:
++	if shield_flash > 0.0 and not Global.reduced_flash:
+ 		draw_polyline(PackedVector2Array([
+ 			Vector2(10, -13), Vector2(16, -8), Vector2(16, 3), Vector2(10, 8),
+ 		]), Color("c0d2d6"), 2.0)
+--- a/scenes/ui/menus/end_screen.gd
++++ b/scenes/ui/menus/end_screen.gd
+@@ -5,10 +5,14 @@
+ func _ready() -> void:
+ 	var box := UI.screen(self)
+ 	UI.label(box, "S I R I U S    T E A M", 20).modulate = Color("e7a05f")
+-	UI.heading(box, "Signal received")
+-	UI.label(box, "The evacuation lights are on.", 24)
+-	UI.label(box, "Morgan sends the prosthesis plans with the first convoy.", 20)
+-	UI.label(box, "END OF THE RELAY   /   22 ROOMS", 19).modulate = Color("9bcec2")
++	UI.heading(box, "End of Chapter 01")
++	UI.label(box, "The last broadcast of Dr Morgan", 25).modulate = Color("9bcec2")
++	UI.label(box, "Game design & production    /    Maksym Stetyi", 21)
++	UI.label(box, "Creative direction    /    Vladyslav Kolchanov", 21)
++	UI.label(box, "Art direction & story    /    Artemii Vyhovskyi", 21)
++	UI.label(box, "Sound, pixel art & macOS testing    /    Marharyta Kyian", 21)
++	box.modulate.a = 0
++	create_tween().tween_property(box,"modulate:a",1.0,0.65)
+ 	var replay := UI.button(box, "Play again", _on_replay_pressed)
+ 	UI.button(box, "Main menu", _on_menu_pressed)
+ 	replay.grab_focus.call_deferred()
+--- a/scenes/ui/settings/bind_button.gd
++++ b/scenes/ui/settings/bind_button.gd
+@@ -11,8 +11,8 @@
+ 	var file := ConfigFile.new()
+ 	if file.load("user://menu_settings.cfg") == OK:
+ 		var saved_code := int(file.get_value("keys", action_name, 0))
+-		if action_name == "dash":
+-			var dash_key := saved_code if saved_code != 0 else KEY_X
++		if action_name in ["dash","pulse"]:
++			var dash_key := saved_code if saved_code != 0 else (KEY_X if action_name=="dash" else KEY_F)
+ 			var occupied := _other_movement_keys(file)
+ 			if dash_key in occupied:
+ 				for key in [KEY_X, KEY_F, KEY_V, KEY_B, KEY_C, KEY_R, KEY_G, KEY_Z, KEY_TAB]:
+@@ -70,7 +70,9 @@
+ 
+ func _other_movement_keys(file: ConfigFile) -> Array[int]:
+ 	var occupied: Array[int] = []
+-	for action in ["run", "move_left", "move_right", "move_up", "move_down", "jump", "interact", "charge"]:
++	for action in ["run", "move_left", "move_right", "move_up", "move_down", "jump", "interact", "charge", "pulse", "dash"]:
++		if action==action_name: continue
++		if action=="pulse" and action_name=="dash" and not file.has_section_key("keys","pulse"): continue
+ 		var stored := int(file.get_value("keys", action, 0))
+ 		if stored != 0:
+ 			occupied.append(stored)
+--- a/scenes/ui/settings/settings.gd
++++ b/scenes/ui/settings/settings.gd
+@@ -9,6 +9,7 @@
+ var percent: Label
+ var channels := {}
+ var fullscreen_button: Button
++var comfort := {}
+ var bindings: Array[Button] = []
+ static var window_preference_loaded := false
+ 
+@@ -55,7 +56,7 @@
+ 	grid.add_theme_constant_override("h_separation", 12)
+ 	grid.add_theme_constant_override("v_separation", 6)
+ 	categories[1].add_child(grid)
+-	for item in [["Left", "move_left"], ["Right", "move_right"], ["Climb up", "move_up"], ["Climb down", "move_down"], ["Jump", "jump"], ["Run", "run"], ["Dash", "dash"], ["Grapple (hold)", "charge"], ["Interact", "interact"]]:
++	for item in [["Left", "move_left"], ["Right", "move_right"], ["Climb up", "move_up"], ["Climb down", "move_down"], ["Jump", "jump"], ["Run", "run"], ["Dash", "dash"], ["Grapple (hold)", "charge"], ["Interact", "interact"], ["Pulse", "pulse"]]:
+ 		UI.label(grid, item[0], 22)
+ 		var key := Button.new()
+ 		key.set_script(BIND)
+@@ -67,7 +68,13 @@
+ 	UI.label(categories[1], "Click a key, then press its replacement.", 20)
+ 	UI.label(categories[1], "LMB  Attack    /    ESC  Pause or cancel", 20)
+ 	UI.label(categories[2], "WINDOW MODE", 28)
+-	UI.icon(categories[2], "icon_map_24", 64)
++	for option in ["reduced_shake", "reduced_flash"]:
++		var toggle := CheckButton.new()
++		toggle.text = "Disable camera shake" if option == "reduced_shake" else "Reduce flashes"
++		toggle.add_theme_font_size_override("font_size", 22)
++		toggle.toggled.connect(_comfort.bind(option))
++		comfort[option] = toggle
++		categories[2].add_child(toggle)
+ 	fullscreen_button = UI.button(categories[2], "", _toggle_fullscreen)
+ 	UI.label(categories[2], "Pixel art uses crisp nearest filtering.", 20)
+ 	UI.button(box, "Back", func(): closed.emit())
+@@ -88,6 +95,10 @@
+ func _refresh() -> void:
+ 	var config := ConfigFile.new()
+ 	config.load("user://menu_settings.cfg")
++	for option in comfort:
++		var enabled := bool(config.get_value("display", option, false))
++		Global.set(option, enabled)
++		comfort[option].set_pressed_no_signal(enabled)
+ 	var amount := float(config.get_value("sound", "volume", 0.6))
+ 	volume.set_value_no_signal(amount)
+ 	_apply_volume(amount)
+@@ -139,3 +150,10 @@
+ func _update_window_text() -> void:
+ 	var fullscreen := DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+ 	fullscreen_button.text = "Fullscreen  /  switch to windowed" if fullscreen else "Windowed  /  switch to fullscreen"
++
++func _comfort(enabled: bool, option: String) -> void:
++	Global.set(option, enabled)
++	var config := ConfigFile.new()
++	config.load("user://menu_settings.cfg")
++	config.set_value("display", option, enabled)
++	config.save("user://menu_settings.cfg")
+--- /dev/null
++++ b/tests/chapter_gallery.gd
+@@ -0,0 +1,34 @@
++extends SceneTree
++const FLOW = preload("res://scenes/game/campaign.gd")
++func _initialize() -> void:
++	call_deferred("run")
++
++func run() -> void:
++	var game = load("res://main_game.tscn").instantiate()
++	root.get_node("SaveManager").save_path = "user://gallery-%d.json" % OS.get_process_id()
++	root.add_child(game)
++	current_scene = game
++	root.mode = Window.MODE_WINDOWED
++	for i in 15: await process_frame
++	root.size = Vector2i(1152,648)
++	game.start_practice(1)
++	var index := 0
++	for chapter in FLOW.CHAPTERS:
++		for path in chapter:
++			index += 1
++			root.get_node("Global").reset_level_data()
++			game.load_level(path)
++			var room = game.level_holder.get_child(0)
++			if room.has_method("finish_intro"): room.finish_intro()
++			for i in 65: await physics_frame
++			await RenderingServer.frame_post_draw
++			var img := root.get_texture().get_image()
++			img.resize(1152,roundi(1152.0 * img.get_height() / img.get_width()),Image.INTERPOLATE_LANCZOS)
++			var file := "%02d-%s.png" % [index,path.get_file().get_basename()]
++			if img.save_png(OS.get_environment("GALLERY").path_join(file)) != OK:
++				quit(1)
++				return
++			print(file, " nodes ", get_node_count(), " static ", OS.get_static_memory_usage())
++	game.show_menu()
++	await root.get_node("Global").audio.shutdown()
++	quit()
+--- /dev/null
++++ b/tests/chapter_gallery.gd.uid
+@@ -0,0 +1 @@
++uid://bkxporx7rg2r0
+--- /dev/null
++++ b/tests/chapter_profile.gd
+@@ -0,0 +1,82 @@
++extends SceneTree
++# Real-time run without --fixed-fps. Use an isolated preferences directory.
++const FLOW = preload("res://scenes/game/campaign.gd")
++var peaks := [-200.0,-200.0,-200.0,-200.0,-200.0]
++var folder := OS.get_environment("GALLERY")
++
++func _initialize() -> void:
++	call_deferred("run")
++
++func capture(title: String, surface: Viewport = root) -> void:
++	for i in 12: await process_frame
++	await RenderingServer.frame_post_draw
++	var img := surface.get_texture().get_image()
++	print(title, " pixels ", img.get_size())
++	if img.save_png(folder.path_join(title+".png"))!=OK:
++		push_error("Cannot save "+title)
++		quit(1)
++
++func run() -> void:
++	# Ignore saved fullscreen preference in the profiler only.
++	load("res://scenes/ui/settings/settings.gd").set("window_preference_loaded",true)
++	var game = load("res://main_game.tscn").instantiate()
++	root.get_node("SaveManager").save_path = "user://profiler-%d.json"%OS.get_process_id()
++	root.add_child(game)
++	current_scene = game
++	root.mode = Window.MODE_WINDOWED
++	for i in 18: await process_frame
++	# Native fullscreen transitions can ignore window size requests on macOS.
++	var surface := SubViewport.new()
++	surface.render_target_update_mode = SubViewport.UPDATE_ALWAYS
++	surface.size = Vector2i(800,600)
++	surface.size_2d_override = Vector2i(1152,864)
++	surface.size_2d_override_stretch = true
++	root.add_child(surface)
++	var menu = load("res://scenes/ui/menus/main_screen.tscn").instantiate()
++	surface.add_child(menu)
++	await capture("small",surface)
++	menu.options.show()
++	menu.options._show_category(2)
++	await capture("access",surface)
++	menu.options._show_category(1)
++	await capture("keys",surface)
++	menu.options.hide()
++	surface.size = Vector2i(1280,720)
++	surface.size_2d_override = Vector2i(1152,648)
++	await capture("wide",surface)
++	surface.queue_free()
++	await process_frame
++	game.start_practice(1)
++	var global := root.get_node("Global")
++	global.audio.cue("switch")
++	var samples_for_rooms := [FLOW.OFFICE,FLOW.CHAPTERS[2][2],FLOW.CHAPTERS[3][3],FLOW.CHAPTERS[4][4],FLOW.CHAPTERS[4][-1],FLOW.CHAPTERS[2][2]]
++	var cycles := clampi(int(OS.get_environment("PROSTHESIS_PROFILE_CYCLES")),1,10)
++	for step in samples_for_rooms.size()*cycles:
++		var path: String = samples_for_rooms[step%samples_for_rooms.size()]
++		game.load_level(path)
++		var room = game.level_holder.get_child(0)
++		if room.has_method("finish_intro"): room.finish_intro()
++		if path.ends_with("study.tscn"):
++			global.set_pause(true)
++			await capture("pause")
++			global.set_pause(false)
++		for i in 35: await process_frame
++		var samples := PackedFloat64Array()
++		var start := Time.get_ticks_usec()
++		var prev := start
++		var calls := 0
++		while Time.get_ticks_usec()-start < 5100000:
++			await process_frame
++			var stamp := Time.get_ticks_usec()
++			samples.append((stamp-prev)/1000.0)
++			prev = stamp
++			calls = maxi(calls,int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
++			for bus in 5:
++				peaks[bus] = maxf(peaks[bus],maxf(AudioServer.get_bus_peak_volume_left_db(bus,0),AudioServer.get_bus_peak_volume_right_db(bus,0)))
++			if samples.size()==5: global.audio.cue("switch")
++		samples.sort()
++		print(path.get_file()," pixels ",root.get_texture().get_image().get_size()," frames ",samples.size()," fps %.1f p50 %.2f p95 %.2f p99 %.2f ms"%[samples.size()*1000000.0/(prev-start),samples[samples.size()>>1],samples[int(samples.size()*0.95)],samples[int(samples.size()*0.99)]]," static ",OS.get_static_memory_usage()," nodes ",get_node_count()," max draws ",calls)
++	for i in 5: print(AudioServer.get_bus_name(i)," sampled peak dB ", peaks[i])
++	game.show_menu()
++	await global.audio.shutdown()
++	quit()
+--- /dev/null
++++ b/tests/chapter_profile.gd.uid
+@@ -0,0 +1 @@
++uid://d3badssc7l2il
+--- /dev/null
++++ b/tests/house_regression.gd
+@@ -0,0 +1,83 @@
++extends SceneTree
++
++var game
++var room
++var actor
++var errors := 0
++
++func _initialize() -> void:
++	call_deferred("verify")
++
++func frames(count: int) -> void:
++	for i in count: await physics_frame
++
++func check(ok: bool, label: String) -> void:
++	if ok:
++		print("PASS ",label)
++	else:
++		push_error(label)
++		errors += 1
++
++func verify() -> void:
++	var saves = root.get_node("SaveManager")
++	var global = root.get_node("Global")
++	saves.save_path = "user://legacy-house-%d.json"%OS.get_process_id()
++	var legacy := {"current_level":"uplink","next_scene":"res://scenes/levels/campaign/uplink.tscn","spawn_id":"PlayerSpawn","tutorial_complete":true,"completed_tasks":[],"story_progress":{"campaign_complete":true},"unlocked_abilities":[],"available_hud":[]}
++	check(saves.write_progress(legacy),"Write isolated original Uplink completion")
++	var original := FileAccess.get_file_as_string(saves.save_path)
++	game = load("res://main_game.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	await frames(5)
++	check(game.continue_game(),"Continue previous campaign")
++	await frames(8)
++	room = game.level_holder.get_child(0)
++	actor = room.player
++	check(room.encounter==0 and actor.pulse_enabled and not saves.read_progress().story_progress.has("campaign_complete"),"Old completion loads vestibule with pulse")
++	check(original==FileAccess.get_file_as_string(saves.save_path),"Migration is non-destructive")
++	var foe = room.foe
++	var hp: int = foe.hp
++	room._solid(Vector2(155,127),Vector2(7,50))
++	room.fire(Vector2(78,136),Vector2.RIGHT,true)
++	await frames(43)
++	check(foe.hp==hp,"Pulse blocked by wall")
++	for node in room.get_children():
++		if node is StaticBody2D and node.position.x==155: node.queue_free()
++	await frames(2)
++	actor.current_direction = 1
++	var input := InputEventAction.new()
++	input.action = "pulse"
++	input.pressed = true
++	actor._unhandled_input(input)
++	await frames(24)
++	var remaining: float = actor.pulse_cooldown
++	actor._unhandled_input(input)
++	check(not actor.is_attacking and remaining>0.0,"Pulse cooldown prevents repeat")
++	await frames(26)
++	check(foe.hp==hp-1,"Friendly shot damages exactly once")
++	room.fire(actor.position+Vector2(16,-8),Vector2.LEFT,false)
++	await frames(9)
++	check(room.life==4,"Hostile shot damages Morgan")
++	room.hurt()
++	check(room.life==4,"Hurt immunity")
++	global.reduced_shake = true
++	await frames(12)
++	actor.get_node("Camera2D").impact()
++	check(actor.get_node("Camera2D").offset==Vector2.ZERO,"Camera shake off")
++	game.load_level("res://scenes/levels/house/study.tscn")
++	await frames(12)
++	room = game.level_holder.get_child(0)
++	room.foe.take_hit("pulse")
++	check(room.foe.hp==9,"Closed boss armour")
++	room.foe._state("open",1)
++	room.foe.take_hit("melee")
++	check(room.foe.hp==7,"Open boss takes two melee damage")
++	room.player.charge_dash(Vector2.RIGHT)
++	room.hurt()
++	check(room.life==5,"Dash evasion")
++	game.show_menu()
++	for suffix in ["",".bak",".tmp"]:
++		if FileAccess.file_exists(saves.save_path+suffix):
++			DirAccess.remove_absolute(saves.save_path+suffix)
++	await frames(5)
++	quit(1 if errors else 0)
+--- /dev/null
++++ b/tests/house_regression.gd.uid
+@@ -0,0 +1 @@
++uid://cwim5j84txbf0
+--- a/tests/trials_regression.gd
++++ b/tests/trials_regression.gd
+@@ -32,6 +32,8 @@
+ 			printerr("Timed out before completing the trials regression.")
+ 			quit(1))
+ 
++	if not shots.is_empty():
++		load("res://scenes/ui/settings/settings.gd").set("window_preference_loaded",true)
+ 	game = load("res://main_game.tscn").instantiate()
+ 	root.add_child(game)
+ 	current_scene = game
+@@ -74,6 +76,7 @@
+ 	print("PASS: real-input route from New game through all %s rooms to the campaign ending, %.1f simulation seconds."
+ 		% [rooms_cleared, float(physics_steps) / Engine.physics_ticks_per_second])
+ 	print("Return to first controllable frame (physics ticks): ", return_ticks)
++	await global.audio.shutdown()
+ 	quit()
+ 
+ func verify_office() -> void:
+@@ -448,10 +451,64 @@
+ 	check(level.relay_online, "The relay console must energize the beacon.")
+ 	await screenshot("uplink")
+ 	await leave_new_room()
++	await verify_house()
+ 	check(game.get_node_or_null("UILayer/EndScreen") != null and not global.is_game_started)
+ 	check(saves.read_progress().story_progress.get("campaign_complete", false))
+ 	await frames(16)
+ 	await screenshot("ending")
++
++func verify_house() -> void:
++	for chapter in 3:
++		check(level.encounter==chapter)
++		await frames(32)
++		if chapter == 2:
++			await resume_from_menu()
++			check(level.encounter==2 and level.life==5 and level.foe.hp==9)
++			# Let the Director win once. Check that the entire fight resets.
++			for i in 1800:
++				if player.defeated: break
++				await frames(1)
++			check(player.defeated,"No death after standing in attacks")
++			await frames(72)
++			check(level.life==5 and level.foe.hp==9 and not player.cinematic_locked)
++			print("PASS: Director Continue, defeat and checkpoint reset.")
++		var seen := {}
++		for tick in 3600:
++			if level.cleared or level.final_time >= 0: break
++			var foe = level.foe
++			var state := "%s-%s" % [foe.role,foe.phase]
++			if not seen.has(state):
++				print("Encounter ",state," life ",level.life)
++				seen[state] = true
++				await screenshot("house-"+state)
++			var dx: float = foe.position.x-player.position.x
++			var key := KEY_D if dx>0 else KEY_A
++			if foe.hp>0 and not player.is_attacking and not player.is_dashing:
++				if foe.mode=="warn" and foe.pattern=="quake" and foe.seconds<0.24 and player.is_on_floor():
++					send_key(KEY_SPACE,true)
++					await frames(22)
++					send_key(KEY_SPACE,false)
++				elif foe.mode=="strike" and foe.pattern=="rush" and absf(dx)<58 and dx*foe.face<0:
++					send_key(key,true)
++					tap_key(KEY_X)
++					send_key(key,false)
++				elif not foe.armoured() and player.is_on_floor() and (absf(dx)<30 or player.pulse_cooldown<=0):
++					send_key(key,true)
++					if absf(dx)<30: mouse_attack()
++					else: tap_key(KEY_F)
++					send_key(key,false)
++			await frames(1)
++		check(level.cleared or level.final_time>=0,"Fight stalled %s %s" % [chapter,level.foe.hp])
++		if chapter<2:
++			check(seen.size()==2)
++			await leave_new_room()
++		else:
++			check(seen.size()==3)
++			await frames(561)
++			await screenshot("collapse")
++			await frames(355)
++			rooms_cleared+=1
++			print("INPUT PASS 25  study.tscn")
+ 
+ func verify_counterweight() -> void:
+ 	await walk_to(115)
+@@ -837,6 +894,8 @@
+ 	for i in count:
+ 		await physics_frame
+ 		physics_steps += 1
++		if physics_steps%1800==0:
++			print("Sample ", physics_steps, " static ", OS.get_static_memory_usage(), " nodes ", get_node_count(), " ms since launch ", Time.get_ticks_msec())
+ 		# The OS releases held keys if the capture window loses focus.
+ 		for code in held_keys:
+ 			if not Input.is_physical_key_pressed(code):
+@@ -966,7 +1025,6 @@
+ func screenshot(name: String) -> void:
+ 	if shots.is_empty():
+ 		return
+-	await process_frame
+ 	RenderingServer.force_draw(false)
+ 	check(root.get_texture().get_image().save_png(shots.path_join(name + ".png")) == OK)
+ 
+--- a/project.godot
++++ b/project.godot
+@@ -293,6 +293,28 @@
+ )]
+ }
+ 
++pulse={
++"deadzone": 0.2,
++"events": [Object(InputEventKey,
++"resource_local_to_scene": false,
++"resource_name": "",
++"device": 16,
++"window_id": 0,
++"alt_pressed": false,
++"shift_pressed": false,
++"ctrl_pressed": false,
++"meta_pressed": false,
++"pressed": false,
++"keycode": 0,
++"physical_keycode": 70,
++"key_label": 0,
++"unicode": 0,
++"location": 0,
++"echo": false,
++"script": null
++)]
++}
++
+ [layer_names]
+ 
+ 2d_physics/layer_1="player"
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,6 @@
+ # Prosthesis · Sirius Team
+ 
+-2D action platformer. The playable slice spans 22 rooms across five route chapters, ending at the evacuation relay. The full story finale remains in development.
++2D action platformer. Chapter 01 now spans 25 rooms across five route groups, from the office to the syndicate house and credits. This is an internal playtest build. See [Chapter 01](docs/chapter-01/CHAPTER_01_REPORT.md) for limitations, screenshots, and tests.
+ 
+ ## macOS
+ 
+@@ -12,6 +12,6 @@
+ GODOT_MCP_RUNTIME=0 /Users/margokyian/Downloads/Godot.app/Contents/MacOS/Godot
+ ```
+ 
+-A/D move, Space jumps, E interacts. After fitting, Shift runs, X dashes, W/S climb, left click strikes. Hold Ctrl near a ring in Power Shaft and release to calibrate the reel. Landing or a charge lamp restores Dash. Escape opens pause. Level select is practice. Continue reads user://story_progress_v1.json. The internal project name stays structure for save compatibility.
++A/D move, Space jumps, E interacts. After fitting, Shift runs, X dashes, W/S climb, left click strikes. Hold Ctrl near a ring in Power Shaft and release to calibrate the reel. Landing or a charge lamp restores Dash. Inside the house, F fires a pulse in the facing direction. Escape opens pause. Level select is practice. Continue reads user://story_progress_v1.json. The internal project name stays structure for save compatibility.
+ 
+ See [campaign](docs/CAMPAIGN.md), [QA commands](docs/polish/TEST_REPORT.md), [release gates](docs/polish/RELEASE_CHECKLIST.md) and [known limitations](docs/polish/KNOWN_ISSUES.md). Use a separate QA profile for menu tests because they write preferences. The old office generator overwrites hand edits. Debug shortcuts require a debug build and PROSTHESIS_DEBUG=1.
+--- a/docs/CAMPAIGN.md
++++ b/docs/CAMPAIGN.md
+@@ -8,7 +8,7 @@
+ | Power Shaft | Breaker floor, Lift Well, Counterweight, Bus Bars | Ride to the live terraces and choose a low or high landing after the final swing. |
+ | Outer Works | Windbreak, West Truss, Skybridge, Gale Deck | Launch single swings, transfer between rings, and dash after the last release. The Skybridge carrier returns to the island. |
+ | Production Block | Sorting Floor, Switchyard, Press Line, Rolling Mill | Power the lower carrier with the isolator or dash from the inspection shelves. Read the press cycle before crossing. |
+-| The Last Relay | Signal Vault, Watch Room, Return Loop, Crown Channel, Uplink | Rest at the watch room, climb the marked grip rails, and use the high rings to reach the transmitter. |
++| The Last Relay | Signal Vault, Watch Room, Return Loop, Crown Channel, Uplink, Vestibule, Archive, Study | Rest at the watch room, climb the marked grip rails, and use the high rings to reach the transmitter. Enter the house, defeat four guards and counter the Director during recovery. |
+ 
+ ## Controls
+ 
+@@ -16,6 +16,7 @@
+ - W and S climb the brass grip rails in campaign rooms. Space pushes away from a grip rail. S drops through one-way shelves.
+ - X dashes once in the held direction. With no direction held, it dashes toward the facing direction. Solid ground and the square charge lamps restore the dash.
+ - Hold Ctrl when a ring is outlined to attach the tether. Steer during the swing, then release Ctrl to carry speed. Space also releases the tether. A dash cuts the tether and gives a new impulse.
++- In the house, F fires a forward pulse. Dash through the shield or wait for an opening. Jump or grapple over the floor surge. Continue after a completed legacy Uplink save now enters the house.
+ - Left mouse strikes, E operates workbenches, switches and doors, and Esc pauses. Settings remap the movement and interaction keys.
+ 
+ ## Saves and testing
+@@ -24,6 +25,6 @@
+ 
+ `tests/motion_metrics.gd` measures stopping distance, jump distance and height, dash exit, lift momentum and a grazing corner. Set `PROSTHESIS_METRIC_SHOTS` to a directory to capture movement poses in a graphical run. `tests/movement_lab.gd` covers tether release timing, aimed attachment from a wall, and dashing before and after using the tether.
+ 
+-`tests/trials_regression.gd` drives all 22 rooms with keyboard and mouse events. `PROSTHESIS_TIMING_VARIATION` accepts `-1` or `1` to test nearby launch positions and input timings. `PROSTHESIS_SHOT_DIR` captures the route during a graphical run. `PROSTHESIS_SMALL_VIEW=1` selects 800×600 and `PROSTHESIS_FULLSCREEN=1` selects fullscreen. With `PROSTHESIS_CAPTURE_CHAIN=1`, the capture includes a frame sequence of the Crown Channel crossing.
++`tests/trials_regression.gd` drives all 25 rooms with keyboard and mouse events. `PROSTHESIS_TIMING_VARIATION` accepts `-1` or `1` to test nearby launch positions and input timings. `PROSTHESIS_SHOT_DIR` captures the route during a graphical run. `PROSTHESIS_SMALL_VIEW=1` selects 800×600 and `PROSTHESIS_FULLSCREEN=1` selects fullscreen. With `PROSTHESIS_CAPTURE_CHAIN=1`, the capture includes a frame sequence of the Crown Channel crossing.
+ 
+ `tests/route_audit.gd` tries nine patterns of periodic jumping and forward input in the campaign route rooms. It checks how quickly each return lamp restores the character. `PROSTHESIS_ENFORCE_ROUTES=1` also fails the check when one of these patterns reaches an open exit outside the Watch Room.
+--- a/docs/polish/GDD_COMPLIANCE.md
++++ b/docs/polish/GDD_COMPLIANCE.md
+@@ -1,4 +1,6 @@
+ # Відповідність робочому GDD Sirius Team
++
++Оновлено після [ігрового проходження глави 01](../chapter-01/CHAPTER_01_REPORT.md). Ранні звіти polish описують попередній зріз.
+ 
+ | Вимога | Стан | Свідчення або прогалина |
+ |---|---|---|
+@@ -11,12 +13,12 @@
+ | Гак, перенесення імпульсу і комбінації | Реалізовано | movement_lab, повний маршрут |
+ | Допомога асистентки → самостійний модуль | Реалізовано для троса | Позика, відпускання, калібрування і Continue. На виході доступ гарантовано |
+ | Самостійний виклик помічниці | Не реалізовано | Потрібні погоджені дія й анімація |
+-| Ближній бій і Dash Strike | Реалізовано проти дронів | Перевірка видимості, фаза відкритого ядра, атака рухом |
+-| Снаряди, виклик сутності | Не реалізовано | Потрібні правила, баланс і графіка |
++| Ближній бій і Dash Strike | Реалізовано проти дронів та людей | Перевірка видимості, фаза відкритого ядра, атака рухом |
++| Снаряди, виклик сутності | Частково | Pulse у будинку, діє перезарядка та перевірка стін. Виклику сутності немає |
+ | Патруль, попередження, атака, відновлення | Реалізовано | Дрон і захищений варіант із подвійним проходом |
+-| Люди, еліта й боси | Потребує погодження | Немає готового набору персонажів і босової сцени |
+-| Компанія та злочинна організація | Частково | Репліки, серійні номери, сигнал евакуації. Розслідування скорочене |
+-| Кульмінація у будівлі | Не реалізовано | Uplink завершує цей маршрут, не всю першу главу |
++| Люди, еліта й боси | Ігрова реалізація | Чотири ролі, три фази директора. Потрібні унікальні спрайти |
++| Компанія та злочинна організація | Сюжетний маршрут | Замовлення, серійні номери, передавач, архів і директор. Тексти чекають погодження |
++| Кульмінація у будівлі | Ігрова реалізація | Перемога, розкриття інформації, знищення будинку і загибель обох. Постановка тимчасова |
+ | Pixel art, освітлення, паралакс | Частково | Збережені спрайти, нове місто й дощ. Рівні різняться за деталізацією |
+ | Звуковий напрям | Частково | Два синхронні шари, SFX та оточення. Немає окремих композицій усіх жанрів |
+-| Збереження, пауза, керування, титри | Реалізовано для зрізу | JSON v1, ConfigFile, меню і тести |
++| Збереження, пауза, керування, титри | Перевірено автоматично | JSON v1, перенос Uplink, Continue, налаштування, титри |
+--- /dev/null
++++ b/docs/chapter-01/ANIMATION_REQUIREMENTS.md
+@@ -0,0 +1,24 @@
++# Рух Моргана
++
++Збережено ggmain, walk-sheet, fight-sheet та prosthesis_motion. Джерела для нових кліпів — прозорі PNG і пошаровий Aseprite. Герой дивиться праворуч. Для кожного рядка нижче наведено цільове технічне завдання на окремий кліп. Ці числа не є описом кількості унікальних авторських кадрів у наявних атласах.
++
++|Стан|Реалізація зараз|Кадр px|Кадрів|FPS|Якір стоп X,Y і синхронізація|
++|---|---|---|---:|---:|---|
++|Idle|Авторський цикл|32×48|4|6|16,47, дихання|
++|Walk|Крок і асиметричне кульгання до примірки|32×48|6|10|16,47, не зсувати підошву|
++|Run|8 поз за відстанню 86 px|32×48|8|16|16,47, контакти 1 і 5|
++|Jump|Старт і підйом за швидкістю|32×48|4|18|16,47, відрив на 2|
++|Fall|Перехід до падіння|32×48|4|10|16,47, цикл плаща|
++|Land|Дві пози за силою удару|32×48|3|24|16,47, стиснення на 1|
++|Dash|Три пози й слід|64×48|4|24|32,47, фініш на 0,165 с|
++|Wall Slide|Поза утримання і реверс Climb, самовільного ковзання немає|32×48|4|10|16,47, долоня X=28|
++|Wall Kick|Поза відштовхування за wall_jump_lock|48×48|4|24|24,47, стопа біля стіни на 1|
++|Grappling Hook|Захоплення, розгін і відпускання з окремою лінією|48×48|6|18|24,47, порт 31,23, цикл 3–4|
++|Melee Attack|Авторський удар лівою|48×48|6|12,5|24,47, контакт 0,06–0,24 с|
++|Ranged Attack|Тимчасово удар із віддачею та імпульсом|48×48|4|12,5|24,47, викид на 2|
++|Dash Strike|Дотик у ривку, іскри й відгук камери|64×48|4|24|32,47, контакт за перетином|
++|Hurt|Коротка зміна двох поз гальмування та тону|32×48|3|18|16,47, повернути керування без затримки|
++|Death|Тимчасове осідання та поворот перед поверненням|64×48|8|12|32,47, лежача поза на 8|
++|Interact|Короткий нахил до столу|48×48|4|17|24,47, торкання на 2–3|
++
++Пріоритет для художника мають Death, Hurt, Ranged, Interact і Dash Strike. Необхідно зберегти окуляри, лінію пальта та силует ученого. Для прологу потрібна версія без функціонального протеза. Пози не дублювати для збільшення лічильника кадрів. Перевіряти на світлому й темному фоні та при віддзеркаленні.
+--- /dev/null
++++ b/docs/chapter-01/ART_ASSET_REQUIREMENTS.md
+@@ -0,0 +1,14 @@
++# Арт і рішення для погодження
++
++Панорама й портрет взято з 1.png. Для assets/chapter використано окремі фрагменти 4.png. Аркуш містить підписи й нерегулярні проміжки. Вирізки використано як декоративні спрайти, без колізій. Сітка ігрової геометрії збережена. 2.png є орієнтиром для героя, 3.png для контрасту країв. Джерела gg і ggmain залишено без перезапису.
++
++|Пріоритет|Потреба|Умова приймання|
++|---|---|---|
++|P0|Унікальний Директор|96×80, стопи 48,79. Idle 6×8 FPS, підготовка 8×12, розгін 6×12, удар 4×16, відновлення 8×10, поразка 10×12. Окремі шари щита та передач|
++|P0|Завершення глави|Три плани фасаду по 480×270, окремі перекриття, вікна й уламки, 12 кадрів руйнування при 12 FPS. Зберегти загибель обох|
++|P0|Чотири ролі організації|Розрізнити гвардійця й дозорця без зміни кольору. 64×64, якір 32,63, по 6–8 кадрів підготовки, атаки, відновлення. Зараз три аркуші на чотири ролі|
++|P1|Будинок та архів|Три окремі безшовні декорації 424×228, варіанти стін без розтягу, двері 36×64, читабельність героїв на Y=152|
++|P1|Портрети, демонстрація, реквізит|Морган, асистентка, правління, директор. Портрети 96×96. Окремо видимий дослід на старті й 4 кадри калібрування|
++|P1|Музичний фінал|Звести окрему кульмінацію та титри з поточними 16-секундними шарами. Перевірити на навушниках і динаміках|
++
++Sirius Team має погодити назву посади Director, текст про контрольні коди та клініки, перший доступ до Pulse, англійські репліки й тимчасовий механічний каркас. Це конкретизація сюжету для ігрової перевірки. Продовження історії не додано. Перед розповсюдженням звірити права й умови атрибуції Gangsters, UI, шрифтів, концептів, аудіо та решти бібліотеки, включеної в пакет.
+--- /dev/null
++++ b/docs/chapter-01/BOSS_DESIGN.md
+@@ -0,0 +1,15 @@
++# Директор · кімната 25
++
++**Візуальна реалізація тимчасова.** У прототипі є рухомий каркас із двома плечовими передачами, механічними опорами, індикатором фази й портретом із командного концепту. Ноги та рух використовують Gangsters_3 в тому самому масштабі 0,48, що й інші ролі. Потрібен окремий силует і повний набір анімацій боса.
++
++Вхід до Study є окремою точкою Continue. Початковий дистанційний інтервал 2,8 с. Блакитний щит захищає до завершення атаки. Помаранчева лінія, круговий відлік, текст і позиційний звук передують активній фазі. Захист від спалахів зберігає напрямок небезпеки.
++
++|HP|Прийом|Попередження|Можливість контратаки|
++|---|---|---|---|
++|9–7|Розгін на 0,48 с у зафіксованому напрямку|0,76 с|Ухилення ривком або по висоті, 1,24 с на відповідь|
++|6–4|Удар по всій підлозі на 0,23 с|0,76 с|Стрибок чи трос на висоту Y ≤ 125, 1,24 с на відповідь|
++|3–1|Чергування атак|0,56 с|Після відступу 0,94 с на контратаку|
++
++Фаза визначається за HP, зміна прийому відбувається при наступному замаху. Майстерний гравець може обійтися без троса. Умова перемоги перевіряє HP, без примусової комбінації клавіш. Після поразки снаряди зникають, керування блокується на секунду й бій відновлюється з 9 HP у директора і 5 HP у Моргана.
++
++Перемога запускає 15-секундну сцену. Директор розкриває наявність примусового контролю суглобів. Морган передає інформацію клінікам. Директор знищує будинок, обидва гинуть. Після успішного запису campaign_complete відкриваються титри. При помилці запису гравець може повторити його через Interact. У Practice фінал повертає до меню без зміни слота.
+--- /dev/null
++++ b/docs/chapter-01/CHAPTER_01_REPORT.md
+@@ -0,0 +1,29 @@
++# PROSTHESIS · Глава 01
++
++**Статус — внутрішня версія для плейтесту Sirius Team.** У Godot 4.8 доступний маршрут від New game до титрів. До 22 наявних кімнат додано Vestibule, Archive і Study. П’ять груп практики збережено. Комерційний випуск залежить від художніх матеріалів, ручної перевірки, прав та автономної збірки.
++
++[Запуск пакета і ручна перевірка](PLAYTEST_GUIDE.md) · [Порівняння 22 кімнат](COMPARE.html) · [Сцена боса](after/25-study.png) · [Титри](full/ending.png)
++
++## Журнал розробки
++
++1. Перевірено інструкції, GDD, матеріали, попередні звіти та дійсну версію рушія. У каталозі проєкту немає історії Git. Перед редагуванням зафіксовано контрольні суми, робота відбувалася у копії з окремим профілем QA.
++2. Знято початкові кадри кожної кімнати. На наявну геометрію додано окремі профілі декоративних деталей, локальні ореоли, частинки, тонування й варіації паралаксу міста. [Таблиця та кадри](LEVEL_DESIGN_AUDIT.md). Базові тести ресурсів і руху пройшли.
++3. Збережено авторські атласи. Синхронізовано віддачу, коротку реакцію на шкоду, взаємодію, індикацію троса, слід ривка та акценти калібрування. У Display додано два параметри комфорту. Проведено тести руху, меню і гака. [Анімації](ANIMATION_REQUIREMENTS.md).
++4. Після Uplink герой проникає в будинок. Додано чотири ролі, імпульс F з перепризначенням, перевірку стін, можливість ухилитися, відновлення між залами й фінального противника. Початковий сюжет, позика та калібрування троса збережені. [Противники](ENEMY_DESIGN.md) · [Директор](BOSS_DESIGN.md).
++5. Після перемоги директор розкриває інформацію і знищує будинок. Морган і директор гинуть. Продовження історії немає. Вихід використовує чинний механізм advance_room. Формат JSON v1 і ім’я основного проєкту structure залишені. Старий завершений Uplink відкриває вестибюль. Успішне завершення Study відкриває титри через Continue.
++6. Зведено позиційні сигнали з наявними доріжками і лімітером. Перевірено п’ять шин та піки WAV. Повторно перевірено сцену після виправлень. Випробувано PCK через --main-pack з окремим профілем збережень. [Профіль та звук](PERFORMANCE_REPORT.md).
++
++## Докази
++
++|Перевірка|Результат і журнал|
++|---|---|
++|Головна сцена й ресурси|[Запуск](logs/final-main.log), [154 перевірено, 0 помилок](logs/final-resource_integrity.log)|
++|Рух і бій|[Контролер](logs/final-gameplay_regression.log), [гак](logs/final-movement_lab.log), [регресії](logs/final-release_regression.log), [13 перевірок будинку](logs/final-house_regression.log)|
++|Меню й кабінет|[Меню](logs/final-menu_regression.log), [кабінет](logs/final-office_regression.log), [керування](soak/keys.png), [доступність](soak/access.png)|
++|Періодичні стрибки|[19 кімнат, 9 варіантів](logs/final-route_audit.log). Лише вахтова допускає такий обхід. 1399 повернень, максимум 10 тактів|
++|Проєкт від меню до титрів|[Без графіки](logs/final-trials_regression.log) і [Metal](logs/full-trials_regression.log). 25 кімнат, 382,7 с симуляції, смерть і перемога, перевірка Practice|
++|Внутрішній PCK|[Параметри та SHA-256](logs/pack-info.txt), [запуск](logs/pack-start.log), [маршрут](logs/pack-route.log) і [Metal](logs/pack-metal.log). В усіх код виходу 0|
++
++Кампанію проходив скрипт з подіями клавіатури й миші. Пряме завантаження сцен у галереї й профайлері використовується лише для вимірювань. Пройдено групові регресії після пов’язаних змін. Окремих повних прогонів після кожного малюнка чи правки репліки немає.
++
++[Потреби художників](ART_ASSET_REQUIREMENTS.md) · [Невирішене й попередні збої](KNOWN_ISSUES.md) · [Умови випуску](RELEASE_CHECKLIST.md) · [GDD](../polish/GDD_COMPLIANCE.md) · [Файли](FILES.txt) · [Текстовий diff](CHANGES.diff)
+--- /dev/null
++++ b/docs/chapter-01/COMPARE.html
+@@ -0,0 +1,17 @@
++<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PROSTHESIS · Chapter 01</title>
++<style>body{margin:4vw auto;max-width:1152px;background:#0c141d;color:#f6ddbb;font:17px system-ui;padding:0 12px}
++h1{font-size:clamp(23px,4vw,36px);letter-spacing:.04em;margin-bottom:8px}p{color:#92cfc7}
++select,button{background:#1b303a;color:inherit;border:1px solid #977a52;padding:11px;font:inherit}figure{position:relative;margin:16px 0;border:1px solid #a4774e}img{width:100%;display:block}
++#new{position:absolute;inset:0}input{width:100%;margin:0;accent-color:#eaa95b}nav{display:flex;gap:8px}select{flex:1}
++figure:after{content:"";position:absolute;left:var(--p);width:2px;top:0;bottom:0;background:#fbc274}footer{display:flex;justify-content:space-between}</style>
++<h1>PROSTHESIS · Кімнати глави 01</h1><p>Пересувайте повзунок, щоб порівняти той самий вхід до і після змін.</p><nav><button id="prev" aria-label="Попередня">←</button><select id="room" aria-label="Кімната"></select><button id="next" aria-label="Наступна">→</button></nav>
++<figure><img id="old" alt="Початковий стан"><img id="new" alt="Оновлений стан"></figure>
++<input id="split" type="range" min="0" max="100" value="50" aria-label="Межа порівняння"><footer><span>Після</span><span>До</span></footer>
++<script>const files=['01-area_1_lab.png', '02-area_2.png', '03-calibration.png', '04-load_frame.png', '05-test_bay.png', '06-area_3.png', '07-lift_well.png', '08-counterweight.png', '09-bus_bars.png', '10-windbreak.png', '11-west_truss.png', '12-skybridge.png', '13-gale_deck.png', '14-sorting_floor.png', '15-switchyard.png', '16-press_line.png', '17-rolling_mill.png', '18-signal_vault.png', '19-watch_room.png', '20-return_loop.png', '21-crown_channel.png', '22-uplink.png'];
++const choice=document.querySelector("select"),slider=document.querySelector("input"),current=document.getElementById("new");
++files.forEach(n=>choice.add(new Option(n.slice(0,-4).replaceAll("_"," "),n)));
++function show(){document.getElementById("old").src="before/"+choice.value;current.src="after/"+choice.value;}
++function splitAt(){current.style.clipPath="inset(0 "+(100-slider.value)+"% 0 0)";document.querySelector("figure").style.setProperty("--p",slider.value+"%");}
++choice.onchange=show;slider.oninput=splitAt;
++function move(k){choice.selectedIndex=(choice.selectedIndex+k+files.length)%files.length;show()}
++document.querySelector("#next").onclick=()=>move(1);document.querySelector("#prev").onclick=()=>move(-1);show();splitAt();</script></html>--- /dev/null
++++ b/docs/chapter-01/ENEMY_DESIGN.md
+@@ -0,0 +1,14 @@
++# Противники будинку
++
++Дрони майстерні та полігону зберігають патруль і вразливе ядро. Нові люди з’являються після Uplink. За їхні стани відповідає syndicate.gd. Вони приймають той самий виклик take_hit, що й дрон. Для кожної ролі є окремий момент, коли ризик виправданий.
++
++|Роль|HP|Рух і сигнал|Як відповісти|
++|---|---:|---|---|
++|Collector|3|Зближення 64 px/s, коротка помаранчева лінія|Відійти, ударити під час замаху й перервати його|
++|Lookout|3|Прицілюється в позицію на початку попередження, постріл 158 px/s|Перестрибнути траєкторію, скоротити відстань|
++|Piston runner|4|Фіксує напрямок. Броня під час замаху й розгону 490 px/s|Ухилитися або пройти над ним. Атакувати після гальмування|
++|House guard|4|Зближення 82 px/s з блакитним щитом|Пройти ривком через захист або дочекатися відновлення|
++
++Гравець має 5 HP на кімнату, захист на 0,85 с після влучання та невразливість у ривку. ЛКМ і контактний ривок знімають 2 HP. Імпульс знімає 1 HP, активується через 80 мс, летить горизонтально за напрямком персонажа зі швидкістю 360 px/s. Анімація блокує переміщення на 0,32 с. Наступний постріл доступний через 0,86 с. Вихід із гака відбувається на початку удару. Траєкторію між тактами перевіряє фізичний промінь, включно з геометрією шару 256.
++
++У двох залах хвилі йдуть послідовно. Після загибелі повторюється кімната. Поза будинком дія Pulse заблокована. Точні числа є стартовим балансом для тестування. Автоматика з ідеальним таймінгом проходить обидва зали без втрати HP. Перевірити на людях, чи достатньо часу зрозуміти правила щита до першої поразки.
+--- /dev/null
++++ b/docs/chapter-01/KNOWN_ISSUES.md
+@@ -0,0 +1,15 @@
++# Відомі обмеження
++
++- Авторського комплекту директора немає. Каркас, портрет і базове тіло тимчасові. Четверта роль повторно використовує один із трьох комплектів. Деталі у [специфікації графіки](ART_ASSET_REQUIREMENTS.md).
++- Для смерті, отримання шкоди, взаємодії, пострілу та деяких переходів бракує окремих авторських кадрів. Перелік і розміри наведені у [специфікації анімацій](ANIMATION_REQUIREMENTS.md). Вступна демонстрація відбувається через навчання і репліки. Немає постановки перед видимим правлінням.
++- Мініатюрні фрагменти концептів при збільшенні мають іншу щільність деталізації, ніж оригінальні тайли. Висота трьох залів і профіль підлоги однакові. Фінал показаний ігровою сценою з уламками й титрами. Окремі кадри зовнішнього руйнування ще потрібні.
++- Бій перевірено автоматикою з точним таймінгом. Вона не оцінює складність для новачків. Сценарій про контрольні коди та позиція Pulse в прогресії потребують командного рішення. Самостійний виклик асистентки не впроваджено, її функція в цій главі прив’язана до шахти й радіо.
++- Аудіо має два синхронні шари. Бракує окремої композиції для кульмінації, слухового тесту на різній акустиці й фінального мастерингу. Права на всі матеріали в PCK необхідно звірити перед поширенням.
++- Ручного проходження, годинного тесту, незалежного тесту на іншому Mac і перевірки підписаного застосунку немає. Для автономного експорту відсутні шаблони Godot 4.8 macOS. Файл PCK потребує Godot.
++- MCP Toolkit перевіряє GODOT_TESTED_MAX_VERSION у addons/godot_mcp_toolkit/versioning/mcp_version_utils.gd. Поріг 4.7.0 нижчий за 4.8, тому plugin.gd видає попередження під час імпорту. Плагін і рушій залишено без оновлення. Виклики MCP недоступні у сесії, використано CLI та SceneTree. Пакет не містить плагіна.
++
++## Виправлені збої
++
++Журнали попередніх спроб збережено для діагностики. Перевірка прив’язок помилково вважала власну X зайнятою. Ранній варіант кімнати залишав об’єкти дверей при перевірці ресурсів, викликав застарілу функцію паузи та допускав удар старого боса після відродження. У headless звук створював порожній Tween. Виправлено життєвий цикл об’єктів, фільтрацію клавіш, від’єднання обробника та вимкнення фізики попереднього противника. Перше завантаження текстур інтер’єру не утримувало ресурс під час малювання. Замінено на preload.
++
++Початкове вікно macOS ігнорувало запитані розміри, один запуск зупинився на перевірці вікна. Одна версія профайлера неправильно завантажувала автозавантаження й була зупинена. Виправлено порядок завантаження та перевірено меню через SubViewport. Перший імпорт чистої копії для пакування повідомляв про відсутні імпортовані файли теми до формування кешу. Повторний імпорт, експорт і проходження пакета успішні. Для актуальних результатів дивіться final-*, full-*, pack-* і soak-* у logs.
+--- /dev/null
++++ b/docs/chapter-01/LEVEL_DESIGN_AUDIT.md
+@@ -0,0 +1,35 @@
++# Маршрут глави 01
++
++Шкала складності від 1 до 5. Час у секундах є оцінкою першої спроби людини. Вхід доступний у кожній кімнаті. Для проміжних ламп вказано координату X з масиву checkpoints сцени. Порівняння відкривається в [локальній галереї](COMPARE.html).
++
++|№|Кімната|Сюжет|Механіка|Перешкода|Противник|Складність|Контроль|Образ|Секунди|Кадри|
++|---|---|---|---|---|---|---|---|---|---|---|
++|1|Кабінет|Причина досліду|Навчання руху й взаємодії|Ящик і креслення|—|1|Вхід|Годинник над столом|75|[до](before/01-area_1_lab.png) · [після](after/01-area_1_lab.png)|
++|2|Майстерня|Демонстрація для компанії|Примірка, ривок, збір|Бар'єр і котушка|Дрон|2|GapApproach, Relay, TestBay|Латунна арка|105|[до](before/02-area_2.png) · [після](after/02-area_2.png)|
++|3|Калібрування|Перше навантаження|Висота стрибка|Низький кожух і яма|—|2|X 207, 315, 590|Вентиль стенда|40|[до](before/03-calibration.png) · [після](after/03-calibration.png)|
++|4|Рама|Замовлення правління|Точне приземлення|Приймальні плити|—|2|X 199, 318, 584|Висока ніша|40|[до](before/04-load_frame.png) · [після](after/04-load_frame.png)|
++|5|Полігон|Переведення медичних виробів до охорони|Контратака у відкриту фазу|Захист ядра|Два дрони|3|X 190, 391|Годинникова вежа|65|[до](before/05-test_bay.png) · [після](after/05-test_bay.png)|
++|6|Шахта|Асистентка позичає трос|Захоплення та відпускання|Електрика, ліфт|—|3|BreakerApproach, Relay, Transfer|Манометр і холодна сталь|110|[до](before/06-area_3.png) · [після](after/06-area_3.png)|
++|7|Колодязь|Власна котушка|Пересадка на ліфт|Струм на настилі|—|2|X 276, 547|Вузьке тепле вікно|45|[до](before/07-lift_well.png) · [після](after/07-lift_well.png)|
++|8|Противага|Заміна зруйнованих сходів|Рухомий старт і трос|Високий уступ|—|3|X 251, 395, 554|Герб над приводом|65|[до](before/08-counterweight.png) · [після](after/08-counterweight.png)|
++|9|Шини|Живлення маяка|Трос і заряд|Імпульсна підлога|—|3|X 365, 739|Вид на міст|55|[до](before/09-bus_bars.png) · [після](after/09-bus_bars.png)|
++|10|Вітрозахист|Вихід до міста|Вільна дуга|Розрив мосту|—|2|X 379, 128|Газовий ліхтар|35|[до](before/10-windbreak.png) · [після](after/10-windbreak.png)|
++|11|Західна ферма|Обвал прольоту|Перехоплення й ривок|Дальній приймач|—|3|X 488|Темна арка на мідному небі|50|[до](before/11-west_truss.png) · [після](after/11-west_truss.png)|
++|12|Небесний міст|Пошук діючої фабрики|Трос і рухома опора|Зворотний рейс|—|3|X 294|Синя імла і ліхтар|60|[до](before/12-skybridge.png) · [після](after/12-skybridge.png)|
++|13|Штормова палуба|Остання опора скелі|Серія перехоплень|Дві широкі прірви|—|4|X 496, 852|Прапор і фіолетова злива|75|[до](before/13-gale_deck.png) · [після](after/13-gale_deck.png)|
++|14|Сортування|Зіставлення номерів партій|Вибір верхнього або нижнього шляху|Рубильник і струм|—|3|X 217, 680|Майстерня у стіні|80|[до](before/14-sorting_floor.png) · [після](after/14-sorting_floor.png)|
++|15|Розв’язка|Пошук лінії передачі|Ліфт із виходом на гак|Електричний настил|—|3|X 321, 566|Приладова панель|55|[до](before/15-switchyard.png) · [після](after/15-switchyard.png)|
++|16|Преси|Огляд виробництва|Вибір моменту|Хід преса|—|4|X 194, 476|Бічний регулятор|60|[до](before/16-press_line.png) · [після](after/16-press_line.png)|
++|17|Прокатний стан|Виявлення модифікацій|Комбінація механізмів|Преси й рухомі платформи|—|4|X 199, 309, 628|Високе вікно|75|[до](before/17-rolling_mill.png) · [після](after/17-rolling_mill.png)|
++|18|Сховище сигналу|Пошук причини мовчання|Низький стрибок і два гаки|Перемичка|—|3|X 213|Вхідна арка|50|[до](before/18-signal_vault.png) · [після](after/18-signal_vault.png)|
++|19|Вахтова|Асистентка викриває власників|Перепочинок, радіо|Короткий перехід|—|1|X 274|Панорама міста|25|[до](before/19-watch_room.png) · [після](after/19-watch_room.png)|
++|20|Зворотна лінія|Відновлення кола|Стіна, гак, ривок|Латунне зчеплення|—|4|X 291|Дирижабль|65|[до](before/20-return_loop.png) · [після](after/20-return_loop.png)|
++|21|Верхній канал|Виведення сигналу|Серія захоплень|Ізолятори|—|4|X 204, 285, 616|Знак організації|70|[до](before/21-crown_channel.png) · [після](after/21-crown_channel.png)|
++|22|Uplink|Відправка креслень та адреса|Штурм висоти і передача|Струм, кільця, термінал|—|5|X 224, 620, 919|Міст у проймі|85|[до](before/22-uplink.png) · [після](after/22-uplink.png)|
++|23|Вестибюль|Проникнення|Імпульс і ухилення|Дві хвилі|Збирач і дозорець|2|Вхід|Вітраж і місто|45|[після](after/23-vestibule.png)|
++|24|Архів|Медичні картки завербованих|Ривок через щит|Розгін і блок|Бігун та гвардієць|3|Вхід|Архівні стелажі|60|[після](after/24-archive.png)|
++|25|Кабінет директора|Викриття і загибель обох|Ухилення, висота, контратака|Три фази та обвал|Директор|5|Вхід|Панорамний годинник і дві підвіски|100|[після](after/25-study.png)|
++
++Перші п’ять кімнат вводять, пояснюють і перевіряють стрибок та ривок. Шахта вводить трос. На мостах треба контролювати момент відпускання, на заводі ще й читати цикл небезпеки. Вахтова дає перепочинок перед останнім поєднанням рухів. У будинку знову є безпечна дистанція для вивчення імпульсу.
++
++Найближчі повтори є в парах 03–04 і 11–13. У першій парі різняться висота стрибка і точність посадки, у другій довжина ланцюга та перезарядка. Збережено геометрію й усі маршрути. Замінено акценти, ракурс міста й тонування. У 23–25 повторюється пласка арена. Це зручно для читання підготовки атаки, але різноманітність інтер’єрів ще потребує роботи художника.
+--- /dev/null
++++ b/docs/chapter-01/PERFORMANCE_REPORT.md
+@@ -0,0 +1,19 @@
++# Профілювання
++
++Godot 4.8 stable 6b1d9928d, macOS Apple M3 Pro, Metal 4.0, Forward+. Джерело — [30 вимірювань](logs/soak-chapter_profile.log). П’ять циклів по шість відрізків тривалістю 5,1 с, разом 153 с без розігріву й завантажень. Реальний час, без fixed-fps. Фактичний кадр 3024×1898. Вимірюється час між process_frame. У таблиці наведено діапазон середніх FPS та найгірші перцентилі серед відрізків. Пам’ять — останній показник OS.get_static_memory_usage, без виміру RSS і VRAM.
++
++|Сцена|Відрізки|FPS|p95 мс|p99 мс|Статична пам’ять MiB|Вузли|Макс. виклики малювання|
++|---|---:|---|---:|---:|---:|---:|---:|
++|area_1_lab|5|112.4–119.8|16.58|16.89|114.86|348|28|
++|skybridge|10|111.0–120.0|16.66|17.00|114.47|357|68|
++|rolling_mill|5|117.1–119.8|9.23|17.43|114.38|364|35|
++|uplink|5|110.4–119.8|17.29|17.51|114.47|387|72|
++|study|5|110.2–119.8|17.98|18.23|114.25|309|75|
++
++Після прогріву навантаження стабілізується. Для кабінету на другому та п’ятому циклах отримано 120 438 129 і 120 439 545 байтів. Є окремі інтервали понад 16,67 мс. Під час частини вимірювань на комп’ютері виконувалися інші завдання. Це коротка перевірка повторного завантаження, довготривалий витік не виключений. Профіль охоплює входи, рух механізмів та активність боса, без повного бою в кожному відрізку.
++
++Окреме [проходження Metal](logs/full-trials_regression.log) та [запуск пакета](logs/pack-metal.log) використовують фіксований крок. 382,7 с означають час симуляції. Ці запуски не визначають реальний FPS. Для повторення задайте GALLERY на створену папку, PROSTHESIS_PROFILE_CYCLES=5 і запустіть tests/chapter_profile.gd у графічному режимі без --fixed-fps.
++
++## Звук
++
++[Вимірювання PCM](logs/audio-pcm.txt) охоплюють сім ефектів і дві доріжки 16 с, mono 22050 Гц. Насичених семплів не виявлено. Різниця крайніх значень flywheel і night_shift становить 0,00003 і 0,00012. Увімкнено лімітер Master із межею −1,5 дБ. Вибіркові піки під час профілювання становили −19,24 дБ на Master, −15,81 на Music, −29,61 на Ambience, −15,74 на SFX і −18,37 на UI. Це спостереження за шинами при тестових налаштуваннях. Воно не гарантує відсутності коротких міжсемплових піків у всіх комбінаціях гучності. Потрібен слуховий контроль стиків, низьких частот, просторових сигналів і кульмінації.
+--- /dev/null
++++ b/docs/chapter-01/PLAYTEST_GUIDE.md
+@@ -0,0 +1,22 @@
++# Ручна перевірка Sirius Team
++
++Виділіть щонайменше 45 хвилин. Перший учасник проходить гру без підказок спостерігача. Другий намагається зламати переходи, контрольні точки й паузу. Для кожної спроби запишіть модель Mac, роздільність, версію Godot, кімнату, час до виходу, кількість смертей, останню зрозумілу команду та відео помилки за можливості.
++
++## Запуск
++
++Внутрішній PCK використовує окрему папку збережень Sirius_Chapter01_Test. Для перевірки оригінального проєкту використовуйте окремий профіль користувача. Нова кампанія оновлює слот при збереженні.
++
++```sh
++/Users/margokyian/Downloads/Godot.app/Contents/MacOS/Godot --main-pack /Users/margokyian/prosthesis/docs/chapter-01/Prosthesis-Ch01.pck
++```
++
++1. Пройдіть меню стрілками й Enter. У Display вимкніть тряску і зменште спалахи. Змініть Pulse з F на вільну клавішу, спробуйте призначити A двічі. Перезапустіть програму, звірте підказки та поверніть F.
++2. У кабінеті зафіксуйте, коли стає зрозумілою потреба у протезі. Перевірте, що до примірки герой кульгає, ривок, постріл і атака недоступні. Завершіть завдання A/D, Space та E. Спробуйте відкрити двері раніше.
++3. Приміряйте протез. Перевірте Shift, короткий і довгий Space, X у повітрі та повторне відновлення на землі. ЛКМ має бити в напрямку героя. Удар через стіну не діє. На полігоні дочекайтесь відкритого ядра.
++4. У шахті позичте трос. Затисніть Ctrl біля кільця, відпустіть у дузі. Вийдіть і відновіть гру після калібрування. Перевірте власний трос у Lift Well. На мостах запишіть точку, де втрачаєте орієнтир або відпускаєте гак зарано.
++5. Перевірте обидві дороги на сортуванні, цикл преса, смерть на струмі, збереження лампи та повернення через Continue після закриття процесу. Перепочиньте у Watch Room. Дійдіть до Uplink, спершу спробуйте двері, потім увімкніть передавач.
++6. У будинку порівняйте ЛКМ, ривок і F за часом перемоги та ризиком. Перевірте поворот A/D, відсутність наведення мишею, постріл у стіну, паузу в польоті снаряда, щит, відновлення й обидві хвилі.
++7. У директора загиньте, потім спробуйте Restart і Continue. Чи зрозуміло, коли атакувати? Порівняйте стрибок та Ctrl проти удару по підлозі. Спробуйте натиснути E багато разів перед фіналом. Перевірте передачу даних, знищення будинку, загибель обох і титри. Continue після завершення має повертати до титрів.
++8. Повторіть у Practice, звірте незмінність сюжетного слота. Перевірте системне закриття, згортання, зміну екрана і відновлення аудіо. Упродовж години змінюйте кімнати, повторюйте бій та фіксуйте пам’ять кожні 10 хвилин.
++
++Після сесії попросіть учасника переказати мотив асистентки, зв’язок компанії з організацією та причину руйнування будинку. Порівняйте фактичний час із таблицею кімнат. Блокери переходу, пошкодження збереження та провал крізь геометрію потребують повторного відтворення до наступної збірки.
+--- /dev/null
++++ b/docs/chapter-01/RELEASE_CHECKLIST.md
+@@ -0,0 +1,10 @@
++# Контроль перед випуском
++
++- [x] Імпорт 4.8, запуск головної сцени, 154 ресурси та регресії руху, паузи, навчання і збережень.
++- [x] Повний автоматичний маршрут через 25 кімнат із графікою та без неї. Поразка, відновлення бою, перемога, титри і Continue.
++- [x] Сумісність старого завершення Uplink. П'ять входів у Practice, ізоляція слота.
++- [x] 22 пари кадрів і три нові сцени. Меню у двох SubViewport, Retina, короткий профіль і вимірювання звуку.
++- [x] Внутрішній PCK для Godot 4.8. Зібраний в окремій копії без addons, tools, tests, docs, кореневих тестових сцен і area_template. Окремий профіль Sirius_Chapter01_Test. Перевірено файли журналу export-pack і два маршрути з зовнішнім тестовим драйвером.
++- [ ] Затвердити сценарій, складність, остаточну графіку, музику, права й атрибуцію. У пакеті лишається частина невикористаної бібліотеки графіки.
++- [ ] Провести ручний плейтест, годинне навантаження, чисте встановлення, тест переходів між моніторами й системного виходу.
++- [ ] Встановити сумісні macOS export templates. Зібрати, підписати й перевірити автономний застосунок на іншому Mac. До цього використовувати PCK лише всередині Sirius Team.

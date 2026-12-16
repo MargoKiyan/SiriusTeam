@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dx2m7r8nu2he0"]
+
+[ext_resource type="Script" uid="uid://jr218ss20mou" path="res://scenes/game/main_game.gd" id="1_1oj5k"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menus/main_screen.tscn" id="2_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/menus/pause.tscn" id="3_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/hud.tscn" id="4_hud"]
+
+[node name="MainGame" type="Node" unique_id=169871863]
+script = ExtResource("1_1oj5k")
+
+[node name="LevelHolder" type="Node2D" parent="." unique_id=2086315146]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1431187386]
+layer = 10
+
+[node name="HUD" parent="UILayer" unique_id=336735396 instance=ExtResource("4_hud")]
+
+[node name="MainMenu" parent="UILayer" unique_id=463017130 instance=ExtResource("2_main")]
+
+[node name="Pause" parent="UILayer" unique_id=1375852684 instance=ExtResource("3_pause")]
+
+[node name="RoomFade" type="ColorRect" parent="UILayer" unique_id=1749145864]
+modulate = Color(1, 1, 1, 0)
+z_index = 20
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0353, 0.0588, 0.0706, 1)

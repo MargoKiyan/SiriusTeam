@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://m5pfe8r0mjol"]
+
+[ext_resource type="Texture2D" uid="uid://s35dbiofm4ih" path="res://assets/campaign/architecture/outer_city.png" id="outer_city"]
+[ext_resource type="Texture2D" uid="uid://da0hnw8j3h7ow" path="res://assets/campaign/architecture/outer_sky.png" id="outer_sky"]
+[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+[ext_resource type="Texture2D" uid="uid://brvonc6go172s" path="res://assets/campaign/architecture/wind_pier.png" id="wind_pier"]
+[ext_resource type="Texture2D" uid="uid://dmwg0l5t6d3a7" path="res://assets/campaign/architecture/wind_rig.png" id="wind_rig"]
+
+[node name="SkybridgeDressing" type="Node2D" unique_id=380723865]
+z_index = -7
+texture_filter = 1
+
+[node name="Dusk" type="Sprite2D" parent="." unique_id=1436397638]
+position = Vector2(-285, -269)
+texture = ExtResource("outer_sky")
+centered = false
+
+[node name="FarCity" type="Parallax2D" parent="." unique_id=1217349661]
+scroll_scale = Vector2(0.47, 0.83)
+
+[node name="FarBridges" type="Sprite2D" parent="FarCity" unique_id=14005655]
+position = Vector2(-260, -253)
+texture = ExtResource("outer_city")
+centered = false
+
+[node name="BridgeCarrierGantry" type="Sprite2D" parent="." unique_id=1886136734]
+position = Vector2(138, -109)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("wind_rig")
+centered = false
+
+[node name="IslandPier" type="Sprite2D" parent="." unique_id=1666344381]
+position = Vector2(247, 144)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("wind_pier")
+centered = false
+
+[node name="DriveWinch" type="Sprite2D" parent="." unique_id=1675920183]
+position = Vector2(383, 166)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("winch")
+centered = false
+
+[node name="ReceiverPier" type="Sprite2D" parent="." unique_id=890123259]
+position = Vector2(650, 145)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("wind_pier")
+centered = false

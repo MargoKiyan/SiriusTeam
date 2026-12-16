@@ -1,0 +1,26 @@
+Коригування наявної сцени area_1_lab.tscn
+
+Ширина 2048 -> 1152; внутрішня висота 256 -> 160. Підлога y=512.
+BackgroundTileMap: 150 клітинок; GroundTileMap: 191; DecorTileMap: 4; ForegroundTileMap: 2.
+Наявні тайлсети й колізії збережено. Перешкода x=384, контрольна зона (452,472).
+BackgroundParallax scroll_scale=(0.2,0.1), z=-100, без повторення.
+BackgroundSprite scale=(0.343111,0.343111), position=(576,336), пропорції збережено.
+Camera2D zoom=(3,3), limits left=0 top=336 right=1152 bottom=552, position=(40,-60), smoothing=7.
+Player та PlayerSpawn=(217,504), Player.z_index=1.
+ExitDoor=(1096,487), z_index=-2. Visual local=(0,0), scale=1.25, розмір40x50.
+ExitDoor CollisionShape2D local=(0,2), shape32x46. Status local=(-36,-44).
+Меблі та освітлення переставлено в компактній кімнаті; ручні масштаби меблів збережено.
+Навчальна логіка змінена тільки в координатах перешкоди. HUD залишається прихованим.
+
+Перевірки: office_regression пройдено: фізичний рух, стрибок, перешкода, взаємодії, двері, збереження та обробка його помилок, Continue на тестовій наявній сцені.
+Графічний запуск Godot 4.7.2: початок, центр, вихід, повернення. Перевірено покриття фоном viewport на всіх позиціях. На знімку виходу персонаж перед дверима.
+Справжній перехід на наступний рівень не перевірено: наступної сюжетної сцени немає, next_scene_path порожній. Двері зберігають прогрес і повідомляють про відсутню сцену.
+Особисті збереження не змінювалися; тести використовують тимчасові файли.
+
+Змінені файли:
+scenes/levels/world_1/area_1_lab.tscn
+scenes/levels/world_1/lab_level.gd
+scenes/levels/world_1/office/tutorial_controller.gd
+tests/office_regression.gd
+tests/office_visual.gd
+Додано цей звіт, OFFICE_COMPACT.diff і docs/screenshots/office_compact/{start,middle,exit}.png.

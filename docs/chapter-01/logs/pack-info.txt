@@ -1,0 +1,20 @@
+Godot 4.8 stable --headless --export-pack Chapter Prosthesis-Ch01.pck
+SHA256 5f982f38882ac223b2c55dd1f7974f51fbe3ed2decaefe26f772e6680e181f9a
+[preset.0]
+
+name="Chapter"
+platform="macOS"
+runnable=true
+advanced_options=false
+dedicated_server=false
+custom_features=""
+export_filter="all_resources"
+include_filter=""
+exclude_filter="scenes/levels/area_template.*,assets/legacy/*,*.aseprite,*.ase,*.zip,*.psd,*.blend,*.kra,*.md"
+export_path=""
+script_export_mode=2
+
+[preset.0.options]
+
+application/bundle_identifier="org.siriusteam.prosthesis.qa"
+application/name="Prosthesis"

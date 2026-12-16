@@ -1,0 +1,129 @@
+--- a/scenes/game/soundscape.gd
++++ b/scenes/game/soundscape.gd
+@@ -11,8 +11,13 @@
+ }
+ const MIX := {"Music": 0.65, "Ambience": 0.7, "SFX": 0.85, "UI": 0.7}
+ var voices: Array[AudioStreamPlayer] = []
+-var rhythm: AudioStreamPlayer
+-var rhythm_tween: Tween
++const CALM := preload("res://assets/audio/night_shift.wav")
++const ACTIVE := preload("res://assets/audio/drive.wav")
++const EPIC := preload("res://assets/audio/last_order.wav")
++const SCORE_GAIN := 0.44
++var music: AudioStreamPlayer
++var requested: AudioStreamWAV
++var transition: Tween
+ 
+ func _ready() -> void:
+ 	var settings := ConfigFile.new()
+@@ -31,20 +36,23 @@
+ 		var voice := AudioStreamPlayer.new()
+ 		add_child(voice)
+ 		voices.append(voice)
+-	_loop(preload("res://assets/audio/night_shift.wav"), -7)
+-	rhythm = _loop(preload("res://assets/audio/flywheel.wav"), -60)
++	music = AudioStreamPlayer.new()
++	music.name = "Score"
++	music.bus = "Music"
++	add_child(music)
++	play_music(CALM)
+ 
+ func shutdown() -> void:
+ 	if not get_child_count(): return
+-	if rhythm_tween:
+-		rhythm_tween.kill()
++	if transition:
++		transition.kill()
+ 	voices.clear()
+ 	var fade := create_tween().set_parallel(true)
+ 	for track in get_children():
+ 		fade.tween_property(track, "volume_db", -70.0, 0.12)
+ 	await fade.finished
+ 	_stop_tracks()
+-	# Allow the audio server to release the two streaming playbacks before teardown.
++	# Allow the audio server to release streaming playbacks before teardown.
+ 	await get_tree().create_timer(0.10).timeout
+ 
+ func _exit_tree() -> void:
+@@ -55,25 +63,27 @@
+ 		track.stop()
+ 		track.stream = null
+ 
+-func _loop(source: AudioStreamWAV, gain: float) -> AudioStreamPlayer:
+-	var track := AudioStreamPlayer.new()
+-	var clip := source.duplicate() as AudioStreamWAV
+-	clip.loop_mode = AudioStreamWAV.LOOP_FORWARD
+-	clip.loop_end = roundi(clip.get_length() * clip.mix_rate)
+-	track.bus = "Music"
+-	track.stream = clip
+-	track.volume_db = gain
+-	add_child(track)
+-	track.play()
+-	return track
++func play_music(track: AudioStreamWAV) -> void:
++	if music == null or voices.is_empty() or requested == track:
++		return
++	requested = track
++	if transition:
++		transition.kill()
++	transition = create_tween().set_trans(Tween.TRANS_SINE)
++	# A quick restart can reverse a pending fade without restarting the current song.
++	if music.stream != track:
++		if music.playing:
++			transition.tween_property(music, "volume_linear", 0.0, 0.36)
++		transition.tween_callback(_start_track.bind(track))
++	transition.tween_property(music, "volume_linear", SCORE_GAIN, 0.65)
+ 
+-func set_intensity(active: bool) -> void:
+-	if rhythm == null or voices.is_empty():
+-		return
+-	if rhythm_tween:
+-		rhythm_tween.kill()
+-	rhythm_tween = create_tween()
+-	rhythm_tween.tween_property(rhythm, "volume_db", -9.0 if active else -60.0, 1.2)
++func _start_track(track: AudioStreamWAV) -> void:
++	music.stop()
++	track.loop_mode = AudioStreamWAV.LOOP_FORWARD
++	track.loop_end = roundi(track.get_length() * track.mix_rate)
++	music.stream = track
++	music.volume_linear = 0.0
++	music.play()
+ 
+ func cue(id: String, gain := -8.0, pitch := 1.0) -> void:
+ 	for voice in voices:
+--- a/scenes/game/main_game.gd
++++ b/scenes/game/main_game.gd
+@@ -26,7 +26,12 @@
+ 		push_error("Could not load level: " + level_path)
+ 		return
+ 
+-	Global.audio.set_intensity(level_path != LEVEL_PATH and level_path != END_SCREEN_PATH and not level_path.ends_with("watch_room.tscn"))
++	if level_path in [LEVEL_PATH, END_SCREEN_PATH]:
++		Global.audio.play_music(Global.audio.CALM)
++	elif level_path.begins_with(CAMPAIGN.HOUSE):
++		Global.audio.play_music(Global.audio.EPIC)
++	else:
++		Global.audio.play_music(Global.audio.ACTIVE)
+ 	_clear_current_level()
+ 	$UILayer/HUD.configure_for_level(level_path != LEVEL_PATH)
+ 	var level = level_scene.instantiate()
+@@ -154,7 +159,7 @@
+ 	load_level(current_level_path)
+ 
+ func show_menu() -> void:
+-	Global.audio.set_intensity(false)
++	Global.audio.play_music(Global.audio.CALM)
+ 	_clear_room_fade()
+ 	practice_run = false
+ 	Global.set_pause(false)
+--- a/scenes/levels/house/house.gd
++++ b/scenes/levels/house/house.gd
+@@ -224,7 +224,7 @@
+ 		player.cinematic_locked = true
+ 		player.grapple.release(false)
+ 		final_time = 0
+-		Global.audio.set_intensity(false)
++		Global.audio.play_music(Global.audio.CALM)
+ 		return
+ 	await get_tree().create_timer(0.8,false,true).timeout
+ 	wave += 1

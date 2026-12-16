@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dbwtwpjknx55i"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/watch_room_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=590587366]
+script = ExtResource("room")
+title = "5 / WATCH ROOM"
+lesson = "The return lamp overlooks the cable line to the relay."
+line = "Assistant: The syndicate owns the company. Warn the district. I’ll guide the convoy."
+theme_id = 4
+bounds = Rect2(0, -139, 502, 440)
+kill_y = 235
+decks = Array[Rect2]([Rect2(0, 147, 200, 34), Rect2(244, 132, 258, 35)])
+ledges = Array[Rect2]([Rect2(190, 176, 56, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(274, 132)])
+door_at = Vector2(438, 132)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1067909678]
+position = Vector2(39, 138)
+
+[node name="Player" parent="." unique_id=187664595 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(39, 138)
+fall_limit_y = 385

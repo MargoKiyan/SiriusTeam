@@ -1,0 +1,806 @@
+--- a/ASSETS.md
++++ b/ASSETS.md
+@@ -167,7 +167,7 @@
+ 
+ | Layer Index | Name | Bitmask | Used By |
+ |-------------|------|---------|---------|
+-| 1 | `player` | 1 (1<<0) | Player collision_mask |
++| 1 | `player` | 1 (1<<0) | Player collision_layer |
+ | 9 | `ground` | 256 (1<<8) | TileMap ground collision_layer |
+ | 10 | `one_way_ground` | 512 (1<<9) | TileMap one-way collision_layer |
+ | 17 | `transitions` | 65536 (1<<16) | Area exits |
+@@ -281,4 +281,9 @@
+ └── foozle_test_screenshot.png               # Runtime screenshot (3024×1701)
+ 
+ ASSETS.md                                    # This documentation
+-```+```
++## Audit addendum — 2026-11-25
++
++The 2026-11-25 audit loaded 250 project/addon script, scene and resource files, instantiated 19 PackedScenes, and checked the bounds of 326 frames in SpriteFrames resources. No missing external paths or case mismatches were found. These checks validate resource integrity, not the gameplay suitability of every decorative tile or hazard animation. The tile-collision limitations listed above remain design work, not completed collision authoring.
++
++The active starting level is `scenes/levels/world_1/area_1_lab.tscn`, built by `lab_level.gd`. Its platforms use independent StaticBody2D rectangles. The laboratory TileSet resource is a separate reusable asset. See `AUDIT.txt` for the gameplay findings and validation scope.
+--- a/AUDIT.txt
++++ b/AUDIT.txt
+@@ -0,0 +1,68 @@
++Аудит проєкту Godot — 2026-11-25
++Проєкт: /Users/margokyian/main-project(67)
++Двигун: Godot 4.7.2; графічна перевірка: Metal / Forward+.
++
++Структура і перевірка
++- Головна сцена main_game.tscn -> менеджер main_game.gd -> LevelHolder + UILayer.
++- Стартовий рівень area_1_lab.tscn; процедурна побудова в lab_level.gd.
++- Global зберігає рівень, комірки, паузу й доступність точки заряду.
++- Player контролює рух/бій; PlayerAnimator — кадри; HUD відображає реальний стан.
++- Переглянуто власні скрипти, сцени, CLAUDE.md, ASSETS.md, структуру асетів і документацію встановлених доповнень. Документація/ліцензії сторонніх наборів інвентаризовані; їхні правила не переписані.
++- Проскановано 8272 файли поза кешем; 250 GDScript/scene/resource файлів завантажено Godot, 19 сцен інстанційовано, перевірено межі 326 SpriteFrames-кадрів.
++- Відсутніх зовнішніх ресурсів та розбіжностей регістру шляхів не знайдено.
++
++Виправлення
++1. Dash: відновлення 3 секунди, HUD автоматично використовує цей інтервал.
++2. Атака: напрямок A/D фіксується на початку, курсор не впливає. Ходіння, новий стрибок, лазіння і dash не переривають удар. У повітрі гравітація продовжує діяти.
++3. Одночасні A/D: пріоритет останньої натиснутої клавіші та миттєвий розворот; після відпускання — інша затиснута клавіша.
++4. Лабораторна сцена: скрипт перенесено з некоректного атрибута заголовка вузла у властивість script; прибрано некоректний UID сцени.
++5. Смерть: лабораторії задано відповідну межу падіння; відновлення поточного рівня замість перезавантаження головної сцени з меню.
++6. Restart: зберігає реальний шлях поточного рівня, не підміняє лабораторію старою area_1.tscn.
++7. Завантаження рівня: старі вузли від'єднуються від дерева перед queue_free; ресурс перевіряється до очищення.
++8. Вихід: повторні сигнали не викликають кілька переходів; зміна сцени відкладена до завершення фізичного callback.
++9. Колекційні предмети видимі та не нараховуються двічі.
++10. Фізика: прибрано ділення на нуль у head-bump; jump buffer споживається один раз; зменшення гравітації використовує базове значення, а не експоненційне накопичення.
++11. Заряд: перевірка існування точки, коректна робота перекритих зон; текстура більше не залежить від шляху до кешу .godot.
++12. Виправлено застарілі UID скриптів та посилання текстури платформи.
++13. Tween рухомої платформи прив'язано до її вузла, щоб зупинявся після видалення рівня.
++14. Прихована кнопка переназначення клавіші більше не перехоплює ввід.
++15. Навчальні підказки англійською; текст перенесено нижче HUD; коректний текст при завчасному зборі всіх комірок.
++16. Актуалізовано фактичний опис архітектури та додано повторюваний regression test.
++
++Результати тестів
++- PASS: старт лабораторії, приземлення, пріоритет A/D в обох напрямках, повернення до затиснутої клавіші.
++- PASS: зафіксований напрямок удару, блокування ходіння/стрибка/dash під час атаки, відновлення руху.
++- PASS: 3-секундний cooldown та таймер/прогрес HUD.
++- PASS: нульова горизонтальна швидкість без NaN; одноразовий jump buffer.
++- PASS: смерть/Restart зберігають лабораторію; збір, пауза, вихід, replay, повернення до меню.
++- PASS: підйом/спуск і зворотне відтворення climb, утримання кадру/позиції на обох стінах, відсутність лазіння під час атаки.
++- PASS: графічний запуск головної сцени, лабораторного рівня та dash у Metal / Forward+ без ігрових помилок у журналі.
++
++Межі та діагностика
++- Це перевірка знайдених помилок і перелічених сценаріїв, а не гарантія відсутності всіх можливих дефектів.
++- Доповнення завантажено для перевірки сумісності; їхню повну зовнішню MCP/API-поведінку не тестовано. Налаштування MCP, hooks і permissions не змінювалися.
++- Godot MCP інструменти недоступні в цій сесії; використано встановлений Godot напряму. Для ізольованих тестів runtime MCP вимикався лише змінною середовища процесу.
++- Початковий harness намагався компілювати залежності Global до запуску автозавантажень: виправлено порядок тесту, повторний прогін пройшов.
++- Sandbox headless editor видавав помилки запису налаштувань/реєстру MCP та macOS-сертифікатів. Це обмеження середовища; графічний запуск гри поза sandbox цих помилок не має.
++- У ASSETS.md залишено явно описані обмеження колізій бібліотечних тайлів. Не видалялися дублікати асетів, сторонні плагіни чи існуючі механіки.
++
++Змінені файли
++- ASSETS.md
++- CLAUDE.md
++- Prefabs/Options/bind_button.gd
++- scenes/autoloads/main_game.gd
++- scenes/entities/enemies/enemy_default.tscn
++- scenes/entities/player/player.gd
++- scenes/levels/area_exit.gd
++- scenes/levels/area_exit.tscn
++- scenes/levels/world_1/area_1_lab.tscn
++- scenes/levels/world_1/lab_level.gd
++- scenes/objects/collectibles/coin.gd
++- scenes/objects/collectibles/coin.tscn
++- scenes/objects/hazards/charge_point.gd
++- scenes/objects/hazards/charge_point.tscn
++- scenes/objects/moving_platform.gd
++- scenes/objects/moving_platform_large.tscn
++- tests/gameplay_regression.gd
++- AUDIT.txt
++- AUDIT_CHANGES.diff
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -31,7 +31,7 @@
+ - **Движок:** Godot 4.7.2-stable (official)
+ - **Рендерер:** Forward+
+ - **Головна сцена:** `res://main_game.tscn`
+-- **Автозавантаження (Autoloads):** `Global`, `MCPGameInspector`, `MCPInputService`, `MCPScreenshot` (останні три — частина addonу `godot_mcp_bridge` для інструментарію/дебагу)
++- **Автозавантаження (Autoloads):** `Global`, `MCPRuntimeServer` (останній — частина активного `godot_mcp_toolkit` для інструментарію/дебагу)
+ 
+ ### Коренева сцена `main_game.tscn`
+ **MainGame (Node)** — скрипт `res://scenes/autoloads/main_game.gd` (ігри-менеджер / завантажувач рівнів).
+@@ -55,7 +55,7 @@
+ | `scenes/MainMenu/Scripts/ButtonAnimator.gd` | Анімація кнопок меню (спільний скрипт для `MainMenu/StandardGMButtons` і `Pause/Buttons`). |
+ | `Prefabs/Options/options.gd` | Логіка екрана опцій (гучності, клавіш, вікна, видалення збереження). Дубліється в `MainMenu/PCOptions` і `Pause/PCOptions`. |
+ | `Prefabs/Options/bind_button.gd`, `volume_slider.gd` | Префаби клавішних прив'язувань і регулятора гучності. |
+-| `scenes/levels/world_1/area_1.tscn` | Поточний ігровий рівень (Level 01). |
++| `scenes/levels/world_1/area_1_lab.tscn` | Поточний стартовий рівень (Level 01), який будує `lab_level.gd`; `area_1.tscn` — окрема попередня сцена. |
+ | `scenes/levels/area_exit.gd`, `area_template.gd` | Вихід з рівня та шаблон рівня. |
+ | `scenes/objects/collectibles/coin.gd` | Збірний предмет (енергетична комірка). |
+ | `scenes/objects/hazards/charge_point.gd` | Точка заряду (для зарядженого рывка). |
+@@ -67,9 +67,17 @@
+ 2. Натискання **New Game** → `start_new_game` → ховає меню, інстансує рівень у `LevelHolder`, ставить `is_game_started = true`.
+ 3. Під час гри клавіша `ui_cancel` (ESC) через `Global._process` перемикає паузу (`toggle_pause`) → сигнал `pause_state_changed` → `pause.gd.toggle_visibility` показує/ховає меню паузи.
+ 4. Збір 4 енергетичних комірок → вихід відкривається → `next_level` завантажує наступний рівень або `end_screen.tscn`, якщо рівнів більше немає.
+-5. Падіння за межі карти (`position.y > 150`) → перезавантаження поточної сцени.
++5. Падіння нижче `fall_limit_y` → відкладений `restart_level` поточного рівня. Межа за замовчуванням — 150; лабораторія задає `ground_y + 320` (576). Меню та HUD не перезавантажуються.
+ 
+ ### Додаткові зауваження
+ - Екран опцій (`PCOptions`) дублюється в обох меню (`MainMenu` і `Pause`) — одна структура, дві копії в дереві сцен.
+ - `LevelHolder` порожній у стартову сцену — рівні додаються динамічно через `load_level`.
+-- Addon `godot_mcp_bridge` підключено як плагін та надає autoload-и для інструментарію MCP; він не є частиною ігрової логіки.
++- Активний плагін `godot_mcp_toolkit` надає `MCPRuntimeServer`; папка `godot_mcp_bridge` також збережена в проєкті, але не ввімкнена; він не є частиною ігрової логіки.
++
++## Перевірений стан керування (2026-11-25)
++- A/D: остання натиснута клавіша має пріоритет; після її відпускання працює інша затиснута клавіша.
++- Подвійний Shift: горизонтальний dash за A/D; відновлення 3 секунди на землі та в повітрі, таймер у HUD.
++- ЛКМ: удар у зафіксованому напрямку A/D; під час удару ходіння, новий стрибок, лазіння та dash заблоковані. ПКМ не атакує.
++- W/S біля стіни: підйом/спуск, спуск відтворює climb у зворотному напрямку; без W/S зберігаються позиція і кадр.
++- Повторювана перевірка: `GODOT_MCP_RUNTIME=0 godot --headless --path . --script res://tests/gameplay_regression.gd --quit-after 1200`.
++- Звіт про аудит і межі перевірки: `AUDIT.txt`; повний unified diff: `AUDIT_CHANGES.diff`.
+--- a/Prefabs/Options/bind_button.gd
++++ b/Prefabs/Options/bind_button.gd
+@@ -14,6 +14,7 @@
+ 			_set_key(saved_code)
+ 	_update_text()
+ 	pressed.connect(_start_listening)
++	visibility_changed.connect(_on_visibility_changed)
+ 
+ func _start_listening() -> void:
+ 	text = "..."
+@@ -22,6 +23,9 @@
+ 	listening = true
+ 
+ func _input(event: InputEvent) -> void:
++	if not is_visible_in_tree():
++		listening = false
++		return
+ 	if not listening:
+ 		return
+ 	if event is InputEventKey and event.pressed and not event.echo:
+@@ -53,3 +57,8 @@
+ 			text = OS.get_keycode_string(code).to_upper()
+ 			return
+ 	text = "---"
++
++func _on_visibility_changed() -> void:
++	listening = false
++	if InputMap.has_action(action_name):
++		_update_text()
+--- a/scenes/autoloads/main_game.gd
++++ b/scenes/autoloads/main_game.gd
+@@ -5,31 +5,37 @@
+ @onready var ui_layer: CanvasLayer = $UILayer
+ 
+ const LEVEL_PATH = "res://scenes/levels/world_1/area_1_lab.tscn"
++var current_level_path: String = LEVEL_PATH
++
+ const END_SCREEN_PATH = "res://scenes/ui/menus/end_screen.tscn"
+ 
+ func _ready() -> void:
++	Global.is_game_started = false
++	Global.set_pause(false)
+ 	Global.reset_level_data()
+ 	main_menu.visible = true
+ 
+ func load_level(level_path: String) -> void:
+-	_clear_current_level()
+-
+ 	var level_scene = load(level_path)
+ 	if level_scene == null:
+ 		push_error("Could not load level: " + level_path)
+ 		return
+ 
++	_clear_current_level()
+ 	var level = level_scene.instantiate()
+ 	if level_path == END_SCREEN_PATH:
+ 		ui_layer.add_child(level)
+ 	else:
++		current_level_path = level_path
+ 		level_holder.add_child(level)
+ 
+ func _clear_current_level() -> void:
+ 	for child in level_holder.get_children():
++		level_holder.remove_child(child)
+ 		child.queue_free()
+ 	var ending = ui_layer.get_node_or_null("EndScreen")
+ 	if ending != null:
++		ui_layer.remove_child(ending)
+ 		ending.queue_free()
+ 
+ func start_new_game() -> void:
+@@ -57,7 +63,7 @@
+ func restart_level() -> void:
+ 	Global.set_pause(false)
+ 	Global.reset_level_data()
+-	load_level("res://scenes/levels/world_1/area_" + str(Global.current_level) + ".tscn")
++	load_level(current_level_path)
+ 
+ func show_menu() -> void:
+ 	Global.set_pause(false)
+--- a/scenes/entities/enemies/enemy_default.tscn
++++ b/scenes/entities/enemies/enemy_default.tscn
+@@ -1,6 +1,6 @@
+ [gd_scene format=3 uid="uid://cdjovkvq6xyqu"]
+ 
+-[ext_resource type="Script" uid="uid://63g2fq528e05" path="res://scenes/entities/enemies/enemy_default.gd" id="1_cvdnm"]
++[ext_resource type="Script" uid="uid://dnblyy7y1x0rs" path="res://scenes/entities/enemies/enemy_default.gd" id="1_cvdnm"]
+ [ext_resource type="Texture2D" uid="uid://b28vfmiussnvf" path="res://assets/sprites/enemy_1.png" id="1_wya8n"]
+ 
+ [sub_resource type="Animation" id="Animation_wya8n"]
+--- a/scenes/entities/player/player.gd
++++ b/scenes/entities/player/player.gd
+@@ -12,13 +12,15 @@
+ # Параметры рывка
+ @export var dash_power = 12.0
+ @export var dash_double_tap_window = 0.25
+-@export var full_dash_cd = 10.0 # Cooldown for ground and airborne dashes.
++@export var full_dash_cd = 3.0 # Cooldown for ground and airborne dashes.
+ 
+ @export var jump_power = 10.0
+ @export var wall_jump_power = 20.0
+ 
+ @export var wall_slide_speed = 50.0
+ @export var wall_climb_speed = 150.0
++@export var fall_limit_y = 150.0
++var respawning = false
+ 
+ var def_speed = speed
+ var def_jump = jump_power
+@@ -58,6 +60,7 @@
+ var wall_jumping = false
+ var direction = 0
+ var current_direction = 0
++var last_horizontal_pressed = 1
+ 
+ # Состояние рывка
+ var can_dash = true
+@@ -105,7 +108,13 @@
+ func update_wall_climb() -> void:
+ 	var was_attached = wall_attached
+ 	var wall_normal = get_climb_wall_normal()
+-	var moving_away = Input.get_axis("move_left", "move_right") * wall_normal.x > 0.0
++	if is_attacking:
++		wall_attached = wall_attached and wall_normal != Vector2.ZERO
++		wall_climb = false
++		if wall_attached:
++			velocity = Vector2.ZERO
++		return
++	var moving_away = get_horizontal_input() * wall_normal.x > 0.0
+ 	wall_attached = (wall_normal != Vector2.ZERO and not moving_away
+ 		and not is_dashing and jump_buffer <= 0.0)
+ 	var climb_axis = Input.get_axis("move_up", "move_down")
+@@ -121,7 +130,7 @@
+ 
+ # Рывок в выбранном направлении
+ func charge_dash(new_dash_direction: Vector2) -> void:
+-	if not can_dash or new_dash_direction == Vector2.ZERO:
++	if is_attacking or not can_dash or new_dash_direction == Vector2.ZERO:
+ 		return
+ 
+ 	is_attacking = false
+@@ -139,6 +148,12 @@
+ 
+ 
+ func _unhandled_input(event):
++	if event.is_action_pressed("move_left") and not event.is_echo():
++		last_horizontal_pressed = -1
++	elif event.is_action_pressed("move_right") and not event.is_echo():
++		last_horizontal_pressed = 1
++	if is_attacking:
++		return
+ 	# Буфер прыжка
+ 	if event.is_action_pressed("jump"):
+ 		jump_buffer = jump_buffer_time
+@@ -156,7 +171,7 @@
+ 		start_attack(&"attack_left")
+ 
+ 	# Заряженный рывок к точке заряда
+-	if event.is_action_pressed("charge") and Global.able_charge:
++	if event.is_action_pressed("charge") and Global.able_charge and is_instance_valid(Global.charge_point):
+ 		dash_direction = global_position.direction_to(
+ 			Global.charge_point.global_position
+ 		)
+@@ -187,8 +202,22 @@
+ 		get_tree().current_scene.next_level()
+ 
+ 
++func get_horizontal_input() -> float:
++	var left = Input.is_action_pressed("move_left")
++	var right = Input.is_action_pressed("move_right")
++	if left and right:
++		return float(last_horizontal_pressed)
++	if left:
++		return -1.0
++	if right:
++		return 1.0
++	return 0.0
++
++
+ func get_horizontal_facing() -> float:
+-	var input_direction = Input.get_axis("move_left", "move_right")
++	if is_attacking:
++		return attack_direction
++	var input_direction = get_horizontal_input()
+ 	if not is_zero_approx(input_direction):
+ 		return signf(input_direction)
+ 	if current_direction != 0:
+@@ -199,8 +228,15 @@
+ func start_attack(hand_animation: StringName = &"attack_left") -> void:
+ 	if is_attacking or is_dashing:
+ 		return
+-	var mouse_offset = get_global_mouse_position().x - global_position.x
+-	attack_direction = signf(mouse_offset) if not is_zero_approx(mouse_offset) else (-1.0 if $PlayerAnimator/Sprite2D.flip_h else 1.0)
++	attack_direction = get_horizontal_facing()
++	current_direction = int(attack_direction)
++	direction = 0
++	velocity.x = 0.0
++	velocity.y = maxf(velocity.y, 0.0)
++	jump_buffer = 0.0
++	last_dash_tap_msec = -10000
++	check_head_bump = false
++	wall_climb = false
+ 	attack_animation = hand_animation
+ 	is_attacking = true
+ 	attack_timer = 0.0
+@@ -240,10 +276,10 @@
+ 	update_attack(delta)
+ 	update_wall_climb()
+ 	# S descends along walls, and drops through one-way platforms elsewhere.
+-	set_collision_mask_value(10, not (Input.is_action_pressed("move_down") and not wall_attached))
++	set_collision_mask_value(10, not (not is_attacking and Input.is_action_pressed("move_down") and not wall_attached))
+ 	if check_head_bump and velocity.y >= 0:
+ 		if direction == 0:
+-			position.x += ((abs(last_speed) / (-1 * last_speed)) * 5)
++			position.x += (-signf(last_speed) * 5)
+ 		check_head_bump = false
+ 
+ 	if not is_on_floor() and not wall_attached and ((velocity.y - 32) > normal_vertical) and velocity.y < 0:
+@@ -261,8 +297,8 @@
+ 	jump_buffer -= delta
+ 
+ 	# Уменьшение гравитации при удержании прыжка
+-	if Input.is_action_pressed("jump") and abs(velocity.y) < 30:
+-		gravity = gravity * 0.85
++	if not is_attacking and Input.is_action_pressed("jump") and abs(velocity.y) < 30:
++		gravity = def_gravity * 0.85
+ 	else:
+ 		gravity = def_gravity
+ 
+@@ -282,25 +318,29 @@
+ 		coyote -= delta
+ 
+ 	# Прыжок с буфером ввода
+-	if jump_buffer > 0:
++	if jump_buffer > 0 and not is_attacking:
+ 		if is_on_floor():
+ 			velocity.y = jump_power * jump_multiplier
++			jump_buffer = 0.0
+ 			coyote = -0.5
+ 
+ 		elif get_climb_wall_normal() != Vector2.ZERO:
+ 			velocity.x = get_climb_wall_normal().x * wall_jump_power * speed_multiplier
+ 			velocity.y = jump_power * jump_multiplier
++			jump_buffer = 0.0
+ 			wall_jumping = true
+ 			direction = direction * -1
+ 
+ 		elif wall_coyote > 0:
+ 			velocity.x = coyote_direction * wall_jump_power * speed_multiplier
+ 			velocity.y = jump_power * jump_multiplier
++			jump_buffer = 0.0
+ 			wall_jumping = true
+ 			direction = direction * -1
+ 
+ 		elif coyote > 0 and velocity.y >= 0:
+ 			velocity.y = jump_power * jump_multiplier
++			jump_buffer = 0.0
+ 			coyote = -0.5
+ 
+ 	# Запоминание стены для coyote time
+@@ -311,15 +351,11 @@
+ 		wall_coyote -= delta
+ 
+ 	# Направление движения: -1 — влево, 1 — вправо
+-	direction = Input.get_axis("move_left", "move_right")
+-
+-	# Замедление при смене направления
+-	if current_direction != direction and direction != 0 and current_direction != 0:
+-		velocity.x = move_toward(
+-			velocity.x,
+-			0,
+-			(decceleration * 2) * (acceleration_multiplier * 3) * delta
+-		)
++	direction = 0 if is_attacking else get_horizontal_input()
++
++	# Last pressed direction wins, including an immediate turn with both held.
++	if not is_dashing and not is_attacking and direction != 0 and velocity.x * direction < 0:
++		velocity.x = absf(velocity.x) * direction
+ 
+ 	target_speed = speed * speed_multiplier
+ 
+@@ -328,7 +364,7 @@
+ 		target_speed *= run_amplifier
+ 
+ 	# Во время рывка обычное управление по горизонтали не вмешивается
+-	if wall_attached:
++	if is_attacking or wall_attached:
+ 		velocity.x = 0.0
+ 	elif not is_dashing:
+ 		if direction and not wall_jumping:
+@@ -363,6 +399,12 @@
+ 		current_direction = direction
+ 
+ 	# Перезапуск уровня при падении за пределы карты
+-	if position.y > 150:
+-		Global.reset_level_data()
+-		get_tree().reload_current_scene()
++	if position.y > fall_limit_y and not respawning:
++		respawning = true
++		set_physics_process(false)
++		var scene = get_tree().current_scene
++		if scene != null and scene.has_method("restart_level"):
++			scene.call_deferred("restart_level")
++		else:
++			Global.reset_level_data()
++			get_tree().call_deferred("reload_current_scene")
+--- a/scenes/levels/area_exit.gd
++++ b/scenes/levels/area_exit.gd
+@@ -3,6 +3,7 @@
+ 
+ @onready var sprite: Sprite2D = $Sprite2D
+ var is_open: bool = false
++var transitioning = false
+ 
+ func _ready() -> void:
+ 	close()
+@@ -16,5 +17,8 @@
+ 	sprite.region_rect.position.x = 0
+ 
+ func _on_body_entered(body) -> void:
+-	if is_open and body is PlatformerHeroController:
+-		get_tree().current_scene.next_level()
++	if is_open and not transitioning and body is PlatformerHeroController:
++		var scene = get_tree().current_scene
++		if scene != null and scene.has_method("next_level"):
++			transitioning = true
++			scene.call_deferred("next_level")
+--- a/scenes/levels/area_exit.tscn
++++ b/scenes/levels/area_exit.tscn
+@@ -1,7 +1,7 @@
+ [gd_scene format=3 uid="uid://0nyxj6rb08sc"]
+ 
+ [ext_resource type="Texture2D" uid="uid://b77gyw0pb7g38" path="res://assets/sprites/door.png" id="1_1rud4"]
+-[ext_resource type="Script" uid="uid://d3ua52xqq2wpd" path="res://scenes/levels/area_exit.gd" id="1_bxiww"]
++[ext_resource type="Script" uid="uid://b7gt6py4no3d" path="res://scenes/levels/area_exit.gd" id="1_bxiww"]
+ 
+ [sub_resource type="CircleShape2D" id="CircleShape2D_bpjbn"]
+ radius = 14.0
+--- a/scenes/levels/world_1/area_1_lab.tscn
++++ b/scenes/levels/world_1/area_1_lab.tscn
+@@ -1,4 +1,4 @@
+-[gd_scene load_steps=5 format=4 uid="uid://lab_level_area_1"]
++[gd_scene load_steps=6 format=4]
+ 
+ [ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="1_player"]
+ [ext_resource type="PackedScene" path="res://scenes/levels/area_exit.tscn" id="2_exit"]
+@@ -6,7 +6,8 @@
+ [ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/Individual_PNGs/Level_Tileset/tile000.png" id="4_tile_texture"]
+ [ext_resource type="Script" path="res://scenes/levels/world_1/lab_level.gd" id="5_script"]
+ 
+-[node name="LabLevel" type="Node2D" script=ExtResource("5_script")]
++[node name="LabLevel" type="Node2D"]
++script = ExtResource("5_script")
+ player_scene = ExtResource("1_player")
+ exit_scene = ExtResource("2_exit")
+ coin_scene = ExtResource("3_coin")
+--- a/scenes/levels/world_1/lab_level.gd
++++ b/scenes/levels/world_1/lab_level.gd
+@@ -52,6 +52,7 @@
+ 	if player_scene:
+ 		player = player_scene.instantiate() as PlatformerHeroController
+ 		player.position = Vector2(48, ground_y - 64)
++		player.fall_limit_y = ground_y + 320.0
+ 		add_child(player)
+ 
+ 	# Вихід (портал)
+@@ -110,7 +111,7 @@
+ 	var container = Control.new()
+ 	container.anchors_preset = Control.PRESET_TOP_LEFT
+ 	container.offset_left = 20
+-	container.offset_top = 20
++	container.offset_top = 156
+ 	container.custom_minimum_size = Vector2(420, 80)
+ 	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	tutorial_canvas.add_child(container)
+@@ -128,17 +129,17 @@
+ 	tutorial_step = step
+ 	match step:
+ 		STEP_MOVE:
+-			tutorial_label.text = "Завдання: пройдіться клавішами A / D"
++			tutorial_label.text = "Move with A / D"
+ 		STEP_RUN:
+-			tutorial_label.text = "Завдання: затисніть SHIFT і пробігніться"
++			tutorial_label.text = "Hold Shift to run"
+ 		STEP_JUMP:
+-			tutorial_label.text = "Завдання: стрибніть клавішею SPACE"
++			tutorial_label.text = "Press Space to jump"
+ 		STEP_ATTACK:
+-			tutorial_label.text = "Завдання: ударити лівою кнопкою миші"
++			tutorial_label.text = "Left-click to punch"
+ 		STEP_COLLECT:
+-			tutorial_label.text = "Завдання: зіберіть комірки енергії та пройдіть через портал"
++			tutorial_label.text = "All cells collected! Enter the exit." if Global.energy_cells >= Global.REQUIRED_ENERGY_CELLS else "Collect energy cells and enter the exit"
+ 		STEP_DONE:
+-			tutorial_label.text = "Навчання завершено!"
++			tutorial_label.text = "Tutorial complete!"
+ 
+ func _complete_step() -> void:
+ 	var next_step = tutorial_step + 1
+@@ -172,4 +173,4 @@
+ 		if exit_node:
+ 			exit_node.open()
+ 		if tutorial_step == STEP_COLLECT:
+-			tutorial_label.text = "Всі комірки зібрано! Пройдіть через портал."
++			tutorial_label.text = "All cells collected! Enter the exit."
+--- a/scenes/objects/collectibles/coin.gd
++++ b/scenes/objects/collectibles/coin.gd
+@@ -1,6 +1,9 @@
+ extends Area2D
+ 
++var collected = false
++
+ func _on_body_entered(body) -> void:
+-	if body is PlatformerHeroController:
++	if body is PlatformerHeroController and not collected:
++		collected = true
+ 		Global.add_energy_cell()
+ 		queue_free()
+--- a/scenes/objects/collectibles/coin.tscn
++++ b/scenes/objects/collectibles/coin.tscn
+@@ -1,13 +1,13 @@
+ [gd_scene format=3 uid="uid://7b1eyq40vqkx"]
+ 
+ [ext_resource type="Texture2D" uid="uid://bmwcakyripy3v" path="res://assets/sprites/coin.png" id="1_caw13"]
+-[ext_resource type="Script" uid="uid://bihhmcjjjg3m2" path="res://scenes/objects/collectibles/coin.gd" id="1_o5ccm"]
++[ext_resource type="Script" uid="uid://c82ubmnohaif5" path="res://scenes/objects/collectibles/coin.gd" id="1_o5ccm"]
+ 
+ [sub_resource type="RectangleShape2D" id="RectangleShape2D_ji1xm"]
+ size = Vector2(10, 14)
+ 
+ [node name="Coin" type="Area2D" unique_id=1358933300]
+-visible = false
++visible = true
+ script = ExtResource("1_o5ccm")
+ 
+ [node name="Sprite2D" type="Sprite2D" parent="." unique_id=700520785]
+--- a/scenes/objects/hazards/charge_point.gd
++++ b/scenes/objects/hazards/charge_point.gd
+@@ -5,6 +5,7 @@
+ var is_open: bool = false
+ 
+ func _ready() -> void:
++	add_to_group("charge_points")
+ 	close()
+ 
+ func open() -> void:
+@@ -24,5 +25,11 @@
+ func _on_body_exited(body) -> void:
+ 	if body is PlatformerHeroController:
+ 		close()
+-		Global.able_charge = false
+-		Global.charge_point = null
++		if Global.charge_point == self:
++			Global.able_charge = false
++			Global.charge_point = null
++			for point in get_tree().get_nodes_in_group("charge_points"):
++				if point != self and point.get_overlapping_bodies().has(body):
++					Global.charge_point = point
++					Global.able_charge = true
++					break
+--- a/scenes/objects/hazards/charge_point.tscn
++++ b/scenes/objects/hazards/charge_point.tscn
+@@ -1,9 +1,8 @@
+ [gd_scene format=3 uid="uid://ckf821bgyctn"]
+ 
+-[ext_resource type="Script" uid="uid://bp10eswo6qwpj" path="res://scenes/objects/hazards/charge_point.gd" id="1_8u8gd"]
++[ext_resource type="Script" uid="uid://cydmunsbpccay" path="res://scenes/objects/hazards/charge_point.gd" id="1_8u8gd"]
+ 
+-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8u8gd"]
+-load_path = "res://.godot/imported/charge_point.png-d0a89f75b08354d065be81cf83d0ae0b.ctex"
++[ext_resource type="Texture2D" path="res://assets/sprites/charge_point.png" id="2_texture"]
+ 
+ [sub_resource type="CircleShape2D" id="CircleShape2D_pwacx"]
+ radius = 42.0
+@@ -13,7 +12,7 @@
+ 
+ [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051783539]
+ z_index = -10
+-texture = SubResource("CompressedTexture2D_8u8gd")
++texture = ExtResource("2_texture")
+ region_enabled = true
+ region_rect = Rect2(22, 0, 22, 22)
+ 
+--- a/scenes/objects/moving_platform.gd
++++ b/scenes/objects/moving_platform.gd
+@@ -11,7 +11,7 @@
+ 	move_tween()
+ 
+ func move_tween():
+-	var tween = get_tree().create_tween().set_loops()
++	var tween = create_tween().set_loops()
+ 	tween.tween_property(path_follow_2D, "progress_ratio", 1.0, path_time).set_ease(ease).set_trans(transition)
+ 	if !looping:
+ 		tween.tween_property(path_follow_2D, "progress_ratio", 0.0, path_time).set_ease(ease).set_trans(transition)
+--- a/scenes/objects/moving_platform_large.tscn
++++ b/scenes/objects/moving_platform_large.tscn
+@@ -1,6 +1,6 @@
+ [gd_scene load_steps=5 format=3 uid="uid://edtgt66xftnj"]
+ 
+-[ext_resource type="Texture2D" uid="uid://btbnliobhtrdn" path="res://assets/sprites/platform1_large.png" id="1_q8642"]
++[ext_resource type="Texture2D" path="res://assets/sprites/platform1_large.png" id="1_q8642"]
+ [ext_resource type="Script" path="res://scenes/objects/moving_platform.gd" id="1_t4rsy"]
+ 
+ [sub_resource type="Curve2D" id="Curve2D_hrhex"]
+--- a/tests/gameplay_regression.gd
++++ b/tests/gameplay_regression.gd
+@@ -0,0 +1,167 @@
++extends SceneTree
++var global: Node
++func _initialize():
++	call_deferred("verify")
++func press(p: Node, action: String) -> void:
++	Input.action_press(action)
++	var event = InputEventAction.new()
++	event.action = action
++	event.pressed = true
++	p._unhandled_input(event)
++func release(action: String) -> void:
++	Input.action_release(action)
++func verify():
++	global = root.get_node("Global")
++	var game = load("res://main_game.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	game.start_new_game()
++	await process_frame
++	var level = game.get_node("LevelHolder").get_child(0)
++	assert(level.has_method("_build_level"))
++	var p = level.player
++	assert(is_instance_valid(p) and p.fall_limit_y > level.ground_y)
++	for i in 90:
++		await physics_frame
++	assert(is_instance_valid(p) and p.is_on_floor())
++	p.set_physics_process(false)
++	assert(p.full_dash_cd == 3.0)
++	press(p,"move_left")
++	p._physics_process(1.0/60)
++	assert(p.direction == -1 and p.velocity.x < 0)
++	press(p,"move_right")
++	p._physics_process(1.0/60)
++	assert(p.direction == 1 and p.velocity.x > 0)
++	release("move_right")
++	p._physics_process(1.0/60)
++	assert(p.direction == -1 and p.velocity.x < 0)
++	press(p,"move_right")
++	p.start_attack()
++	assert(p.attack_direction == 1)
++	var attack_pos = p.position
++	press(p,"move_left")
++	press(p,"jump")
++	p.charge_dash(Vector2.LEFT)
++	for i in 20:
++		p._physics_process(1.0/60)
++		assert(p.is_attacking and p.position.is_equal_approx(attack_pos))
++		assert(p.attack_direction == 1 and p.jump_buffer <= 0 and not p.is_dashing)
++	release("jump")
++	for i in 10:
++		p._physics_process(1.0/60)
++	assert(not p.is_attacking and p.direction == -1 and p.velocity.x < 0)
++	release("move_left")
++	p._physics_process(1.0/60)
++	assert(p.direction == 1)
++	release("move_right")
++	p.charge_dash(Vector2.RIGHT)
++	assert(p.dash_cd == 3.0 and not p.can_dash)
++	p.update_dash_cooldown(2.9)
++	assert(not p.can_dash)
++	p.update_dash_cooldown(0.11)
++	assert(p.can_dash and p.dash_cd == 0)
++	p.is_dashing = false
++	p.velocity = Vector2.ZERO
++	p.last_speed = 0
++	p.check_head_bump = true
++	p.direction = 0
++	p._physics_process(1.0/60)
++	assert(p.position.is_finite())
++	# A single jump must consume its buffer, rather than firing every frame.
++	p.jump_buffer = 0.1
++	p._physics_process(1.0/60)
++	assert(p.jump_buffer == 0.0 and p.velocity.y < 0)
++	var hud = game.get_node("UILayer/HUD")
++	p.dash_cd = 1.5
++	p.can_dash = false
++	hud._process(0.016)
++	assert(hud.dash_label.text == "DASH  1.5 s")
++	assert(is_equal_approx(hud.dash_bar.value,0.5))
++	# Respawn reloads the same lab without returning to the menu.
++	p.position.y = p.fall_limit_y + 1
++	p._physics_process(1.0/60)
++	await process_frame
++	await process_frame
++	level = game.get_node("LevelHolder").get_child(0)
++	assert(level.has_method("_build_level") and global.is_game_started)
++	p = level.player
++	p.set_physics_process(false)
++	game.restart_level()
++	await process_frame
++	level = game.get_node("LevelHolder").get_child(0)
++	assert(level.has_method("_build_level"))
++	p = level.player
++	p.set_physics_process(false)
++	var coin = load("res://scenes/objects/collectibles/coin.tscn").instantiate()
++	root.add_child(coin)
++	coin._on_body_entered(p)
++	coin._on_body_entered(p)
++	assert(global.energy_cells == 1)
++	for i in 3:
++		global.add_energy_cell()
++	assert(level.exit_node.is_open)
++	global.set_pause(true)
++	assert(game.get_node("UILayer/Pause").visible)
++	global.set_pause(false)
++	level.exit_node._on_body_entered(p)
++	level.exit_node._on_body_entered(p)
++	await process_frame
++	await process_frame
++	assert(not global.is_game_started and game.get_node_or_null("UILayer/EndScreen") != null)
++	game.start_new_game()
++	await process_frame
++	assert(game.get_node("LevelHolder").get_child(0).has_method("_build_level"))
++	game.show_menu()
++	assert(not global.is_game_started and game.get_node("LevelHolder").get_child_count() == 0)
++	# Preserve wall movement, reverse playback and stationary grip after combat changes.
++	var solo = load("res://scenes/entities/player/player.tscn").instantiate()
++	root.add_child(solo)
++	solo.set_physics_process(false)
++	var animator = solo.get_node("PlayerAnimator")
++	animator.set_process(false)
++	for side in [-1, 1]:
++		var wall = StaticBody2D.new()
++		wall.position = Vector2(side * 16, -200)
++		wall.collision_layer = 256
++		var shape = RectangleShape2D.new()
++		shape.size = Vector2(16, 2000)
++		var collision = CollisionShape2D.new()
++		collision.shape = shape
++		wall.add_child(collision)
++		root.add_child(wall)
++		solo.position = Vector2(0,-200)
++		solo.velocity = Vector2.ZERO
++		solo.is_attacking = false
++		await physics_frame
++		await physics_frame
++		press(solo,"move_up")
++		solo._physics_process(1.0/60)
++		animator._process(0.016)
++		assert(solo.wall_attached and solo.velocity.y < 0)
++		assert(animator.sprite.flip_h == (side == -1))
++		animator.animation_player.seek(0.4,true)
++		release("move_up")
++		press(solo,"move_down")
++		solo._physics_process(1.0/60)
++		animator._process(0.016)
++		animator.animation_player.advance(0.1)
++		assert(solo.velocity.y > 0 and is_equal_approx(animator.animation_player.current_animation_position,0.3))
++		release("move_down")
++		solo._physics_process(1.0/60)
++		animator._process(0.016)
++		var held = solo.position
++		solo._physics_process(1.0/60)
++		assert(solo.position.is_equal_approx(held))
++		solo.start_attack()
++		press(solo,"move_up")
++		solo._physics_process(1.0/60)
++		assert(solo.position.is_equal_approx(held))
++		release("move_up")
++		wall.queue_free()
++		await physics_frame
++		await physics_frame
++	solo.queue_free()
++	print("PASS: lab startup/landing, last-pressed A/D and release fallback, attack facing and movement/jump/dash lock, 3s cooldown/HUD, zero-speed safety, jump consumption, death/restart preserving level, collection deduplication, pause, single exit transition, replay/menu.")
++	game.queue_free()
++	await process_frame
++	quit()

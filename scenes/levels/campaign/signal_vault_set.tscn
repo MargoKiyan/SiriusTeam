@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cnm2hjkue6qve"]
+
+[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+
+[node name="SignalVaultDressing" type="Node2D" unique_id=739424459]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=1702608014]
+position = Vector2(0, -212)
+texture = ExtResource("relay_masonry")
+centered = false
+
+[node name="WestFeedColumn" type="Sprite2D" parent="." unique_id=712535391]
+position = Vector2(154, -46)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("relay_insulator")
+centered = false
+
+[node name="HandoffInsulator" type="Sprite2D" parent="." unique_id=2111200933]
+position = Vector2(408, -148)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("relay_insulator")
+centered = false
+
+[node name="ReceivingColumn" type="Sprite2D" parent="." unique_id=1429531894]
+position = Vector2(632, -55)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("relay_insulator")
+centered = false

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://0q1qvgcbq33h"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/west_truss_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=849629937]
+script = ExtResource("room")
+title = "3 / WEST TRUSS"
+lesson = "Release the first anchor, then hold {charge} again once the next ring lights up."
+line = "The center section of the truss has gone into the valley."
+theme_id = 2
+bounds = Rect2(0, -213, 756, 557)
+kill_y = 260
+decks = Array[Rect2]([Rect2(0, 156, 156, 38), Rect2(449, 109, 82, 38), Rect2(531, 131, 52, 25), Rect2(625, 90, 131, 34)])
+ledges = Array[Rect2]([Rect2(178, 206, 31, 8), Rect2(386, 189, 42, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(488, 109)])
+anchors = Array[Vector2]([Vector2(216, 13), Vector2(358, -23)])
+chargers = Array[Vector2]([Vector2(336, 45)])
+door_at = Vector2(706, 90)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=165839650]
+position = Vector2(44, 147)
+
+[node name="Player" parent="." unique_id=676002874 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(44, 147)
+fall_limit_y = 410

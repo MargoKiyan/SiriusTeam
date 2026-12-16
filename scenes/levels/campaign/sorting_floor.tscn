@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d2qblmf80kh08"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/sorting_floor_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=62356670]
+script = ExtResource("room")
+title = "4 / SORTING FLOOR"
+lesson = "Lower line: isolate the circuit and board the carrier. Upper line: take the shelves and keep your dash."
+line = "Morgan: These serial numbers match the missing hospital shipments."
+theme_id = 3
+bounds = Rect2(0, -165, 819, 486)
+kill_y = 242
+decks = Array[Rect2]([Rect2(0, 160, 174, 32), Rect2(207, 165, 249, 36), Rect2(654, 106, 165, 36)])
+ledges = Array[Rect2]([Rect2(263, 113, 77, 8), Rect2(407, 88, 52, 8)])
+return_shelves = Array[Rect2]([Rect2(505, 206, 68, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(217, 165), Vector2(680, 106)])
+pulses = Array[Vector3]([Vector3(252, 165, 60), Vector3(352, 165, 57)])
+lifts = Array[Vector4]([Vector4(445, 164, 603, 105)])
+switch_at = Vector2(224, 165)
+isolation_gate = Rect2(357, 79, 14, 86)
+lifts_start_on_isolation = true
+door_at = Vector2(770, 106)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=725938773]
+position = Vector2(43, 151)
+
+[node name="Player" parent="." unique_id=1973603538 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(43, 151)
+fall_limit_y = 392

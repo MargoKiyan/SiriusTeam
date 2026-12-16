@@ -1,0 +1,967 @@
+scenes/objects/moving_platform_large.tscn	3		[ext_resource type="Texture2D" uid="uid://oitf17fr2rt3" path="res://assets/sprites/platform1_large.png" id="1_q8642"]
+scenes/objects/moving_platform_large.tscn	32	AnimatableBody2D/Sprite2D	[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" unique_id=1910583141]
+scenes/game/main_game.gd	5		@onready var ui_layer: CanvasLayer = $UILayer
+scenes/game/main_game.gd	6		@onready var room_fade: ColorRect = $UILayer/RoomFade
+scenes/game/main_game.gd	32	func load_level	var level = level_scene.instantiate()
+scenes/game/main_game.gd	185	func validate_story_destination	var instance := packed.instantiate()
+scenes/levels/area_exit.tscn	3		[ext_resource type="Texture2D" uid="uid://b77gyw0pb7g38" path="res://assets/sprites/door.png" id="1_1rud4"]
+scenes/levels/area_exit.tscn	13	./Sprite2D	[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2069797408]
+scenes/levels/area_exit.gd	4		@onready var sprite: Sprite2D = $Sprite2D
+scenes/levels/area_template.tscn	6		[ext_resource type="Texture2D" uid="uid://b4t740qc0bowm" path="res://assets/sprites/tilemap_def.png" id="5_kfrer"]
+scenes/levels/area_template.tscn	124	Node2D/Ground	[node name="Ground" type="TileMapLayer" parent="Node2D" unique_id=929691433]
+scenes/entities/enemies/enemy_default.tscn	4		[ext_resource type="Texture2D" uid="uid://b28vfmiussnvf" path="res://assets/sprites/enemy_1.png" id="1_wya8n"]
+scenes/entities/enemies/enemy_default.tscn	11		tracks/0/path = NodePath("AnimationAgent/Sprite2D:region_rect")
+scenes/entities/enemies/enemy_default.tscn	28		tracks/0/path = NodePath("AnimationAgent/Sprite2D:region_rect")
+scenes/entities/enemies/enemy_default.tscn	60	AnimationAgent/Sprite2D	[node name="Sprite2D" type="Sprite2D" parent="AnimationAgent" unique_id=1568232352]
+scenes/entities/player/player.tscn	4		[ext_resource type="Texture2D" uid="uid://by1jjvk6xdpqu" path="res://assets/game_assets/main_character/ggmain.png" id="1_eicmg"]
+scenes/entities/player/player.tscn	6		[ext_resource type="Texture2D" uid="uid://ct5l76vo17s3i" path="res://assets/game_assets/main_character/fight/fight-sheet.png" id="4_attack_right"]
+scenes/entities/player/player.tscn	7		[ext_resource type="Texture2D" uid="uid://b6w4x7olu8npu" path="res://assets/game_assets/main_character/walking/walk-sheet.png" id="5_walk"]
+scenes/entities/player/player.tscn	10		[ext_resource type="Texture2D" uid="uid://c222b8bwu5jpd" path="res://assets/sprites/main_player/prosthesis_motion.png" id="motion"]
+scenes/entities/player/player.tscn	24		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	36		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	48		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	95		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	107		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	119		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	166		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	178		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	190		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	253		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	265		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	277		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	304		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	316		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	328		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	366		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	378		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	390		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	427		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	439		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	451		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	499		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	511		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	523		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	586		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	598		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	610		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	673		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	685		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	697		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	719		tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+scenes/entities/player/player.tscn	731		tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+scenes/entities/player/player.tscn	743		tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+scenes/entities/player/player.tscn	792	./PlayerAnimator	sprite = NodePath("Sprite2D")
+scenes/entities/player/player.tscn	799	PlayerAnimator/Sprite2D	[node name="Sprite2D" type="Sprite2D" parent="PlayerAnimator" unique_id=263722188]
+scenes/entities/player/player.tscn	807	PlayerAnimator/MotionPose	[node name="MotionPose" type="Sprite2D" parent="PlayerAnimator" unique_id=1761142628]
+scenes/entities/player/player_animator.gd	10		@export var sprite : Sprite2D
+scenes/entities/player/player_animator.gd	19		@onready var pose: Sprite2D = $MotionPose
+scenes/entities/player/player.gd	242	func get_horizontal_facing	return -1.0 if $PlayerAnimator/Sprite2D.flip_h else 1.0
+scenes/entities/player/grapple.gd	103	func _draw	func _draw() -> void:
+scenes/entities/player/grapple.gd	106	func _draw	var side: float = -1.0 if hero.get_node("PlayerAnimator/Sprite2D").flip_h else 1.0
+scenes/entities/player/grapple.gd	110	func _draw	draw_line(port, port + Vector2(side, 5), Color("ad8663"), 2.0)
+scenes/entities/player/grapple.gd	111	func _draw	draw_rect(Rect2(port - Vector2(1, 1), Vector2(2, 2)), Color("e6c287"))
+scenes/entities/player/grapple.gd	118	func _draw	draw_line(port, end, Color("131e24"), 3.0)
+scenes/entities/player/grapple.gd	119	func _draw	draw_line(port, end, Color("f9edb7") if catch_flash > 0.0 and not Global.reduced_flash else Color("a8d7b8"), 1.0)
+scenes/entities/player/grapple.gd	121	func _draw	draw_circle(thread,1.8,Color("d4a669"))
+scenes/entities/player/grapple.gd	123	func _draw	draw_arc(end, 7.0 + (0.16 - catch_flash) * 31.0, 0.0, TAU, 12,
+scenes/entities/player/grapple.gd	126	func _draw	draw_line(port, port - hero.velocity.limit_length(220.0) * 0.038,
+scenes/levels/campaign/windbreak_set.tscn	3		[ext_resource type="Texture2D" uid="uid://s35dbiofm4ih" path="res://assets/campaign/architecture/outer_city.png" id="city"]
+scenes/levels/campaign/windbreak_set.tscn	4		[ext_resource type="Texture2D" uid="uid://brvonc6go172s" path="res://assets/campaign/architecture/wind_pier.png" id="pier"]
+scenes/levels/campaign/windbreak_set.tscn	5		[ext_resource type="Texture2D" uid="uid://dmwg0l5t6d3a7" path="res://assets/campaign/architecture/wind_rig.png" id="rig"]
+scenes/levels/campaign/windbreak_set.tscn	6		[ext_resource type="Texture2D" uid="uid://da0hnw8j3h7ow" path="res://assets/campaign/architecture/outer_sky.png" id="sky"]
+scenes/levels/campaign/windbreak_set.tscn	12	./Dusk	[node name="Dusk" type="Sprite2D" parent="." unique_id=351232372]
+scenes/levels/campaign/windbreak_set.tscn	20	FarDistrict/CityAndBridges	[node name="CityAndBridges" type="Sprite2D" parent="FarDistrict" unique_id=78253194]
+scenes/levels/campaign/windbreak_set.tscn	25	./SwingBeam	[node name="SwingBeam" type="Sprite2D" parent="." unique_id=1918771430]
+scenes/levels/campaign/windbreak_set.tscn	30	./LeftPier	[node name="LeftPier" type="Sprite2D" parent="." unique_id=495483533]
+scenes/levels/campaign/windbreak_set.tscn	35	./MooringPier	[node name="MooringPier" type="Sprite2D" parent="." unique_id=1396104053]
+scenes/levels/campaign/windbreak_set.tscn	40	./ExitPier	[node name="ExitPier" type="Sprite2D" parent="." unique_id=2058250470]
+scenes/levels/campaign/windbreak_set.tscn	45	./BeamMast	[node name="BeamMast" type="Line2D" parent="." unique_id=757366946]
+scenes/levels/campaign/windbreak_set.tscn	50	./BeamBrace	[node name="BeamBrace" type="Line2D" parent="." unique_id=705418561]
+scenes/levels/campaign/rolling_mill_set.tscn	4		[ext_resource type="Texture2D" uid="uid://dcijawj3a2j28" path="res://assets/campaign/architecture/foundry_oven.png" id="foundry_oven"]
+scenes/levels/campaign/rolling_mill_set.tscn	5		[ext_resource type="Texture2D" uid="uid://djncqljgiv2kd" path="res://assets/campaign/architecture/foundry_panels.png" id="foundry_panels"]
+scenes/levels/campaign/rolling_mill_set.tscn	6		[ext_resource type="Texture2D" uid="uid://4pcl1squinmp" path="res://assets/campaign/architecture/sorting_chute.png" id="sorting_chute"]
+scenes/levels/campaign/rolling_mill_set.tscn	7		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/rolling_mill_set.tscn	13	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=1165119722]
+scenes/levels/campaign/rolling_mill_set.tscn	18	./RollingOven	[node name="RollingOven" type="Sprite2D" parent="." unique_id=2057671166]
+scenes/levels/campaign/rolling_mill_set.tscn	24	./HotFeedHopper	[node name="HotFeedHopper" type="Sprite2D" parent="." unique_id=1499514768]
+scenes/levels/campaign/rolling_mill_set.tscn	30	./CoolerWinch	[node name="CoolerWinch" type="Sprite2D" parent="." unique_id=1245288784]
+scenes/levels/campaign/counterweight_set.tscn	3		[ext_resource type="Texture2D" uid="uid://cnlybro311iyp" path="res://assets/campaign/architecture/bus_transformer.png" id="bus_transformer"]
+scenes/levels/campaign/counterweight_set.tscn	4		[ext_resource type="Texture2D" uid="uid://d3ijxiatftvsq" path="res://assets/campaign/architecture/shaft_recess.png" id="shaft_recess"]
+scenes/levels/campaign/counterweight_set.tscn	5		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/counterweight_set.tscn	11	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=539971602]
+scenes/levels/campaign/counterweight_set.tscn	16	./CarriageWheel	[node name="CarriageWheel" type="Sprite2D" parent="." unique_id=121105496]
+scenes/levels/campaign/counterweight_set.tscn	22	./CableDrum	[node name="CableDrum" type="Sprite2D" parent="." unique_id=1654047175]
+scenes/levels/campaign/counterweight_set.tscn	28	./ConduitHead	[node name="ConduitHead" type="Sprite2D" parent="." unique_id=1429975328]
+scenes/levels/campaign/switchyard_set.tscn	3		[ext_resource type="Texture2D" uid="uid://dcijawj3a2j28" path="res://assets/campaign/architecture/foundry_oven.png" id="foundry_oven"]
+scenes/levels/campaign/switchyard_set.tscn	4		[ext_resource type="Texture2D" uid="uid://djncqljgiv2kd" path="res://assets/campaign/architecture/foundry_panels.png" id="foundry_panels"]
+scenes/levels/campaign/switchyard_set.tscn	5		[ext_resource type="Texture2D" uid="uid://4pcl1squinmp" path="res://assets/campaign/architecture/sorting_chute.png" id="sorting_chute"]
+scenes/levels/campaign/switchyard_set.tscn	6		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/switchyard_set.tscn	12	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=841349626]
+scenes/levels/campaign/switchyard_set.tscn	17	./DriveWheel	[node name="DriveWheel" type="Sprite2D" parent="." unique_id=693617716]
+scenes/levels/campaign/switchyard_set.tscn	22	./ConveyorDrive	[node name="ConveyorDrive" type="Sprite2D" parent="." unique_id=1250914129]
+scenes/levels/campaign/switchyard_set.tscn	28	./ReceiverFloor	[node name="ReceiverFloor" type="Sprite2D" parent="." unique_id=329732546]
+scenes/levels/campaign/crown_channel_set.tscn	3		[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+scenes/levels/campaign/crown_channel_set.tscn	4		[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+scenes/levels/campaign/crown_channel_set.tscn	5		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/crown_channel_set.tscn	11	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=1697503943]
+scenes/levels/campaign/crown_channel_set.tscn	16	./CrownSeal	[node name="CrownSeal" type="Sprite2D" parent="." unique_id=219571608]
+scenes/levels/campaign/crown_channel_set.tscn	21	./CrownHoist	[node name="CrownHoist" type="Sprite2D" parent="." unique_id=2000446243]
+scenes/levels/campaign/crown_channel_set.tscn	27	./ReceivingInsulator	[node name="ReceivingInsulator" type="Sprite2D" parent="." unique_id=292429796]
+scenes/levels/campaign/test_bay_set.tscn	3		[ext_resource type="Texture2D" uid="uid://dueshabeppv8e" path="res://assets/campaign/architecture/load_frame_wall.png" id="load_frame_wall"]
+scenes/levels/campaign/test_bay_set.tscn	4		[ext_resource type="Texture2D" uid="uid://djsr4u47661wr" path="res://assets/campaign/architecture/observation_panel.png" id="observation_panel"]
+scenes/levels/campaign/test_bay_set.tscn	5		[ext_resource type="Texture2D" uid="uid://dmitolofim4pl" path="res://assets/campaign/architecture/service_board.png" id="service_board"]
+scenes/levels/campaign/test_bay_set.tscn	11	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=1871618129]
+scenes/levels/campaign/test_bay_set.tscn	17	./LowerObservationWindow	[node name="LowerObservationWindow" type="Sprite2D" parent="." unique_id=1754984705]
+scenes/levels/campaign/test_bay_set.tscn	22	./RaisedObservationWindow	[node name="RaisedObservationWindow" type="Sprite2D" parent="." unique_id=1119634948]
+scenes/levels/campaign/test_bay_set.tscn	27	./Intercom	[node name="Intercom" type="Sprite2D" parent="." unique_id=686625165]
+scenes/levels/campaign/calibration_set.tscn	3		[ext_resource type="Texture2D" uid="uid://dueshabeppv8e" path="res://assets/campaign/architecture/load_frame_wall.png" id="load_frame_wall"]
+scenes/levels/campaign/calibration_set.tscn	4		[ext_resource type="Texture2D" uid="uid://br4aa3t64n00r" path="res://assets/campaign/architecture/load_jig.png" id="load_jig"]
+scenes/levels/campaign/calibration_set.tscn	5		[ext_resource type="Texture2D" uid="uid://dmitolofim4pl" path="res://assets/campaign/architecture/service_board.png" id="service_board"]
+scenes/levels/campaign/calibration_set.tscn	11	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=1145216363]
+scenes/levels/campaign/calibration_set.tscn	17	./ToolRack	[node name="ToolRack" type="Sprite2D" parent="." unique_id=1714083605]
+scenes/levels/campaign/calibration_set.tscn	22	./PressureGauge	[node name="PressureGauge" type="Sprite2D" parent="." unique_id=2108631789]
+scenes/levels/campaign/calibration_set.tscn	28	./ReceiverControls	[node name="ReceiverControls" type="Sprite2D" parent="." unique_id=1230646138]
+scenes/levels/campaign/city_detail.gd	30		var glow: GradientTexture2D
+scenes/levels/campaign/city_detail.gd	40	func _ready	glow = GradientTexture2D.new()
+scenes/levels/campaign/city_detail.gd	41	func _ready	glow.fill = GradientTexture2D.FILL_RADIAL
+scenes/levels/campaign/city_detail.gd	44	func _ready	glow.gradient = Gradient.new()
+scenes/levels/campaign/city_detail.gd	57	func _ready	_image(load("res://assets/chapter/brick.png"),deck.position + Vector2(j,deck.size.y+6),25,Color("717383"))
+scenes/levels/campaign/city_detail.gd	64	func _fixture	var tex := load("res://assets/chapter/"+kind+".png") as Texture2D
+scenes/levels/campaign/city_detail.gd	67	func _fixture	_image(load("res://assets/chapter/brick.png"),point,width+6,Color("534353")).scale.y = (size.y+6)/46
+scenes/levels/campaign/city_detail.gd	71	func _image	func _image(tex: Texture2D, point: Vector2, width: float, color: Color) -> Sprite2D:
+scenes/levels/campaign/city_detail.gd	72	func _image	var sprite := Sprite2D.new()
+scenes/levels/campaign/city_detail.gd	73	func _image	sprite.texture = tex
+scenes/levels/campaign/city_detail.gd	89	func _motes	dust.draw_line(point,point+drift.normalized()*(7 if wind else 1.4),Color("a7dbef45") if wind else Color("ffc68662"))
+scenes/levels/campaign/city_detail.gd	93	func _motes	dust.draw_line(center+Vector2(drift,65+band*14),center+Vector2(drift+225,58+band*14),Color("badfed0a"),15)
+scenes/levels/campaign/city_detail.gd	98	func _motes	dust.draw_circle(origin+Vector2(77+sin(t*5)*5,6-54*t),3+8*t,Color(0.74,0.91,0.98,0.09*(1.0-t)))
+scenes/levels/campaign/gale_deck_set.tscn	3		[ext_resource type="Texture2D" uid="uid://s35dbiofm4ih" path="res://assets/campaign/architecture/outer_city.png" id="outer_city"]
+scenes/levels/campaign/gale_deck_set.tscn	4		[ext_resource type="Texture2D" uid="uid://da0hnw8j3h7ow" path="res://assets/campaign/architecture/outer_sky.png" id="outer_sky"]
+scenes/levels/campaign/gale_deck_set.tscn	5		[ext_resource type="Texture2D" uid="uid://brvonc6go172s" path="res://assets/campaign/architecture/wind_pier.png" id="wind_pier"]
+scenes/levels/campaign/gale_deck_set.tscn	6		[ext_resource type="Texture2D" uid="uid://dmwg0l5t6d3a7" path="res://assets/campaign/architecture/wind_rig.png" id="wind_rig"]
+scenes/levels/campaign/gale_deck_set.tscn	12	./Dusk	[node name="Dusk" type="Sprite2D" parent="." unique_id=2088530758]
+scenes/levels/campaign/gale_deck_set.tscn	20	FarCity/FarBridges	[node name="FarBridges" type="Sprite2D" parent="FarCity" unique_id=991010308]
+scenes/levels/campaign/gale_deck_set.tscn	25	./GaleTrussWest	[node name="GaleTrussWest" type="Sprite2D" parent="." unique_id=50829909]
+scenes/levels/campaign/gale_deck_set.tscn	31	./CantileverWest	[node name="CantileverWest" type="Sprite2D" parent="." unique_id=1460520160]
+scenes/levels/campaign/gale_deck_set.tscn	37	./GaleTrussEast	[node name="GaleTrussEast" type="Sprite2D" parent="." unique_id=2037488790]
+scenes/levels/campaign/gale_deck_set.tscn	43	./CantileverEast	[node name="CantileverEast" type="Sprite2D" parent="." unique_id=141319521]
+scenes/levels/campaign/route_art.gd	11	func _draw	func _draw() -> void:
+scenes/levels/campaign/route_art.gd	28	func _draw	draw_rect(rect.grow(280), dark)
+scenes/levels/campaign/route_art.gd	31	func _draw	_draw_workshop_shell(width, top, bottom, dark, wall, frame)
+scenes/levels/campaign/route_art.gd	33	func _draw	_draw_observation_bays(top, bottom, dark, frame)
+scenes/levels/campaign/route_art.gd	35	func _draw	_draw_plant(bottom, wall, frame, light)
+scenes/levels/campaign/route_art.gd	37	func _draw	_draw_well(width, top, bottom, wall, frame, light)
+scenes/levels/campaign/route_art.gd	39	func _draw	_draw_horizon(width, top, bottom, wall, frame, light)
+scenes/levels/campaign/route_art.gd	41	func _draw	_draw_foundry(width, top, bottom, dark, wall, frame)
+scenes/levels/campaign/route_art.gd	43	func _draw	_draw_relay_hall(width, top, bottom, dark, wall, frame)
+scenes/levels/campaign/route_art.gd	44	func _draw	_draw_deck_mounts(frame, light, top)
+scenes/levels/campaign/route_art.gd	48	func _draw	draw_rect(Rect2(x, top, 4, hood.position.y - top), frame.darkened(0.19))
+scenes/levels/campaign/route_art.gd	49	func _draw	draw_rect(Rect2(x - 3, hood.position.y - 8, 10, 8), frame)
+scenes/levels/campaign/route_art.gd	52	func _draw	_draw_anchor_mounts(frame)
+scenes/levels/campaign/route_art.gd	54	func _draw	draw_rect(Rect2(charger - Vector2(8, 8), Vector2(16, 16)), dark)
+scenes/levels/campaign/route_art.gd	55	func _draw	draw_rect(Rect2(charger - Vector2(7, 7), Vector2(14, 14)), Color("9ccfaf"), false, 1.0)
+scenes/levels/campaign/route_art.gd	59	func _draw	draw_line(Vector2(lift.x + 28, lift.y + 8), Vector2(lift.z + 28, lift.w + 8), frame, 3.0)
+scenes/levels/campaign/route_art.gd	62	func _draw	draw_rect(Rect2(point - Vector2(9, 8), Vector2(18, 25)), frame)
+scenes/levels/campaign/route_art.gd	63	func _draw	draw_rect(Rect2(point - Vector2(6, 5), Vector2(12, 6)), Color("a4cbac") if room.isolated else Color("d9be7c"))
+scenes/levels/campaign/route_art.gd	65	func _draw	_draw_transmitter(room.relay_at if room.relay_at.is_finite() else room.door_at - Vector2(38, 0))
+scenes/levels/campaign/route_art.gd	67	func _draw_workshop_shell	func _draw_workshop_shell(width: float, top: float, bottom: float, dark: Color, wall: Color, frame: Color) -> void:
+scenes/levels/campaign/route_art.gd	68	func _draw_workshop_shell	draw_rect(Rect2(-28, top + 27, width + 56, bottom - top - 35), wall)
+scenes/levels/campaign/route_art.gd	69	func _draw_workshop_shell	draw_rect(Rect2(0, top + 49, width, 14), dark)
+scenes/levels/campaign/route_art.gd	70	func _draw_workshop_shell	draw_rect(Rect2(0, top + 48, width, 3), frame)
+scenes/levels/campaign/route_art.gd	72	func _draw_workshop_shell	draw_rect(Rect2(x, top + 42, 18, bottom - top + 10), dark)
+scenes/levels/campaign/route_art.gd	73	func _draw_workshop_shell	draw_rect(Rect2(x + 3, top + 42, 4, bottom - top + 10), frame)
+scenes/levels/campaign/route_art.gd	75	func _draw_workshop_shell	draw_rect(Rect2(x - 4, y, 24, 6), frame.darkened(0.12))
+scenes/levels/campaign/route_art.gd	76	func _draw_workshop_shell	draw_rect(Rect2(x + 10, y + 1, 3, 2), frame.lightened(0.24))
+scenes/levels/campaign/route_art.gd	77	func _draw_workshop_shell	draw_rect(Rect2(x + 57, top + 84, 61, 34), dark)
+scenes/levels/campaign/route_art.gd	79	func _draw_workshop_shell	draw_rect(Rect2(x + 63, top + y, 49, 2), frame.darkened(0.27))
+scenes/levels/campaign/route_art.gd	81	func _draw_deck_mounts	func _draw_deck_mounts(frame: Color, light: Color, top: float) -> void:
+scenes/levels/campaign/route_art.gd	87	func _draw_deck_mounts	draw_line(sill - Vector2(depth, 0), sill + Vector2(0, 40), frame.darkened(0.23), 4.0)
+scenes/levels/campaign/route_art.gd	88	func _draw_deck_mounts	draw_line(sill + Vector2(depth, 0), sill + Vector2(0, 40), frame.darkened(0.23), 4.0)
+scenes/levels/campaign/route_art.gd	89	func _draw_deck_mounts	draw_rect(Rect2(sill - Vector2(4, 0), Vector2(8, 75)), frame.darkened(0.16))
+scenes/levels/campaign/route_art.gd	93	func _draw_deck_mounts	draw_rect(Rect2(lamp.x - 1.0, top + 50.0, 2, lamp.y - top - 50.0), frame.darkened(0.13))
+scenes/levels/campaign/route_art.gd	94	func _draw_deck_mounts	draw_rect(Rect2(lamp - Vector2(17, 0), Vector2(34, 5)), frame)
+scenes/levels/campaign/route_art.gd	95	func _draw_deck_mounts	draw_rect(Rect2(lamp + Vector2(-11, 3), Vector2(23, 2)), light)
+scenes/levels/campaign/route_art.gd	99	func _draw_anchor_mounts	func _draw_anchor_mounts(frame: Color) -> void:
+scenes/levels/campaign/route_art.gd	103	func _draw_anchor_mounts	draw_rect(Rect2(collar.x - 2.0, rail_y, 4.0, collar.y - rail_y), frame.darkened(0.16))
+scenes/levels/campaign/route_art.gd	104	func _draw_anchor_mounts	draw_rect(Rect2(collar - Vector2(15, 4), Vector2(30, 6)), frame.darkened(0.16))
+scenes/levels/campaign/route_art.gd	105	func _draw_anchor_mounts	draw_line(collar + Vector2(-12, 0), hook + Vector2(0, -11), frame, 2.0)
+scenes/levels/campaign/route_art.gd	106	func _draw_anchor_mounts	draw_line(collar + Vector2(12, 0), hook + Vector2(0, -11), frame, 2.0)
+scenes/levels/campaign/route_art.gd	107	func _draw_anchor_mounts	draw_rect(Rect2(hook - Vector2(4, 16), Vector2(8, 5)), frame.lightened(0.18))
+scenes/levels/campaign/route_art.gd	109	func _draw_foundry	func _draw_foundry(width: float, top: float, bottom: float, dark: Color, wall: Color, frame: Color) -> void:
+scenes/levels/campaign/route_art.gd	110	func _draw_foundry	draw_rect(Rect2(0, top + 34, width, bottom - top), wall.darkened(0.12))
+scenes/levels/campaign/route_art.gd	111	func _draw_foundry	draw_rect(Rect2(0, top + 61, width, 27), dark)
+scenes/levels/campaign/route_art.gd	112	func _draw_foundry	draw_rect(Rect2(0, top + 64, width, 3), frame)
+scenes/levels/campaign/route_art.gd	118	func _draw_foundry	draw_rect(Rect2(x + 5, y + 11, 60, 4), frame.darkened(0.21))
+scenes/levels/campaign/route_art.gd	120	func _draw_foundry	draw_rect(Rect2(x + k, y + 11, 4, 4), frame)
+scenes/levels/campaign/route_art.gd	121	func _draw_foundry	draw_rect(Rect2(x + 91, y + 29, 4, bottom - y), frame.darkened(0.30))
+scenes/levels/campaign/route_art.gd	122	func _draw_foundry	draw_rect(Rect2(x + 4, y + 82, 81, 3), frame.darkened(0.32))
+scenes/levels/campaign/route_art.gd	125	func _draw_foundry	draw_line(neck, Vector2(neck.x, top + 70), dark, 14.0)
+scenes/levels/campaign/route_art.gd	126	func _draw_foundry	draw_line(neck - Vector2(3, 0), Vector2(neck.x - 3, top + 70), frame, 3.0)
+scenes/levels/campaign/route_art.gd	128	func _draw_foundry	draw_rect(Rect2(base, Vector2(press.z + 14, 23)), Color("413329"))
+scenes/levels/campaign/route_art.gd	129	func _draw_foundry	draw_rect(Rect2(base + Vector2(3, 18), Vector2(press.z + 8, 2)), frame)
+scenes/levels/campaign/route_art.gd	131	func _draw_relay_hall	func _draw_relay_hall(width: float, top: float, bottom: float, dark: Color, wall: Color, frame: Color) -> void:
+scenes/levels/campaign/route_art.gd	132	func _draw_relay_hall	draw_rect(Rect2(0, top + 26, width, bottom - top), wall)
+scenes/levels/campaign/route_art.gd	138	func _draw_relay_hall	draw_polyline(PackedVector2Array([foot + Vector2(7, 0), Vector2(x + 7, crown.y + 38),
+scenes/levels/campaign/route_art.gd	140	func _draw_relay_hall	draw_rect(Rect2(crown + Vector2(-4, 13), Vector2(8, 20)), frame.darkened(0.15))
+scenes/levels/campaign/route_art.gd	141	func _draw_relay_hall	draw_rect(Rect2(crown + Vector2(-2, 17), Vector2(4, 7)), Color("8d806f"))
+scenes/levels/campaign/route_art.gd	143	func _draw_relay_hall	draw_rect(Rect2(x, bottom - 116, 53, 4), frame.darkened(0.31))
+scenes/levels/campaign/route_art.gd	145	func _draw_observation_bays	func _draw_observation_bays(top: float, bottom: float, dark: Color, frame: Color) -> void:
+scenes/levels/campaign/route_art.gd	149	func _draw_observation_bays	draw_rect(Rect2(sill - Vector2(1, 53), Vector2(width + 2, 58)), dark)
+scenes/levels/campaign/route_art.gd	150	func _draw_observation_bays	draw_rect(Rect2(sill - Vector2(0, 50), Vector2(width, 50)), frame)
+scenes/levels/campaign/route_art.gd	151	func _draw_observation_bays	draw_rect(Rect2(sill + Vector2(4, -46), Vector2(width - 8, 43)), Color("2a3435"))
+scenes/levels/campaign/route_art.gd	152	func _draw_observation_bays	draw_rect(Rect2(sill + Vector2(width * 0.53, -46), Vector2(3, 43)), frame.darkened(0.2))
+scenes/levels/campaign/route_art.gd	153	func _draw_observation_bays	draw_line(sill + Vector2(14, -16), sill + Vector2(56, -38), Color("3b4542"), 2.0)
+scenes/levels/campaign/route_art.gd	154	func _draw_observation_bays	draw_rect(Rect2(sill - Vector2(5, 1), Vector2(width + 10, 5)), frame.lightened(0.13))
+scenes/levels/campaign/route_art.gd	156	func _draw_observation_bays	draw_rect(Rect2(x, top, 4, sill.y - top - 53), frame.darkened(0.20))
+scenes/levels/campaign/route_art.gd	157	func _draw_observation_bays	draw_rect(Rect2(x, sill.y + 4, 3, bottom - sill.y - 4), frame.darkened(0.3))
+scenes/levels/campaign/route_art.gd	159	func _draw_observation_bays	draw_rect(Rect2(bumper, Vector2(lane.z + lane.w, 4)), Color("6d5142"))
+scenes/levels/campaign/route_art.gd	161	func _draw_observation_bays	draw_rect(Rect2(bumper + Vector2(x, 1), Vector2(6, 2)), Color("9a7150"))
+scenes/levels/campaign/route_art.gd	163	func _draw_horizon	func _draw_horizon(width: float, top: float, bottom: float, wall: Color, frame: Color, light: Color) -> void:
+scenes/levels/campaign/route_art.gd	164	func _draw_horizon	draw_rect(Rect2(-280, top + 43, width + 560, bottom - top + 215), Color("2a3e4c"))
+scenes/levels/campaign/route_art.gd	165	func _draw_horizon	draw_rect(Rect2(-280, top + 123, width + 560, bottom - top + 145), Color("3c4c55"))
+scenes/levels/campaign/route_art.gd	166	func _draw_horizon	draw_rect(Rect2(-280, top + 210, width + 560, bottom - top + 78), Color("465159"))
+scenes/levels/campaign/route_art.gd	173	func _draw_horizon	draw_rect(Rect2(-180, top + 93, 430, 17), Color("2e424c"))
+scenes/levels/campaign/route_art.gd	174	func _draw_horizon	draw_rect(Rect2(192, top + 122, width * 0.65, 8), Color("2c414c"))
+scenes/levels/campaign/route_art.gd	175	func _draw_horizon	draw_rect(Rect2(width * 0.68, top + 160, 270, 13), Color("293d47"))
+scenes/levels/campaign/route_art.gd	177	func _draw_horizon	draw_circle(moon, 23, Color("a29a83"))
+scenes/levels/campaign/route_art.gd	178	func _draw_horizon	draw_rect(Rect2(moon.x - 29, moon.y + 5, 82, 5), Color("2d414a"))
+scenes/levels/campaign/route_art.gd	179	func _draw_horizon	draw_rect(Rect2(moon.x - 29, moon.y + 15, 111, 3), Color("2d414a"))
+scenes/levels/campaign/route_art.gd	182	func _draw_horizon	draw_rect(Rect2(x, y + 22, 41, bottom - y), Color("1e323a"))
+scenes/levels/campaign/route_art.gd	183	func _draw_horizon	draw_rect(Rect2(x + 8, y, 24, 26), Color("203741"))
+scenes/levels/campaign/route_art.gd	184	func _draw_horizon	draw_rect(Rect2(x + 12, y - 12, 3, 14), Color("29424a"))
+scenes/levels/campaign/route_art.gd	186	func _draw_horizon	draw_rect(Rect2(x + 8, y + iy, 3, 2), Color("6e6650"))
+scenes/levels/campaign/route_art.gd	187	func _draw_horizon	draw_rect(Rect2(x + 24, y + iy + 6, 4, 2), Color("38515a"))
+scenes/levels/campaign/route_art.gd	190	func _draw_horizon	draw_rect(Rect2(x, y, 27, bottom - y + 16), Color("20353d"))
+scenes/levels/campaign/route_art.gd	191	func _draw_horizon	draw_line(Vector2(x + 6, y), Vector2(x + 6, y - 35), frame.darkened(0.33), 1.0)
+scenes/levels/campaign/route_art.gd	192	func _draw_horizon	draw_rect(Rect2(x + 17, y + 5, 3, 2), light.darkened(0.40))
+scenes/levels/campaign/route_art.gd	194	func _draw_horizon	draw_line(Vector2(x, top + 85), Vector2(x, bottom), frame.darkened(0.40), 5.0)
+scenes/levels/campaign/route_art.gd	195	func _draw_horizon	draw_line(Vector2(x, bottom - 10), Vector2(x + 90, bottom - 131), frame.darkened(0.43), 3.0)
+scenes/levels/campaign/route_art.gd	197	func _draw_horizon	draw_line(Vector2(x, top + 36), Vector2(x + 66, top + 71), Color("273842"), 3.0)
+scenes/levels/campaign/route_art.gd	198	func _draw_horizon	draw_line(Vector2(0, top + 37), Vector2(width, top + 37), Color("273842"), 4.0)
+scenes/levels/campaign/route_art.gd	199	func _draw_horizon	draw_line(Vector2(0, top + 72), Vector2(width, top + 72), Color("273842"), 3.0)
+scenes/levels/campaign/route_art.gd	201	func _draw_plant	func _draw_plant(bottom: float, wall: Color, frame: Color, light: Color) -> void:
+scenes/levels/campaign/route_art.gd	214	func _draw_plant	draw_rect(Rect2(cap, Vector2(95, 104)), wall.darkened(0.36))
+scenes/levels/campaign/route_art.gd	218	func _draw_plant	draw_rect(Rect2(pipe, Vector2(13, 75)), frame.darkened(0.12))
+scenes/levels/campaign/route_art.gd	219	func _draw_plant	draw_rect(Rect2(pipe + Vector2(2, 0), Vector2(2, 74)), frame.lightened(0.15))
+scenes/levels/campaign/route_art.gd	221	func _draw_plant	draw_rect(Rect2(pipe + Vector2(-3, y), Vector2(18, 4)), frame)
+scenes/levels/campaign/route_art.gd	222	func _draw_plant	draw_rect(Rect2(cap + Vector2(10, 91), Vector2(74, 4)), frame)
+scenes/levels/campaign/route_art.gd	223	func _draw_plant	draw_rect(Rect2(cap + Vector2(13, 96), Vector2(27, 1)), light.darkened(0.46))
+scenes/levels/campaign/route_art.gd	224	func _draw_plant	draw_line(station + Vector2(-54, -21), Vector2(station.x - 54, bottom), frame.darkened(0.25), 3.0)
+scenes/levels/campaign/route_art.gd	225	func _draw_well	func _draw_well(width: float, top: float, bottom: float, wall: Color, frame: Color, light: Color) -> void:
+scenes/levels/campaign/route_art.gd	228	func _draw_well	draw_rect(Rect2(x, high, 97, bottom - high + 67), wall)
+scenes/levels/campaign/route_art.gd	229	func _draw_well	draw_rect(Rect2(x + 6, high + 4, 54, bottom - high + 67), Color("122a30"))
+scenes/levels/campaign/route_art.gd	230	func _draw_well	draw_rect(Rect2(x + 9, high + 8, 32, bottom - high + 29), Color("163136"))
+scenes/levels/campaign/route_art.gd	232	func _draw_well	draw_rect(Rect2(x + 10, rung, 37, 3), Color("294346"))
+scenes/levels/campaign/route_art.gd	233	func _draw_well	draw_line(Vector2(x + 82, high), Vector2(x + 82, bottom + 65), frame, 7.0)
+scenes/levels/campaign/route_art.gd	234	func _draw_well	draw_line(Vector2(x + 81, high), Vector2(x + 81, bottom + 65), frame.lightened(0.18), 1.0)
+scenes/levels/campaign/route_art.gd	236	func _draw_well	draw_rect(Rect2(x + 74, bracket, 17, 5), frame.lightened(0.09))
+scenes/levels/campaign/route_art.gd	243	func _draw_well	draw_rect(Rect2(point - Vector2(45, 57), Vector2(90, 71)), wall.darkened(0.31))
+scenes/levels/campaign/route_art.gd	244	func _draw_well	draw_rect(Rect2(point - Vector2(41, 53), Vector2(82, 3)), frame)
+scenes/levels/campaign/route_art.gd	245	func _draw_well	draw_line(point - Vector2(33, 53), point + Vector2(33, 4), frame.darkened(0.20), 3.0)
+scenes/levels/campaign/route_art.gd	246	func _draw_well	draw_line(point + Vector2(-29, 5), point + Vector2(31, -52), frame.darkened(0.28), 3.0)
+scenes/levels/campaign/route_art.gd	247	func _draw_well	draw_rect(Rect2(point - Vector2(9, 28), Vector2(18, 13)), wall.darkened(0.27))
+scenes/levels/campaign/route_art.gd	248	func _draw_well	draw_rect(Rect2(point - Vector2(7, 25), Vector2(4, 2)), light.darkened(0.26))
+scenes/levels/campaign/route_art.gd	249	func _draw_well	draw_rect(Rect2(point - Vector2(1, 25), Vector2(4, 2)), light.darkened(0.47))
+scenes/levels/campaign/route_art.gd	250	func _draw_transmitter	func _draw_transmitter(foot: Vector2) -> void:
+scenes/levels/campaign/route_art.gd	257	func _draw_transmitter	draw_rect(Rect2(foot + Vector2(-21, -46), Vector2(42, 26)), Color("242635"))
+scenes/levels/campaign/route_art.gd	258	func _draw_transmitter	draw_rect(Rect2(foot + Vector2(-15, -34), Vector2(30, 3)), current)
+scenes/levels/campaign/route_art.gd	259	func _draw_transmitter	draw_rect(Rect2(foot + Vector2(-9, -29), Vector2(18, 1)), current)
+scenes/levels/campaign/route_art.gd	260	func _draw_transmitter	draw_rect(Rect2(foot + Vector2(-12, -19), Vector2(24, 19)), Color("3a3e46"))
+scenes/levels/campaign/route_art.gd	261	func _draw_transmitter	draw_rect(Rect2(foot + Vector2(-7, -16), Vector2(14, 3)), current)
+scenes/levels/campaign/route_art.gd	262	func _draw_transmitter	draw_line(foot + Vector2(-37, -8), foot + Vector2(-26, -55), trim, 5.0)
+scenes/levels/campaign/route_art.gd	263	func _draw_transmitter	draw_line(foot + Vector2(34, -8), foot + Vector2(25, -55), trim, 5.0)
+scenes/levels/campaign/route_art.gd	264	func _draw_transmitter	draw_line(dish, foot + Vector2(1, -42), trim, 5.0)
+scenes/levels/campaign/route_art.gd	265	func _draw_transmitter	draw_arc(dish, 42, 0.04, PI - 0.04, 16, metal, 10.0)
+scenes/levels/campaign/route_art.gd	266	func _draw_transmitter	draw_arc(dish, 38, 0.04, PI - 0.04, 16, current, 2.0)
+scenes/levels/campaign/route_art.gd	267	func _draw_transmitter	draw_arc(dish, 26, 0.13, PI - 0.13, 12, trim, 2.0)
+scenes/levels/campaign/route_art.gd	269	func _draw_transmitter	draw_line(dish + Vector2(x, 12), dish + Vector2(0, -17), trim.darkened(0.2), 2.0)
+scenes/levels/campaign/route_art.gd	270	func _draw_transmitter	draw_rect(Rect2(dish + Vector2(-6, -20), Vector2(12, 6)), current)
+scenes/levels/campaign/route_art.gd	274	func _draw_transmitter	draw_arc(dish - Vector2(0, 12), 13.0 + pulse * 65.0, PI * 1.10, PI * 1.9, 13,
+scenes/levels/campaign/route_art.gd	276	func _draw_transmitter	draw_line(foot + Vector2(-88, -4), foot + Vector2(-18, -4), current.darkened(0.18), 1.0)
+scenes/levels/campaign/route_art.gd	278	func _draw_transmitter	draw_rect(Rect2(foot + Vector2(x, -8), Vector2(6, 2)), current)
+scenes/levels/campaign/route_art.gd	281	func _poly	draw_colored_polygon(PackedVector2Array(points), color)
+scenes/levels/campaign/route_room.gd	13		const HATCHES = preload("res://assets/campaign/architecture/chapter_hatches.png")
+scenes/levels/campaign/route_room.gd	67		var hint_label: Label
+scenes/levels/campaign/route_room.gd	68		var panel: PanelContainer
+scenes/levels/campaign/route_room.gd	69		var room_ui: CanvasLayer
+scenes/levels/campaign/route_room.gd	70		var return_fade: ColorRect
+scenes/levels/campaign/route_room.gd	71		var door_sprite: Sprite2D
+scenes/levels/campaign/route_room.gd	92	func _ready	var dressing := set_dressing.instantiate()
+scenes/levels/campaign/route_room.gd	131	func _ready	door_sprite = Sprite2D.new()
+scenes/levels/campaign/route_room.gd	132	func _ready	door_sprite.texture = HATCHES
+scenes/levels/campaign/route_room.gd	162	func _add_skyline	var city := Sprite2D.new()
+scenes/levels/campaign/route_room.gd	163	func _add_skyline	city.texture = preload("res://assets/campaign/city_dusk.png")
+scenes/levels/campaign/route_room.gd	169	func _add_skyline	var rain := CPUParticles2D.new()
+scenes/levels/campaign/route_room.gd	175	func _add_skyline	rain.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+scenes/levels/campaign/route_room.gd	186	func _fit_skyline	func _fit_skyline(city: Sprite2D, skyline: Parallax2D) -> void:
+scenes/levels/campaign/route_room.gd	455	func _key	if event is InputEventMouseButton:
+scenes/levels/campaign/route_room.gd	460	func _build_ui	room_ui = CanvasLayer.new()
+scenes/levels/campaign/route_room.gd	463	func _build_ui	return_fade = ColorRect.new()
+scenes/levels/campaign/route_room.gd	469	func _build_ui	panel = PanelContainer.new()
+scenes/levels/campaign/route_room.gd	483	func _build_ui	var room_title := Label.new()
+scenes/levels/campaign/route_room.gd	488	func _build_ui	hint_label = Label.new()
+scenes/levels/campaign/bus_bars_set.tscn	3		[ext_resource type="Texture2D" uid="uid://cnlybro311iyp" path="res://assets/campaign/architecture/bus_transformer.png" id="bus_transformer"]
+scenes/levels/campaign/bus_bars_set.tscn	4		[ext_resource type="Texture2D" uid="uid://d3ijxiatftvsq" path="res://assets/campaign/architecture/shaft_recess.png" id="shaft_recess"]
+scenes/levels/campaign/bus_bars_set.tscn	5		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/bus_bars_set.tscn	11	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=20464277]
+scenes/levels/campaign/bus_bars_set.tscn	16	./FeedTransformers	[node name="FeedTransformers" type="Sprite2D" parent="." unique_id=630226874]
+scenes/levels/campaign/bus_bars_set.tscn	22	./MainInsulators	[node name="MainInsulators" type="Sprite2D" parent="." unique_id=557687772]
+scenes/levels/campaign/bus_bars_set.tscn	28	./ReceiverDrum	[node name="ReceiverDrum" type="Sprite2D" parent="." unique_id=826162749]
+scenes/levels/campaign/uplink_set.tscn	3		[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+scenes/levels/campaign/uplink_set.tscn	4		[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+scenes/levels/campaign/uplink_set.tscn	10	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=323521701]
+scenes/levels/campaign/uplink_set.tscn	15	./DistributionCabinet	[node name="DistributionCabinet" type="Sprite2D" parent="." unique_id=868315593]
+scenes/levels/campaign/uplink_set.tscn	21	./DistributionOne	[node name="DistributionOne" type="Sprite2D" parent="." unique_id=1610399987]
+scenes/levels/campaign/uplink_set.tscn	27	./DistributionTwo	[node name="DistributionTwo" type="Sprite2D" parent="." unique_id=310025791]
+scenes/levels/campaign/uplink_set.tscn	33	./BeaconPowerBank	[node name="BeaconPowerBank" type="Sprite2D" parent="." unique_id=1857218242]
+scenes/levels/campaign/atelier.gd	3		const WALL := preload("res://assets/art/environment16/atlases/masonry.png")
+scenes/levels/campaign/atelier.gd	5		"amber": preload("res://assets/art/environment16/architecture/amber.png"),
+scenes/levels/campaign/atelier.gd	6		"freight": preload("res://assets/art/environment16/architecture/freight.png"),
+scenes/levels/campaign/atelier.gd	7		"girder": preload("res://assets/art/environment16/architecture/girder.png"),
+scenes/levels/campaign/atelier.gd	8		"glass": preload("res://assets/art/environment16/architecture/glass.png"),
+scenes/levels/campaign/atelier.gd	9		"guild": preload("res://assets/art/environment16/architecture/guild.png"),
+scenes/levels/campaign/atelier.gd	10		"oak": preload("res://assets/art/environment16/architecture/oak.png"),
+scenes/levels/campaign/atelier.gd	11		"pier": preload("res://assets/art/environment16/architecture/pier.png"),
+scenes/levels/campaign/atelier.gd	12		"twilight": preload("res://assets/art/environment16/architecture/twilight.png"),
+scenes/levels/campaign/atelier.gd	13		"valve": preload("res://assets/art/environment16/architecture/valve.png"),
+scenes/levels/campaign/atelier.gd	14		"barrel": preload("res://assets/art/environment16/industrial/barrel.png"),
+scenes/levels/campaign/atelier.gd	15		"crane": preload("res://assets/art/environment16/industrial/crane.png"),
+scenes/levels/campaign/atelier.gd	16		"engine": preload("res://assets/art/environment16/industrial/engine.png"),
+scenes/levels/campaign/atelier.gd	17		"fan": preload("res://assets/art/environment16/industrial/fan.png"),
+scenes/levels/campaign/atelier.gd	18		"gears": preload("res://assets/art/environment16/industrial/gears.png"),
+scenes/levels/campaign/atelier.gd	19		"tackle": preload("res://assets/art/environment16/industrial/tackle.png"),
+scenes/levels/campaign/atelier.gd	20		"winch": preload("res://assets/art/environment16/industrial/winch.png"),
+scenes/levels/campaign/atelier.gd	21		"apothecary": preload("res://assets/art/environment16/laboratory/apothecary.png"),
+scenes/levels/campaign/atelier.gd	22		"bench": preload("res://assets/art/environment16/laboratory/bench.png"),
+scenes/levels/campaign/atelier.gd	23		"boiler": preload("res://assets/art/environment16/laboratory/boiler.png"),
+scenes/levels/campaign/atelier.gd	24		"chair": preload("res://assets/art/environment16/laboratory/chair.png"),
+scenes/levels/campaign/atelier.gd	25		"clock": preload("res://assets/art/environment16/laboratory/clock.png"),
+scenes/levels/campaign/atelier.gd	26		"crate": preload("res://assets/art/environment16/laboratory/crate.png"),
+scenes/levels/campaign/atelier.gd	27		"desk": preload("res://assets/art/environment16/laboratory/desk.png"),
+scenes/levels/campaign/atelier.gd	28		"dynamo": preload("res://assets/art/environment16/laboratory/dynamo.png"),
+scenes/levels/campaign/atelier.gd	29		"library": preload("res://assets/art/environment16/laboratory/library.png"),
+scenes/levels/campaign/atelier.gd	30		"limb": preload("res://assets/art/environment16/laboratory/limb.png"),
+scenes/levels/campaign/atelier.gd	31		"locker": preload("res://assets/art/environment16/laboratory/locker.png"),
+scenes/levels/campaign/atelier.gd	32		"plan": preload("res://assets/art/environment16/laboratory/plan.png"),
+scenes/levels/campaign/atelier.gd	33		"planter": preload("res://assets/art/environment16/laboratory/planter.png"),
+scenes/levels/campaign/atelier.gd	34		"retorts": preload("res://assets/art/environment16/laboratory/retorts.png"),
+scenes/levels/campaign/atelier.gd	35		"rig": preload("res://assets/art/environment16/laboratory/rig.png"),
+scenes/levels/campaign/atelier.gd	36		"sconce": preload("res://assets/art/environment16/laboratory/sconce.png"),
+scenes/levels/campaign/atelier.gd	37		"terminal": preload("res://assets/art/environment16/laboratory/terminal.png"),
+scenes/levels/campaign/atelier.gd	38		"tools": preload("res://assets/art/environment16/laboratory/tools.png"),
+scenes/levels/campaign/atelier.gd	39		"vesper": preload("res://assets/art/environment16/sky/vesper.png"),
+scenes/levels/campaign/atelier.gd	43		var wall: TileMapLayer
+scenes/levels/campaign/atelier.gd	44		var halo: GradientTexture2D
+scenes/levels/campaign/atelier.gd	45		var shade: GradientTexture2D
+scenes/levels/campaign/atelier.gd	60	func _falloff	func _falloff(ink: Color) -> GradientTexture2D:
+scenes/levels/campaign/atelier.gd	61	func _falloff	var texture := GradientTexture2D.new()
+scenes/levels/campaign/atelier.gd	62	func _falloff	texture.fill = GradientTexture2D.FILL_RADIAL
+scenes/levels/campaign/atelier.gd	65	func _falloff	texture.gradient = Gradient.new()
+scenes/levels/campaign/atelier.gd	70	func _walls	wall = TileMapLayer.new()
+scenes/levels/campaign/atelier.gd	75	func _walls	atlas.texture = WALL
+scenes/levels/campaign/atelier.gd	98	func _sprite	func _sprite(s: Sprite2D, id: String, x: float, y: float, depth: int, tint: Color) -> Sprite2D:
+scenes/levels/campaign/atelier.gd	100	func _sprite	s.texture = ART[id]
+scenes/levels/campaign/atelier.gd	111	func _put	func _put(id: String,x: float,y: float,depth := -16,tint := Color.WHITE) -> Sprite2D:
+scenes/levels/campaign/atelier.gd	112	func _put	var s := Sprite2D.new()
+scenes/levels/campaign/atelier.gd	117	func _pool	var s := Sprite2D.new()
+scenes/levels/campaign/atelier.gd	118	func _pool	s.texture = shade if dark else halo
+scenes/levels/campaign/atelier.gd	144	func _course	band.draw_texture_rect_region(WALL,Rect2(Vector2(x,0),span),Rect2(Vector2(u,16*row),span)))
+scenes/levels/campaign/atelier.gd	168	func _lab	room.get_node("BackgroundParallax/BackgroundSprite").texture = ART.vesper
+scenes/levels/campaign/atelier.gd	225	func _workshop	_sprite(room.get_node("Workbench/Panel"),"bench",106,160,-9,Color.WHITE)
+scenes/levels/campaign/signal_vault_set.tscn	3		[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+scenes/levels/campaign/signal_vault_set.tscn	4		[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+scenes/levels/campaign/signal_vault_set.tscn	10	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=1702608014]
+scenes/levels/campaign/signal_vault_set.tscn	15	./WestFeedColumn	[node name="WestFeedColumn" type="Sprite2D" parent="." unique_id=712535391]
+scenes/levels/campaign/signal_vault_set.tscn	21	./HandoffInsulator	[node name="HandoffInsulator" type="Sprite2D" parent="." unique_id=2111200933]
+scenes/levels/campaign/signal_vault_set.tscn	27	./ReceivingColumn	[node name="ReceivingColumn" type="Sprite2D" parent="." unique_id=1429531894]
+scenes/levels/campaign/press_line_set.tscn	4		[ext_resource type="Texture2D" uid="uid://dcijawj3a2j28" path="res://assets/campaign/architecture/foundry_oven.png" id="foundry_oven"]
+scenes/levels/campaign/press_line_set.tscn	5		[ext_resource type="Texture2D" uid="uid://djncqljgiv2kd" path="res://assets/campaign/architecture/foundry_panels.png" id="foundry_panels"]
+scenes/levels/campaign/press_line_set.tscn	6		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/press_line_set.tscn	12	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=181994423]
+scenes/levels/campaign/press_line_set.tscn	17	./LeftPressHousing	[node name="LeftPressHousing" type="Sprite2D" parent="." unique_id=2135277154]
+scenes/levels/campaign/press_line_set.tscn	23	./RightPressHousing	[node name="RightPressHousing" type="Sprite2D" parent="." unique_id=578737604]
+scenes/levels/campaign/press_line_set.tscn	29	./TransferCounterweight	[node name="TransferCounterweight" type="Sprite2D" parent="." unique_id=1517775110]
+scenes/levels/campaign/west_truss_set.tscn	3		[ext_resource type="Texture2D" uid="uid://s35dbiofm4ih" path="res://assets/campaign/architecture/outer_city.png" id="outer_city"]
+scenes/levels/campaign/west_truss_set.tscn	4		[ext_resource type="Texture2D" uid="uid://da0hnw8j3h7ow" path="res://assets/campaign/architecture/outer_sky.png" id="outer_sky"]
+scenes/levels/campaign/west_truss_set.tscn	5		[ext_resource type="Texture2D" uid="uid://brvonc6go172s" path="res://assets/campaign/architecture/wind_pier.png" id="wind_pier"]
+scenes/levels/campaign/west_truss_set.tscn	6		[ext_resource type="Texture2D" uid="uid://dmwg0l5t6d3a7" path="res://assets/campaign/architecture/wind_rig.png" id="wind_rig"]
+scenes/levels/campaign/west_truss_set.tscn	12	./Dusk	[node name="Dusk" type="Sprite2D" parent="." unique_id=808001126]
+scenes/levels/campaign/west_truss_set.tscn	20	FarCity/FarBridges	[node name="FarBridges" type="Sprite2D" parent="FarCity" unique_id=600394871]
+scenes/levels/campaign/west_truss_set.tscn	25	./WesternBeam	[node name="WesternBeam" type="Sprite2D" parent="." unique_id=1893044769]
+scenes/levels/campaign/west_truss_set.tscn	31	./AntennaFoundation	[node name="AntennaFoundation" type="Sprite2D" parent="." unique_id=1242418008]
+scenes/levels/campaign/west_truss_set.tscn	37	./LowerServicePier	[node name="LowerServicePier" type="Sprite2D" parent="." unique_id=973130080]
+scenes/levels/campaign/sorting_floor_set.tscn	3		[ext_resource type="Texture2D" uid="uid://dcijawj3a2j28" path="res://assets/campaign/architecture/foundry_oven.png" id="foundry_oven"]
+scenes/levels/campaign/sorting_floor_set.tscn	4		[ext_resource type="Texture2D" uid="uid://djncqljgiv2kd" path="res://assets/campaign/architecture/foundry_panels.png" id="foundry_panels"]
+scenes/levels/campaign/sorting_floor_set.tscn	5		[ext_resource type="Texture2D" uid="uid://4pcl1squinmp" path="res://assets/campaign/architecture/sorting_chute.png" id="sorting_chute"]
+scenes/levels/campaign/sorting_floor_set.tscn	11	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=896349710]
+scenes/levels/campaign/sorting_floor_set.tscn	16	./InspectionHopper	[node name="InspectionHopper" type="Sprite2D" parent="." unique_id=1720247254]
+scenes/levels/campaign/sorting_floor_set.tscn	22	./IsolationShutterHousing	[node name="IsolationShutterHousing" type="Sprite2D" parent="." unique_id=193190844]
+scenes/levels/campaign/sorting_floor_set.tscn	28	./ReceiverFoundry	[node name="ReceiverFoundry" type="Sprite2D" parent="." unique_id=1134829991]
+scenes/levels/campaign/return_loop_set.tscn	3		[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+scenes/levels/campaign/return_loop_set.tscn	4		[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+scenes/levels/campaign/return_loop_set.tscn	5		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/return_loop_set.tscn	11	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=212324192]
+scenes/levels/campaign/return_loop_set.tscn	16	./OldHoist	[node name="OldHoist" type="Sprite2D" parent="." unique_id=407832525]
+scenes/levels/campaign/return_loop_set.tscn	22	./CableTerminal	[node name="CableTerminal" type="Sprite2D" parent="." unique_id=1666631227]
+scenes/levels/campaign/return_loop_set.tscn	28	./UpperFeed	[node name="UpperFeed" type="Sprite2D" parent="." unique_id=2138025282]
+scenes/levels/campaign/watch_room_set.tscn	3		[ext_resource type="Texture2D" uid="uid://djsr4u47661wr" path="res://assets/campaign/architecture/observation_panel.png" id="observation_panel"]
+scenes/levels/campaign/watch_room_set.tscn	4		[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+scenes/levels/campaign/watch_room_set.tscn	5		[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+scenes/levels/campaign/watch_room_set.tscn	6		[ext_resource type="Texture2D" uid="uid://dmitolofim4pl" path="res://assets/campaign/architecture/service_board.png" id="service_board"]
+scenes/levels/campaign/watch_room_set.tscn	12	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=124897828]
+scenes/levels/campaign/watch_room_set.tscn	17	./ObservationOpening	[node name="ObservationOpening" type="Sprite2D" parent="." unique_id=1500440727]
+scenes/levels/campaign/watch_room_set.tscn	23	./SignalDisplay	[node name="SignalDisplay" type="Sprite2D" parent="." unique_id=747994804]
+scenes/levels/campaign/watch_room_set.tscn	29	./ControlBench	[node name="ControlBench" type="Sprite2D" parent="." unique_id=960118209]
+scenes/levels/campaign/lift_well_set.tscn	3		[ext_resource type="Texture2D" uid="uid://cnlybro311iyp" path="res://assets/campaign/architecture/bus_transformer.png" id="bus_transformer"]
+scenes/levels/campaign/lift_well_set.tscn	4		[ext_resource type="Texture2D" uid="uid://d3ijxiatftvsq" path="res://assets/campaign/architecture/shaft_recess.png" id="shaft_recess"]
+scenes/levels/campaign/lift_well_set.tscn	5		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/lift_well_set.tscn	11	./BackWall	[node name="BackWall" type="Sprite2D" parent="." unique_id=817826036]
+scenes/levels/campaign/lift_well_set.tscn	16	./LowerSheave	[node name="LowerSheave" type="Sprite2D" parent="." unique_id=259320078]
+scenes/levels/campaign/lift_well_set.tscn	22	./UpperBrakeWheel	[node name="UpperBrakeWheel" type="Sprite2D" parent="." unique_id=1456319305]
+scenes/levels/campaign/lift_well_set.tscn	28	./IncomingTransformer	[node name="IncomingTransformer" type="Sprite2D" parent="." unique_id=497832201]
+scenes/levels/campaign/load_frame_set.tscn	3		[ext_resource type="Texture2D" uid="uid://dmitolofim4pl" path="res://assets/campaign/architecture/service_board.png" id="board"]
+scenes/levels/campaign/load_frame_set.tscn	4		[ext_resource type="Texture2D" uid="uid://br4aa3t64n00r" path="res://assets/campaign/architecture/load_jig.png" id="jig"]
+scenes/levels/campaign/load_frame_set.tscn	6		[ext_resource type="Texture2D" uid="uid://dueshabeppv8e" path="res://assets/campaign/architecture/load_frame_wall.png" id="wall"]
+scenes/levels/campaign/load_frame_set.tscn	12	./SheetMetalWall	[node name="SheetMetalWall" type="Sprite2D" parent="." unique_id=381850871]
+scenes/levels/campaign/load_frame_set.tscn	17	./ToolBoard	[node name="ToolBoard" type="Sprite2D" parent="." unique_id=1220874675]
+scenes/levels/campaign/load_frame_set.tscn	22	./HydraulicJig	[node name="HydraulicJig" type="Sprite2D" parent="." unique_id=2015202280]
+scenes/levels/campaign/load_frame_set.tscn	27	./ReceivingGauge	[node name="ReceivingGauge" type="Sprite2D" parent="." unique_id=1914770951]
+scenes/levels/campaign/load_frame_set.tscn	33	./ExitToolRack	[node name="ExitToolRack" type="Sprite2D" parent="." unique_id=2096346937]
+scenes/levels/campaign/load_frame_set.tscn	44	./RailUnderJig	[node name="RailUnderJig" type="Polygon2D" parent="." unique_id=751643048]
+scenes/levels/campaign/skybridge_set.tscn	3		[ext_resource type="Texture2D" uid="uid://s35dbiofm4ih" path="res://assets/campaign/architecture/outer_city.png" id="outer_city"]
+scenes/levels/campaign/skybridge_set.tscn	4		[ext_resource type="Texture2D" uid="uid://da0hnw8j3h7ow" path="res://assets/campaign/architecture/outer_sky.png" id="outer_sky"]
+scenes/levels/campaign/skybridge_set.tscn	5		[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+scenes/levels/campaign/skybridge_set.tscn	6		[ext_resource type="Texture2D" uid="uid://brvonc6go172s" path="res://assets/campaign/architecture/wind_pier.png" id="wind_pier"]
+scenes/levels/campaign/skybridge_set.tscn	7		[ext_resource type="Texture2D" uid="uid://dmwg0l5t6d3a7" path="res://assets/campaign/architecture/wind_rig.png" id="wind_rig"]
+scenes/levels/campaign/skybridge_set.tscn	13	./Dusk	[node name="Dusk" type="Sprite2D" parent="." unique_id=1436397638]
+scenes/levels/campaign/skybridge_set.tscn	21	FarCity/FarBridges	[node name="FarBridges" type="Sprite2D" parent="FarCity" unique_id=14005655]
+scenes/levels/campaign/skybridge_set.tscn	26	./BridgeCarrierGantry	[node name="BridgeCarrierGantry" type="Sprite2D" parent="." unique_id=1886136734]
+scenes/levels/campaign/skybridge_set.tscn	32	./IslandPier	[node name="IslandPier" type="Sprite2D" parent="." unique_id=1666344381]
+scenes/levels/campaign/skybridge_set.tscn	38	./DriveWinch	[node name="DriveWinch" type="Sprite2D" parent="." unique_id=1675920183]
+scenes/levels/campaign/skybridge_set.tscn	44	./ReceiverPier	[node name="ReceiverPier" type="Sprite2D" parent="." unique_id=890123259]
+scenes/levels/house/pulse.gd	27	func _draw	func _draw() -> void:
+scenes/levels/house/pulse.gd	29	func _draw	draw_line(-velocity.normalized()*14,Vector2.ZERO,Color(color,0.55),2)
+scenes/levels/house/pulse.gd	30	func _draw	draw_circle(Vector2.ZERO,3,color)
+scenes/levels/house/pulse.gd	31	func _draw	draw_circle(Vector2.ZERO,1,Color.WHITE)
+scenes/levels/house/house.gd	21		@onready var layer := CanvasLayer.new()
+scenes/levels/house/house.gd	22		var status: Label
+scenes/levels/house/house.gd	23		var message: Label
+scenes/levels/house/house.gd	24		var prompt: Label
+scenes/levels/house/house.gd	25		var veil: ColorRect
+scenes/levels/house/house.gd	26		var health: ProgressBar
+scenes/levels/house/house.gd	32		@onready var door := Sprite2D.new()
+scenes/levels/house/house.gd	58	func _ready	door.texture = preload("res://assets/chapter/door.png")
+scenes/levels/house/house.gd	98	func _panel	var top := PanelContainer.new()
+scenes/levels/house/house.gd	107	func _panel	health = ProgressBar.new()
+scenes/levels/house/house.gd	116	func _panel	var lower := PanelContainer.new()
+scenes/levels/house/house.gd	125	func _panel	veil = ColorRect.new()
+scenes/levels/house/house.gd	262	func _draw	func _draw() -> void:
+scenes/levels/house/house.gd	263	func _draw	draw_set_transform(Vector2(0,collapse))
+scenes/levels/house/house.gd	265	func _draw	draw_rect(Rect2(-780,-460,2000,1100),base)
+scenes/levels/house/house.gd	266	func _draw	var art := [preload("res://assets/chapter/arch.png"),preload("res://assets/chapter/lantern.png"),preload("res://assets/chapter/hall.png")][encounter] as Texture2D
+scenes/levels/house/house.gd	271	func _draw	panel = [preload("res://assets/chapter/vista.png"),preload("res://assets/chapter/arch.png"),preload("res://assets/chapter/clock.png")][encounter]
+scenes/levels/house/house.gd	273	func _draw	panel = [preload("res://assets/chapter/lantern.png"),preload("res://assets/chapter/hall.png"),preload("res://assets/chapter/arch.png")][encounter]
+scenes/levels/house/house.gd	274	func _draw	draw_texture_rect(panel,Rect2(x,-23,140,175),false,Color("938eaa"))
+scenes/levels/house/house.gd	277	func _draw	draw_line(Vector2(x,y),Vector2(x+140,y),base,4)
+scenes/levels/house/house.gd	279	func _draw	draw_line(Vector2(x+offset,-24),Vector2(x+offset,152),base,4)
+scenes/levels/house/house.gd	280	func _draw	draw_rect(Rect2(x,82,140,70),Color("0c102550"))
+scenes/levels/house/house.gd	282	func _draw	draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(x-10,-24+row*30,20,30),false)
+scenes/levels/house/house.gd	283	func _draw	draw_texture_rect(preload("res://assets/chapter/crest.png"),Rect2(x-11,-9,23,58),false)
+scenes/levels/house/house.gd	286	func _draw	draw_line(point,point-Vector2(0,65),Color("b79268"),2)
+scenes/levels/house/house.gd	288	func _draw	draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(i*48,152,48,46),false)
+scenes/levels/house/house.gd	289	func _draw	draw_rect(Rect2(0,-29,420,9),Color("3a2b36"))
+scenes/levels/house/house.gd	290	func _draw	draw_line(Vector2.ZERO-Vector2(0,20),Vector2(420,-20),Color("b38652"),2)
+scenes/levels/house/house.gd	291	func _draw	draw_line(Vector2(-12,153),Vector2(432,153),Color("dcac73"),3)
+scenes/levels/house/house.gd	292	func _draw	draw_rect(Rect2(-48,167,545,40),Color("111422bc"))
+scenes/levels/house/house.gd	296	func _draw	draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(p,Vector2(9+i%13,8)),false)
+scenes/levels/house/syndicate.gd	20		var skin := Sprite2D.new()
+scenes/levels/house/syndicate.gd	51	func _play	skin.texture = load("res://assets/game_assets/characters/Gangsters_%d/%s.png" % [SPRITES[role],action])
+scenes/levels/house/syndicate.gd	140	func _draw	func _draw() -> void:
+scenes/levels/house/syndicate.gd	144	func _draw	draw_line(Vector2(-face*5,-8),joint,Color("1a1b29"),8)
+scenes/levels/house/syndicate.gd	145	func _draw	draw_line(Vector2(-face*5,-9),joint,Color("a97147"),4)
+scenes/levels/house/syndicate.gd	146	func _draw	draw_circle(joint,6,Color("272235"))
+scenes/levels/house/syndicate.gd	147	func _draw	draw_arc(joint,5,0,TAU,10,Color("dfa763"),2)
+scenes/levels/house/syndicate.gd	148	func _draw	draw_circle(joint,2,Color("ff9564") if armoured() else Color("8affe4"))
+scenes/levels/house/syndicate.gd	152	func _draw	draw_line(pin,Vector2(side*8,14),Color("332735"),6)
+scenes/levels/house/syndicate.gd	153	func _draw	draw_line(pin,Vector2(side*8,14),Color("996342"),2)
+scenes/levels/house/syndicate.gd	154	func _draw	draw_circle(pin,7,Color("513844"))
+scenes/levels/house/syndicate.gd	155	func _draw	draw_arc(pin,6,0,TAU,10,Color("efbb77"),1)
+scenes/levels/house/syndicate.gd	156	func _draw	draw_circle(pin,phase,Color("ff7148"))
+scenes/levels/house/syndicate.gd	159	func _draw	draw_line(pin+v*5,pin+v*8,Color("bc864f"),2)
+scenes/levels/house/syndicate.gd	160	func _draw	draw_texture_rect(preload("res://assets/chapter/director.png"),Rect2(-6,-23,12,13),false)
+scenes/levels/house/syndicate.gd	161	func _draw	if armoured(): draw_arc(Vector2.ZERO,23, -1.1 if face>0 else 2.04,1.1 if face>0 else 4.24,15,Color("87d8f8"),1.5)
+scenes/levels/house/syndicate.gd	168	func _draw	draw_line(Vector2(-position.x,13),Vector2(420-position.x,13),ink,3 if mode=="warn" else 12)
+scenes/levels/house/syndicate.gd	170	func _draw	draw_line(Vector2.ZERO,end,Color(ink,0.65),1.5 if mode=="warn" else 3)
+scenes/levels/house/syndicate.gd	171	func _draw	draw_arc(Vector2(0,-32),6,-PI/2,-PI/2+TAU*elapsed/maxf(0.01,elapsed+seconds),18,ink,2)
+scenes/levels/world_1/area_1_lab.tscn	4		[ext_resource type="Texture2D" path="res://assets/campaign/city_dusk.png" id="2_40s8m"]
+scenes/levels/world_1/area_1_lab.tscn	14		[ext_resource type="Texture2D" uid="uid://i524gj0tie6v" path="res://assets/office/door_panel.png" id="19_xqrdy"]
+scenes/levels/world_1/area_1_lab.tscn	16		[ext_resource type="Texture2D" uid="uid://cml1ng0gpinbx" path="res://assets/office/ceiling_trim.png" id="ceiling"]
+scenes/levels/world_1/area_1_lab.tscn	18		[ext_resource type="Texture2D" uid="uid://bunjk77pjjq85" path="res://assets/office/office_floor.png" id="office_floor"]
+scenes/levels/world_1/area_1_lab.tscn	19		[ext_resource type="Texture2D" uid="uid://dwu5ticlcfion" path="res://assets/office/office_panelling.png" id="office_panelling"]
+scenes/levels/world_1/area_1_lab.tscn	21		[ext_resource type="Texture2D" uid="uid://dq81avldxf47d" path="res://assets/office/workstations.png" id="workstations"]
+scenes/levels/world_1/area_1_lab.tscn	48	BackgroundParallax/BackgroundSprite	[node name="BackgroundSprite" type="Sprite2D" parent="BackgroundParallax" unique_id=845589392]
+scenes/levels/world_1/area_1_lab.tscn	57	Environment/BackgroundTileMap	[node name="BackgroundTileMap" type="TileMapLayer" parent="Environment" unique_id=392860488]
+scenes/levels/world_1/area_1_lab.tscn	64	Environment/GroundTileMap	[node name="GroundTileMap" type="TileMapLayer" parent="Environment" unique_id=1517207590]
+scenes/levels/world_1/area_1_lab.tscn	70	Environment/DecorTileMap	[node name="DecorTileMap" type="TileMapLayer" parent="Environment" unique_id=1914268433]
+scenes/levels/world_1/area_1_lab.tscn	77	Environment/ForegroundTileMap	[node name="ForegroundTileMap" type="TileMapLayer" parent="Environment" unique_id=1054362393]
+scenes/levels/world_1/area_1_lab.tscn	84	Environment/CeilingTrim	[node name="CeilingTrim" type="Sprite2D" parent="Environment" unique_id=120619953]
+scenes/levels/world_1/area_1_lab.tscn	91	Environment/WallPanelling	[node name="WallPanelling" type="Sprite2D" parent="Environment" unique_id=560359926]
+scenes/levels/world_1/area_1_lab.tscn	98	Environment/FloorFascia	[node name="FloorFascia" type="Sprite2D" parent="Environment" unique_id=849684711]
+scenes/levels/world_1/area_1_lab.tscn	105	Environment/CaseEdge	[node name="CaseEdge" type="Polygon2D" parent="Environment" unique_id=1042847723]
+scenes/levels/world_1/area_1_lab.tscn	124	Props/Desk/Visual	[node name="Visual" type="Sprite2D" parent="Props/Desk" unique_id=1653275081]
+scenes/levels/world_1/area_1_lab.tscn	142	Props/Computer/Visual	[node name="Visual" type="Sprite2D" parent="Props/Computer" unique_id=1289320379]
+scenes/levels/world_1/area_1_lab.tscn	160	Props/Workbench/Visual	[node name="Visual" type="Sprite2D" parent="Props/Workbench" unique_id=580436772]
+scenes/levels/world_1/area_1_lab.tscn	178	Props/ProsthesisBlueprint/Visual	[node name="Visual" type="Sprite2D" parent="Props/ProsthesisBlueprint" unique_id=1352969898]
+scenes/levels/world_1/area_1_lab.tscn	184	Props/Chair	[node name="Chair" type="Sprite2D" parent="Props" unique_id=1690822619]
+scenes/levels/world_1/area_1_lab.tscn	190	Props/Documents	[node name="Documents" type="Sprite2D" parent="Props" unique_id=831588232]
+scenes/levels/world_1/area_1_lab.tscn	196	Props/PersonalSign	[node name="PersonalSign" type="Label" parent="Props" unique_id=1402652839]
+scenes/levels/world_1/area_1_lab.tscn	211	Props/DeskSign	[node name="DeskSign" type="Label" parent="Props" unique_id=917127227]
+scenes/levels/world_1/area_1_lab.tscn	226	Props/ResearchSign	[node name="ResearchSign" type="Label" parent="Props" unique_id=1511967600]
+scenes/levels/world_1/area_1_lab.tscn	241	Props/BlueprintSign	[node name="BlueprintSign" type="Label" parent="Props" unique_id=895872420]
+scenes/levels/world_1/area_1_lab.tscn	256	Props/Wayfinding	[node name="Wayfinding" type="Label" parent="Props" unique_id=660370435]
+scenes/levels/world_1/area_1_lab.tscn	306	ExitDoor/Visual	[node name="Visual" type="Sprite2D" parent="ExitDoor" unique_id=94489027]
+scenes/levels/world_1/area_1_lab.tscn	313	ExitDoor/Status	[node name="Status" type="Label" parent="ExitDoor" unique_id=2136026972]
+scenes/levels/world_1/area_1_lab.tscn	328	./TutorialUI	[node name="TutorialUI" type="CanvasLayer" parent="." unique_id=507169892]
+scenes/levels/world_1/area_1.tscn	4		[ext_resource type="Texture2D" uid="uid://bqjkr2yqttjlr" path="res://assets/sprites/tilemap_def_back.png" id="2_3uyhe"]
+scenes/levels/world_1/area_1.tscn	96	Node2D/one_way_ground	[node name="one_way_ground" type="TileMapLayer" parent="Node2D" index="1" unique_id=57341150]
+scenes/levels/world_1/area_2.tscn	7		[ext_resource type="Texture2D" uid="uid://i524gj0tie6v" path="res://assets/office/door_panel.png" id="door"]
+scenes/levels/world_1/area_2.tscn	9		[ext_resource type="Texture2D" uid="uid://nceb5nqostp0" path="res://assets/game_assets/tilesets/FREE DEMO industrial.png" id="industry"]
+scenes/levels/world_1/area_2.tscn	11		[ext_resource type="Texture2D" uid="uid://dclp3f1so3w8k" path="res://assets/trials/fitting_console.png" id="panel"]
+scenes/levels/world_1/area_2.tscn	15		[ext_resource type="Texture2D" uid="uid://b8g7sn7jt1p55" path="res://assets/trials/workshop_wall.png" id="workshop_wall"]
+scenes/levels/world_1/area_2.tscn	83		[sub_resource type="StyleBoxFlat" id="HintPanel"]
+scenes/levels/world_1/area_2.tscn	103	Surroundings/Interior	[node name="Interior" type="Sprite2D" parent="Surroundings" unique_id=1440921530]
+scenes/levels/world_1/area_2.tscn	108	Surroundings/HoodTieLeft	[node name="HoodTieLeft" type="Polygon2D" parent="Surroundings" unique_id=594698049]
+scenes/levels/world_1/area_2.tscn	112	Surroundings/HoodTieRight	[node name="HoodTieRight" type="Polygon2D" parent="Surroundings" unique_id=862274067]
+scenes/levels/world_1/area_2.tscn	278	Scenery/Crates	[node name="Crates" type="Sprite2D" parent="Scenery" unique_id=106702413]
+scenes/levels/world_1/area_2.tscn	286	Scenery/RoomSign	[node name="RoomSign" type="Label" parent="Scenery" unique_id=1940144030]
+scenes/levels/world_1/area_2.tscn	302	Scenery/GapSign	[node name="GapSign" type="Label" parent="Scenery" unique_id=1077327600]
+scenes/levels/world_1/area_2.tscn	318	Scenery/GallerySign	[node name="GallerySign" type="Label" parent="Scenery" unique_id=1124420304]
+scenes/levels/world_1/area_2.tscn	334	Scenery/ArenaSign	[node name="ArenaSign" type="Label" parent="Scenery" unique_id=296039557]
+scenes/levels/world_1/area_2.tscn	471	Workbench/Panel	[node name="Panel" type="Sprite2D" parent="Workbench" unique_id=986270148]
+scenes/levels/world_1/area_2.tscn	476	Workbench/Status	[node name="Status" type="Label" parent="Workbench" unique_id=547882278]
+scenes/levels/world_1/area_2.tscn	501	AccessBarrier/Visual	[node name="Visual" type="AnimatedSprite2D" parent="AccessBarrier" unique_id=1323254647]
+scenes/levels/world_1/area_2.tscn	518	./LiftLabel	[node name="LiftLabel" type="Label" parent="." unique_id=2003366549]
+scenes/levels/world_1/area_2.tscn	552	ExitDoor/Visual	[node name="Visual" type="Sprite2D" parent="ExitDoor" unique_id=1632511347]
+scenes/levels/world_1/area_2.tscn	557	ExitDoor/Status	[node name="Status" type="Label" parent="ExitDoor" unique_id=858380787]
+scenes/levels/world_1/area_2.tscn	582	./RoomUI	[node name="RoomUI" type="CanvasLayer" parent="." unique_id=814980571]
+scenes/levels/world_1/area_2.tscn	585	RoomUI/Flash	[node name="Flash" type="ColorRect" parent="RoomUI" unique_id=1278359618]
+scenes/levels/world_1/area_2.tscn	592	RoomUI/Bottom	[node name="Bottom" type="PanelContainer" parent="RoomUI" unique_id=778464482]
+scenes/levels/world_1/area_2.tscn	602	RoomUI/Bottom	theme_override_styles/panel = SubResource("HintPanel")
+scenes/levels/world_1/area_2.tscn	604	RoomUI/Bottom/Hint	[node name="Hint" type="Label" parent="RoomUI/Bottom" unique_id=502359707]
+scenes/levels/world_1/area_2.tscn	611	RoomUI/FallbackHUD	[node name="FallbackHUD" type="Label" parent="RoomUI" unique_id=532059893]
+scenes/levels/world_1/lab_level.gd	9		@onready var tutorial_ui: CanvasLayer = $TutorialUI
+scenes/levels/world_1/lab_level.gd	63	func _fit_background	var sprite: Sprite2D = background.get_node("BackgroundSprite")
+scenes/levels/world_1/lab_level.gd	176	func _animate_monitors	var visual := $Props.get_node(name).get_node("Visual") as Sprite2D
+scenes/levels/world_1/area_3.tscn	7		[ext_resource type="Texture2D" uid="uid://i524gj0tie6v" path="res://assets/office/door_panel.png" id="door"]
+scenes/levels/world_1/area_3.tscn	8		[ext_resource type="Texture2D" uid="uid://nceb5nqostp0" path="res://assets/game_assets/tilesets/FREE DEMO industrial.png" id="industry"]
+scenes/levels/world_1/area_3.tscn	13		[ext_resource type="Texture2D" uid="uid://dbr6kykekbmue" path="res://assets/trials/shaft_wall.png" id="shaft_wall"]
+scenes/levels/world_1/area_3.tscn	77		[sub_resource type="StyleBoxFlat" id="HintPanel"]
+scenes/levels/world_1/area_3.tscn	99	Surroundings/Interior	[node name="Interior" type="Sprite2D" parent="Surroundings" unique_id=1952765577]
+scenes/levels/world_1/area_3.tscn	104	Surroundings/LiftRail	[node name="LiftRail" type="Polygon2D" parent="Surroundings" unique_id=310269250]
+scenes/levels/world_1/area_3.tscn	108	Surroundings/LiftRailShine	[node name="LiftRailShine" type="Polygon2D" parent="Surroundings" unique_id=686582032]
+scenes/levels/world_1/area_3.tscn	112	Surroundings/GuardRail0	[node name="GuardRail0" type="Polygon2D" parent="Surroundings" unique_id=1679012984]
+scenes/levels/world_1/area_3.tscn	116	Surroundings/GuardRail1	[node name="GuardRail1" type="Polygon2D" parent="Surroundings" unique_id=1123340928]
+scenes/levels/world_1/area_3.tscn	120	Surroundings/GuardRail2	[node name="GuardRail2" type="Polygon2D" parent="Surroundings" unique_id=1109577162]
+scenes/levels/world_1/area_3.tscn	290	Scenery/SpareCrate	[node name="SpareCrate" type="Sprite2D" parent="Scenery" unique_id=1523318107]
+scenes/levels/world_1/area_3.tscn	298	Scenery/RoomSign	[node name="RoomSign" type="Label" parent="Scenery" unique_id=1820085200]
+scenes/levels/world_1/area_3.tscn	314	Scenery/PulseSign	[node name="PulseSign" type="Label" parent="Scenery" unique_id=425080810]
+scenes/levels/world_1/area_3.tscn	330	Scenery/UpperSign	[node name="UpperSign" type="Label" parent="Scenery" unique_id=151695296]
+scenes/levels/world_1/area_3.tscn	346	Scenery/FinalPulseSign	[node name="FinalPulseSign" type="Label" parent="Scenery" unique_id=357093638]
+scenes/levels/world_1/area_3.tscn	362	Scenery/RailSign	[node name="RailSign" type="Label" parent="Scenery" unique_id=355463855]
+scenes/levels/world_1/area_3.tscn	508	./LiftLabel	[node name="LiftLabel" type="Label" parent="." unique_id=15695015]
+scenes/levels/world_1/area_3.tscn	563	ExitDoor/Visual	[node name="Visual" type="Sprite2D" parent="ExitDoor" unique_id=863441863]
+scenes/levels/world_1/area_3.tscn	568	ExitDoor/Status	[node name="Status" type="Label" parent="ExitDoor" unique_id=1106261701]
+scenes/levels/world_1/area_3.tscn	600	./RoomUI	[node name="RoomUI" type="CanvasLayer" parent="." unique_id=1885925186]
+scenes/levels/world_1/area_3.tscn	603	RoomUI/Flash	[node name="Flash" type="ColorRect" parent="RoomUI" unique_id=1308458646]
+scenes/levels/world_1/area_3.tscn	610	RoomUI/Bottom	[node name="Bottom" type="PanelContainer" parent="RoomUI" unique_id=1269998326]
+scenes/levels/world_1/area_3.tscn	620	RoomUI/Bottom	theme_override_styles/panel = SubResource("HintPanel")
+scenes/levels/world_1/area_3.tscn	622	RoomUI/Bottom/Hint	[node name="Hint" type="Label" parent="RoomUI/Bottom" unique_id=1461002504]
+scenes/levels/world_1/area_3.tscn	629	RoomUI/FallbackHUD	[node name="FallbackHUD" type="Label" parent="RoomUI" unique_id=696753783]
+scenes/levels/world_1/trials/trial_level.gd	21		@onready var status: Label = $ExitDoor/Status
+scenes/levels/world_1/trials/trial_level.gd	22		@onready var hint: Label = $RoomUI/Bottom/Hint
+scenes/levels/world_1/trials/trial_level.gd	153	func _fit_prototype	$Workbench/Panel.modulate = READY_COLOR
+scenes/levels/world_1/trials/trial_level.gd	273	func _request_respawn	var flash: ColorRect = $RoomUI/Flash
+scenes/levels/world_1/office/ceiling_fixture.tscn	3		[ext_resource type="Texture2D" uid="uid://blvn1uyhksbxb" path="res://assets/office/ceiling_fixture.png" id="1"]
+scenes/levels/world_1/office/ceiling_fixture.tscn	5		[sub_resource type="Gradient" id="Gradient_glass"]
+scenes/levels/world_1/office/ceiling_fixture.tscn	9		[sub_resource type="GradientTexture2D" id="GradientTexture_glass"]
+scenes/levels/world_1/office/ceiling_fixture.tscn	10		gradient = SubResource("Gradient_glass")
+scenes/levels/world_1/office/ceiling_fixture.tscn	17	/CeilingFixture	[node name="CeilingFixture" type="Sprite2D" unique_id=1077361861]
+scenes/levels/world_1/office/ceiling_fixture.tscn	23	./Pool	[node name="Pool" type="PointLight2D" parent="." unique_id=1604675176]
+scenes/levels/world_1/office/ceiling_fixture.tscn	26	./Pool	texture = SubResource("GradientTexture_glass")
+scenes/levels/world_1/office/tutorial_ui.gd	1		extends CanvasLayer
+scenes/levels/world_1/office/tutorial_ui.gd	3		var panel: PanelContainer
+scenes/levels/world_1/office/tutorial_ui.gd	4		var rows: Array[Label] = []
+scenes/levels/world_1/office/tutorial_ui.gd	5		var dialogue: Label
+scenes/levels/world_1/office/tutorial_ui.gd	6		var prompt: Label
+scenes/levels/world_1/office/tutorial_ui.gd	7		var fade: ColorRect
+scenes/levels/world_1/office/tutorial_ui.gd	18	func _ready	panel = PanelContainer.new()
+scenes/levels/world_1/office/tutorial_ui.gd	35	func _ready	var header := Label.new()
+scenes/levels/world_1/office/tutorial_ui.gd	41	func _ready	var row := Label.new()
+scenes/levels/world_1/office/tutorial_ui.gd	47	func _ready	var pause_hint := Label.new()
+scenes/levels/world_1/office/tutorial_ui.gd	52	func _ready	dialogue = Label.new()
+scenes/levels/world_1/office/tutorial_ui.gd	66	func _ready	prompt = Label.new()
+scenes/levels/world_1/office/tutorial_ui.gd	79	func _ready	fade = ColorRect.new()
+scenes/objects/trials/grapple_anchor.gd	12	func _draw	func _draw() -> void:
+scenes/objects/trials/grapple_anchor.gd	15	func _draw	draw_colored_polygon(outline, Color("18262b"))
+scenes/objects/trials/grapple_anchor.gd	16	func _draw	draw_arc(Vector2.ZERO, 5.0, 0.0, TAU, 8, Color("8fddc1"), 2.0)
+scenes/objects/trials/grapple_anchor.gd	17	func _draw	draw_rect(Rect2(-1, -1, 2, 2), Color("e8f4c0"))
+scenes/objects/trials/grapple_anchor.gd	18	func _draw	draw_rect(Rect2(-2, -11, 4, 5), Color("506764"))
+scenes/objects/trials/grapple_anchor.gd	20	func _draw	draw_arc(Vector2.ZERO, 9.0, 0.0, TAU, 16, Color("d5fbd6"), 1.0)
+scenes/objects/trials/grapple_anchor.gd	21	func _draw	draw_rect(Rect2(-1, 10, 2, 3), Color("d5fbd6"))
+scenes/objects/trials/spring_pad.gd	6		const ATLAS: Texture2D = preload("res://assets/trials/mechanisms.png")
+scenes/objects/trials/spring_pad.gd	24	func _draw	func _draw() -> void:
+scenes/objects/trials/spring_pad.gd	26	func _draw	draw_texture_rect_region(ATLAS, Rect2(-16, -15, 32, 16), Rect2(72 if firing else 40, 0, 32, 16))
+scenes/objects/trials/spring_pad.gd	29	func _draw	draw_line(Vector2(offset, -17), Vector2(offset, -26), Color("91e2c1"), 1.0)
+scenes/objects/trials/impact.gd	33	func _draw	func _draw() -> void:
+scenes/objects/trials/impact.gd	36	func _draw	draw_arc(-heading * time * 54, 4 + time * 32, heading.angle()-1.45, heading.angle()+1.45, 10, color)
+scenes/objects/trials/impact.gd	40	func _draw	draw_line(start.round(), tail.round(), Color(color, color.a * 0.7), 1.0)
+scenes/objects/trials/impact.gd	45	func _draw	draw_rect(Rect2(drift.round(), Vector2(2, 1 + i % 2)), color)
+scenes/objects/trials/impact.gd	46	func _draw	draw_rect(Rect2(Vector2(-drift.x, drift.y).round(), Vector2(2, 1 + i % 2)), color)
+scenes/objects/trials/deck.gd	4		const ATLAS: Texture2D = preload("res://assets/campaign/architecture/deck_materials.png")
+scenes/objects/trials/deck.gd	38	func _draw	func _draw() -> void:
+scenes/objects/trials/deck.gd	42	func _draw	draw_rect(Rect2(Vector2.ZERO, size), base)
+scenes/objects/trials/deck.gd	44	func _draw	_draw_bulkhead(base)
+scenes/objects/trials/deck.gd	47	func _draw	draw_rect(Rect2(0, 3, size.x, 1), Color("584632"))
+scenes/objects/trials/deck.gd	49	func _draw	draw_rect(Rect2(x, 0, minf(4.0, size.x - x), 3), Color("ae794b"))
+scenes/objects/trials/deck.gd	56	func _draw	draw_texture_rect_region(ATLAS, Rect2(x, 0, width, height), Rect2(source_x, finish * 32, width, height))
+scenes/objects/trials/deck.gd	59	func _draw	draw_rect(Rect2(0, 33, size.x, 2), base.lightened(0.10))
+scenes/objects/trials/deck.gd	60	func _draw	draw_rect(Rect2(0, size.y - 2.0, size.x, 2), base.darkened(0.25))
+scenes/objects/trials/deck.gd	62	func _draw	draw_line(Vector2(x, 35), Vector2(x + 14, size.y - 4), base.lightened(0.16), 2.0)
+scenes/objects/trials/deck.gd	63	func _draw	draw_rect(Rect2(x + 12, size.y - 5, 6, 2), base.lightened(0.09))
+scenes/objects/trials/deck.gd	64	func _draw	draw_rect(Rect2(0, 0, size.x, 1), edge)
+scenes/objects/trials/deck.gd	66	func _draw	draw_rect(Rect2(edge_x, 1, 4, 2), edge)
+scenes/objects/trials/deck.gd	68	func _draw	_draw_edge_marks(0.0)
+scenes/objects/trials/deck.gd	70	func _draw	_draw_edge_marks(size.x - 20.0)
+scenes/objects/trials/deck.gd	72	func _draw	_draw_finish(edge)
+scenes/objects/trials/deck.gd	75	func _draw	draw_rect(Rect2(x, 0, 4, 2), Color("87bfd0"))
+scenes/objects/trials/deck.gd	77	func _draw_finish	func _draw_finish(edge: Color) -> void:
+scenes/objects/trials/deck.gd	81	func _draw_finish	draw_rect(Rect2(x, 3, 2, 2), edge.darkened(0.29))
+scenes/objects/trials/deck.gd	83	func _draw_finish	draw_rect(Rect2(0, 9, size.x, 2), Color("48362c"))
+scenes/objects/trials/deck.gd	85	func _draw_finish	draw_rect(Rect2(x, 9, 9, 2), Color("a77752"))
+scenes/objects/trials/deck.gd	88	func _draw_finish	draw_rect(Rect2(x, 4, 4, 3), Color("706b62"))
+scenes/objects/trials/deck.gd	89	func _draw_finish	draw_rect(Rect2(x + 1, 5, 2, 1), edge)
+scenes/objects/trials/deck.gd	91	func _draw_edge_marks	func _draw_edge_marks(left: float) -> void:
+scenes/objects/trials/deck.gd	92	func _draw_edge_marks	draw_rect(Rect2(left, 1, 20, 4), Color("353332"))
+scenes/objects/trials/deck.gd	94	func _draw_edge_marks	draw_colored_polygon(PackedVector2Array([
+scenes/objects/trials/deck.gd	99	func _draw_bulkhead	func _draw_bulkhead(base: Color) -> void:
+scenes/objects/trials/deck.gd	100	func _draw_bulkhead	draw_rect(Rect2(1, 0, size.x - 2, size.y), base.darkened(0.22))
+scenes/objects/trials/deck.gd	101	func _draw_bulkhead	draw_rect(Rect2(3, 0, 3, size.y), base.lightened(0.18))
+scenes/objects/trials/deck.gd	102	func _draw_bulkhead	draw_rect(Rect2(size.x - 3, 0, 2, size.y), base.lightened(0.08))
+scenes/objects/trials/deck.gd	104	func _draw_bulkhead	draw_rect(Rect2(1, y, size.x - 2, 5), base.lightened(0.10))
+scenes/objects/trials/deck.gd	105	func _draw_bulkhead	draw_rect(Rect2(4, y + 1, 2, 2), base.lightened(0.23))
+scenes/objects/trials/deck.gd	107	func _draw_bulkhead	draw_rect(Rect2(1, 0, size.x - 2.0, 1), Color("e4c78f"))
+scenes/objects/trials/deck.gd	109	func _draw_bulkhead	draw_rect(Rect2(1, y, size.x - 2.0, 2), Color("a57d4e"))
+scenes/objects/trials/deck.gd	110	func _draw_bulkhead	draw_rect(Rect2(1, y, 4, 1), Color("e4c78f"))
+scenes/objects/trials/deck.gd	111	func _draw_bulkhead	draw_rect(Rect2(size.x - 5, y, 4, 1), Color("e4c78f"))
+scenes/objects/trials/checkpoint.gd	4		const ATLAS: Texture2D = preload("res://assets/trials/mechanisms.png")
+scenes/objects/trials/checkpoint.gd	11	func _draw	func _draw() -> void:
+scenes/objects/trials/checkpoint.gd	12	func _draw	draw_texture_rect_region(ATLAS, Rect2(-10, -32, 20, 32), Rect2(20 if active else 0, 0, 20, 32))
+scenes/objects/trials/patrol_drone.gd	7		const ATLAS: Texture2D = preload("res://assets/trials/mechanisms.png")
+scenes/objects/trials/patrol_drone.gd	111	func _draw	func _draw() -> void:
+scenes/objects/trials/patrol_drone.gd	113	func _draw	draw_set_transform(Vector2.ZERO, 0.0, Vector2(heading, 1))
+scenes/objects/trials/patrol_drone.gd	115	func _draw	draw_texture_rect_region(ATLAS, Rect2(-12, -15 + dip, 24, 24), Rect2(frame * 32, 32, 32, 32))
+scenes/objects/trials/patrol_drone.gd	118	func _draw	draw_rect(Rect2(-10, -20, 20, 2), Color("523741"))
+scenes/objects/trials/patrol_drone.gd	119	func _draw	draw_rect(Rect2(-10, -20, roundf(charge * 20.0), 2), AMBER)
+scenes/objects/trials/patrol_drone.gd	123	func _draw	draw_rect(Rect2(x, 6, 4, 2), AMBER)
+scenes/objects/trials/patrol_drone.gd	124	func _draw	draw_polyline(PackedVector2Array([
+scenes/objects/trials/patrol_drone.gd	128	func _draw	draw_rect(Rect2(-17, -5, 9, 2), Color("ff7970"))
+scenes/objects/trials/patrol_drone.gd	130	func _draw	draw_rect(Rect2(-6, -6, 12, 4), Color("253c3a"))
+scenes/objects/trials/patrol_drone.gd	131	func _draw	draw_rect(Rect2(-4, -5, 8, 2), OPEN_CORE)
+scenes/objects/trials/patrol_drone.gd	133	func _draw	draw_rect(Rect2(-8, -19, roundf(16.0 * vent), 2), OPEN_CORE)
+scenes/objects/trials/patrol_drone.gd	136	func _draw	draw_rect(Rect2(-5 + i * 2, -10 - floorf(6.0 * drift), 2, 2),
+scenes/objects/trials/patrol_drone.gd	139	func _draw	draw_polyline(PackedVector2Array([
+scenes/objects/trials/battery.tscn	4		[ext_resource type="Texture2D" uid="uid://dcpp43ug2hn6i" path="res://assets/trials/mechanisms.png" id="2"]
+scenes/objects/trials/battery.tscn	14	./Cell	[node name="Cell" type="Sprite2D" parent="." unique_id=1561386605]
+scenes/objects/trials/pulse_plate.gd	37	func _draw	func _draw() -> void:
+scenes/objects/trials/pulse_plate.gd	42	func _draw	draw_rect(Rect2(left, -23, width, 23), Color("fdc27627"))
+scenes/objects/trials/pulse_plate.gd	44	func _draw	draw_rect(Rect2(x, -23, 1, 23), Color("fdc27699"))
+scenes/objects/trials/pulse_plate.gd	47	func _draw	draw_rect(Rect2(left, -23, width, 23), Color("e4445438"))
+scenes/objects/trials/pulse_plate.gd	48	func _draw	draw_line(Vector2(left, -23), Vector2(-left, -23), Color("ff8d7199"), 1.0)
+scenes/objects/trials/pulse_plate.gd	49	func _draw	draw_rect(Rect2(left, -4, width, 4), Color("16212e"))
+scenes/objects/trials/pulse_plate.gd	51	func _draw	draw_rect(Rect2(left + x, -3, 5, 2), tint)
+scenes/objects/trials/pulse_plate.gd	54	func _draw	draw_polyline(PackedVector2Array([
+scenes/objects/trials/pulse_plate.gd	61	func _draw	draw_rect(Rect2(-8 + index * 6, -9, 4, 3), tint if index < lamps else Color("364452"))
+scenes/objects/trials/isolation_shutter.gd	26	func _draw	func _draw() -> void:
+scenes/objects/trials/isolation_shutter.gd	27	func _draw	draw_rect(Rect2(Vector2.ZERO, span), Color("42323a"))
+scenes/objects/trials/isolation_shutter.gd	28	func _draw	draw_rect(Rect2(1, 0, 2, span.y), Color("a0765b"))
+scenes/objects/trials/isolation_shutter.gd	29	func _draw	draw_rect(Rect2(span.x - 3.0, 0, 2, span.y), Color("302833"))
+scenes/objects/trials/isolation_shutter.gd	31	func _draw	draw_rect(Rect2(3, y, span.x - 6.0, 4), Color("72534b"))
+scenes/objects/trials/isolation_shutter.gd	32	func _draw	draw_rect(Rect2(1, span.y - 7, span.x - 2.0, 2), Color("97d5ad") if open else Color("e89864"))
+scenes/objects/trials/press_ram.gd	52	func _draw	func _draw() -> void:
+scenes/objects/trials/press_ram.gd	58	func _draw	draw_rect(Rect2(x, -60, 1, 58), Color("f2bd6b70"))
+scenes/objects/trials/press_ram.gd	60	func _draw	draw_rect(Rect2(left + 4.0, -4, (width - 8.0) * countdown, 2), light)
+scenes/objects/trials/press_ram.gd	63	func _draw	draw_rect(Rect2(-8, -114, 16, head_top + 115.0), Color("292a2e"))
+scenes/objects/trials/press_ram.gd	64	func _draw	draw_rect(Rect2(-5, -114, 3, head_top + 115.0), Color("776c60"))
+scenes/objects/trials/press_ram.gd	65	func _draw	draw_rect(Rect2(left - 5.0, -122, width + 10.0, 19), Color("343034"))
+scenes/objects/trials/press_ram.gd	66	func _draw	draw_rect(Rect2(left - 3.0, -121, width + 6.0, 3), Color("6e5b50"))
+scenes/objects/trials/press_ram.gd	68	func _draw	draw_rect(Rect2(x, -113, 4, 3), light)
+scenes/objects/trials/press_ram.gd	69	func _draw	draw_rect(Rect2(left + 2.0, head_top, width - 4.0, HEAD_HEIGHT), Color("5c5148"))
+scenes/objects/trials/press_ram.gd	70	func _draw	draw_rect(Rect2(left + 2.0, head_top, width - 4.0, 2), Color("9a8370"))
+scenes/objects/trials/press_ram.gd	71	func _draw	draw_rect(Rect2(left + 2.0, head_top + HEAD_HEIGHT - 3.0, width - 4.0, 3), Color("2a2527"))
+scenes/objects/trials/press_ram.gd	73	func _draw	draw_rect(Rect2(left + x, head_top + HEAD_HEIGHT - 3.0, 4, 2), light)
+scenes/objects/trials/rail_lift.gd	45	func _draw	func _draw() -> void:
+scenes/objects/trials/rail_lift.gd	50	func _draw	draw_rect(Rect2(x + lamp_center, -4, 4, 3), tint)
+scenes/objects/trials/rail_lift.gd	52	func _draw	draw_rect(Rect2(x + lamp_center + 1, -7, 2, 2), tint)
+scenes/objects/trials/duct_exhaust.gd	9	func _draw	func _draw() -> void:
+scenes/objects/trials/duct_exhaust.gd	14	func _draw	draw_rect(Rect2(point, Vector2(size, 2.0 + floorf(age * 3.0))),
+scenes/objects/collectibles/coin.tscn	3		[ext_resource type="Texture2D" uid="uid://bmwcakyripy3v" path="res://assets/sprites/coin.png" id="1_caw13"]
+scenes/objects/collectibles/coin.tscn	12	./Sprite2D	[node name="Sprite2D" type="Sprite2D" parent="." unique_id=700520785]
+scenes/objects/hazards/charge_point.gd	4		@onready var sprite: Sprite2D = $Sprite2D
+scenes/objects/hazards/charge_point.tscn	4		[ext_resource type="Texture2D" uid="uid://bbta2se63yfw" path="res://assets/sprites/charge_point.png" id="2_texture"]
+scenes/objects/hazards/charge_point.tscn	12	./Sprite2D	[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2051783539]
+scenes/ui/settings/settings.gd	7		var tabs: Array[Button] = []
+scenes/ui/settings/settings.gd	9		var percent: Label
+scenes/ui/settings/settings.gd	11		var fullscreen_button: Button
+scenes/ui/settings/settings.gd	13		var bindings: Array[Button] = []
+scenes/ui/settings/settings.gd	61	func _ready	var key := Button.new()
+scenes/ui/settings/settings.gd	72	func _ready	var toggle := CheckButton.new()
+scenes/ui/settings/bind_button.gd	1		extends Button
+scenes/ui/shared/menu_layout.gd	4		const DUSK = preload("res://assets/campaign/city_dusk.png")
+scenes/ui/shared/menu_layout.gd	6	static func label	static func label(parent: Node, text: String, size: int = 24) -> Label:
+scenes/ui/shared/menu_layout.gd	7	static func label	var item := Label.new()
+scenes/ui/shared/menu_layout.gd	14	static func icon	static func icon(parent: Node, file: String, size: int = 48) -> TextureRect:
+scenes/ui/shared/menu_layout.gd	15	static func icon	var item := TextureRect.new()
+scenes/ui/shared/menu_layout.gd	16	static func icon	item.texture = load(file if file.begins_with("res://") else KIT + "icons/" + file + ".png")
+scenes/ui/shared/menu_layout.gd	17	static func icon	item.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+scenes/ui/shared/menu_layout.gd	18	static func icon	item.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+scenes/ui/shared/menu_layout.gd	24	static func button	static func button(parent: Node, text: String, callback: Callable) -> Button:
+scenes/ui/shared/menu_layout.gd	25	static func button	var item := Button.new()
+scenes/ui/shared/menu_layout.gd	36	static func screen	root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+scenes/ui/shared/menu_layout.gd	38	static func screen	var wall := TextureRect.new()
+scenes/ui/shared/menu_layout.gd	39	static func screen	wall.texture = DUSK
+scenes/ui/shared/menu_layout.gd	40	static func screen	wall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+scenes/ui/shared/menu_layout.gd	41	static func screen	wall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+scenes/ui/shared/menu_layout.gd	45	static func screen	var shade := ColorRect.new()
+scenes/ui/shared/menu_layout.gd	63	static func screen	var panel := PanelContainer.new()
+scenes/ui/menus/pause.gd	7		var level_info: Label
+scenes/ui/menus/pause.gd	8		var resume_button: Button
+scenes/ui/menus/pause.gd	20	func _ready	options = SETTINGS.instantiate()
+scenes/ui/menus/main_screen.gd	9		var play_button: Button
+scenes/ui/menus/main_screen.gd	10		var continue_button: Button
+scenes/ui/menus/main_screen.gd	11		var continue_message: Label
+scenes/ui/menus/main_screen.gd	36	func _ready	UI.heading(roll, "SIRIUS TEAM", "res://assets/interface/limb.png")
+scenes/ui/menus/main_screen.gd	48	func _ready	var level_button: Button
+scenes/ui/menus/main_screen.gd	57	func _ready	options = SETTINGS.instantiate()
+scenes/ui/hud/hud.gd	3		const MECHANISMS = preload("res://assets/trials/mechanisms.png")
+scenes/ui/hud/hud.gd	8		var energy_label: Label
+scenes/ui/hud/hud.gd	10		var objective_label: Label
+scenes/ui/hud/hud.gd	11		var level_label: Label
+scenes/ui/hud/hud.gd	12		var dash_label: Label
+scenes/ui/hud/hud.gd	13		var dash_bar: ProgressBar
+scenes/ui/hud/hud.gd	14		var tether_label: Label
+scenes/ui/hud/hud.gd	15		var movement_label: Label
+scenes/ui/hud/hud.gd	16		var controls_label: Label
+scenes/ui/hud/hud.gd	17		var gems: Array[TextureRect] = []
+scenes/ui/hud/hud.gd	19		var pause_button: Button
+scenes/ui/hud/hud.gd	27	func _ready	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+scenes/ui/hud/hud.gd	35	func _panel	func _panel(parent_node: Node, node_name: String) -> PanelContainer:
+scenes/ui/hud/hud.gd	36	func _panel	var panel = PanelContainer.new()
+scenes/ui/hud/hud.gd	60	func _label	func _label(parent_node: Node, value: String, font_size: int = 24, color: Color = INK) -> Label:
+scenes/ui/hud/hud.gd	61	func _label	var label = Label.new()
+scenes/ui/hud/hud.gd	69	func _icon	func _icon(parent_node: Node, texture: Texture2D, size_px: int = 24) -> TextureRect:
+scenes/ui/hud/hud.gd	70	func _icon	var icon = TextureRect.new()
+scenes/ui/hud/hud.gd	71	func _icon	icon.texture = texture
+scenes/ui/hud/hud.gd	73	func _icon	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+scenes/ui/hud/hud.gd	74	func _icon	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+scenes/ui/hud/hud.gd	88	func _build	var cell_texture := AtlasTexture.new()
+scenes/ui/hud/hud.gd	106	func _build	pause_button = Button.new()
+scenes/ui/hud/hud.gd	107	func _build	pause_button.name = "PauseButton"
+scenes/ui/hud/hud.gd	128	func _build	dash_bar = ProgressBar.new()
+scenes/ui/hud/hud.gd	232	func _set_compact	var dash := bottom.get_node("Dash") as PanelContainer
+resources/themes/game_theme.tres	4		[ext_resource type="Texture2D" uid="uid://dxvxibhu40sna" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_normal.png" id="knob"]
+resources/themes/game_theme.tres	5		[ext_resource type="Texture2D" uid="uid://vxgo2ncp2827" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_disabled.png" id="knob_d
+resources/themes/game_theme.tres	6		[ext_resource type="Texture2D" uid="uid://bfma2smyplo27" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_hover.png" id="knob_hov
+resources/themes/game_theme.tres	7		[ext_resource type="Texture2D" uid="uid://b1rah0vltf2xp" path="res://assets/interface/instrument_frame.png" id="panel"]
+resources/themes/game_theme.tres	83		[sub_resource type="StyleBoxTexture" id="Panel"]
+resources/themes/game_theme.tres	97		Button/colors/font_color = Color(0.91, 0.91, 0.82, 1)
+resources/themes/game_theme.tres	98		Button/colors/font_disabled_color = Color(0.53, 0.6, 0.56, 1)
+resources/themes/game_theme.tres	99		Button/colors/font_hover_color = Color(1, 0.95, 0.8, 1)
+resources/themes/game_theme.tres	100		Button/font_sizes/font_size = 26
+resources/themes/game_theme.tres	101		Button/styles/disabled = SubResource("Disabled")
+resources/themes/game_theme.tres	102		Button/styles/focus = SubResource("Focus")
+resources/themes/game_theme.tres	103		Button/styles/hover = SubResource("Hover")
+resources/themes/game_theme.tres	104		Button/styles/normal = SubResource("Normal")
+resources/themes/game_theme.tres	105		Button/styles/pressed = SubResource("Pressed")
+resources/themes/game_theme.tres	112		Label/colors/font_color = Color(0.91, 0.91, 0.82, 1)
+resources/themes/game_theme.tres	113		PanelContainer/styles/panel = SubResource("Panel")
+resources/themes/game_theme.tres	114		ProgressBar/styles/background = SubResource("Track")
+resources/themes/game_theme.tres	115		ProgressBar/styles/fill = SubResource("Fill")
+resources/tilesets/office_background.tres	3		[ext_resource type="Texture2D" uid="uid://qv6cxli2doe0" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/level_tileset.png" id="1_f6qbt"]
+resources/tilesets/office_ground.tres	3		[ext_resource type="Texture2D" uid="uid://qv6cxli2doe0" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/level_tileset.png" id="1_kxese"]
+resources/tilesets/office_ground.tres	4		[ext_resource type="Texture2D" uid="uid://cp3lyh5msqlf0" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_6.png" id="2_a0w5r"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser_turret.tres	3		[ext_resource type="Texture2D" uid="uid://bhyy24rvpvoqc" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_turret.png" id="1_78jyf"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser_spikes_activate.tres	3		[ext_resource type="Texture2D" uid="uid://c5okiu43ofea5" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_spikes_activate.png" id="1_1hlaw"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser.tres	3		[ext_resource type="Texture2D" uid="uid://xtmx18slgltj" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_idle.png" id="1_h142o"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_barrier_deactivate.tres	3		[ext_resource type="Texture2D" uid="uid://dpqo7tkv5m5hs" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Barrier_Control_Panel/barrier_deactivate.png" id=
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_electric_turret.tres	3		[ext_resource type="Texture2D" uid="uid://dro4i74lhr4qn" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/electric_turret.png" id="1_wet8g"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_wall_blades.tres	3		[ext_resource type="Texture2D" uid="uid://djcwhu63vobo6" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/wall_blades.png" id="1_y6vri"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_saw_activate.tres	3		[ext_resource type="Texture2D" uid="uid://d2x5l2v1kwp47" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/saw_activate.png" id="1_di83v"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_platform_moving.tres	3		[ext_resource type="Texture2D" uid="uid://dygsm3885mt0w" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/platform_moving.png" id="1_o6wsq"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_barrier.tres	3		[ext_resource type="Texture2D" uid="uid://mqfdvkt1tx0c" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Barrier_Control_Panel/barrier_idle.png" id="1_cqj0
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser_deactivate.tres	3		[ext_resource type="Texture2D" uid="uid://ob3tx3gjmg0n" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_deactivate.png" id="1_6vq2g"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_control_panel.tres	3		[ext_resource type="Texture2D" uid="uid://ddcl2mqymvr7t" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Barrier_Control_Panel/control_panel_idle.png" id=
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_control_panel_deactivate.tres	3		[ext_resource type="Texture2D" uid="uid://dvnv50lvu826u" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Barrier_Control_Panel/control_panel_deactivate.pn
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser_spikes_deactivate.tres	3		[ext_resource type="Texture2D" uid="uid://gtvkqdxl6qrg" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_spikes_deactivate.png" id="1_o2mgn"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser_activate.tres	3		[ext_resource type="Texture2D" uid="uid://ex6y7vuyngpg" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_activate.png" id="1_ytmhy"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laboratory_tileset.tres	3		[ext_resource type="Texture2D" uid="uid://qv6cxli2doe0" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/level_tileset.png" id="1_pmhdi"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser_spikes.tres	3		[ext_resource type="Texture2D" uid="uid://j0xl4d7x70pf" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_spikes_idle.png" id="1_xmwh8"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_decor_tileset.tres	3		[ext_resource type="Texture2D" uid="uid://clsghlqoqvjne" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/full decor tiles.png" id="1_ejcdk"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_saw.tres	3		[ext_resource type="Texture2D" uid="uid://dun8dea4qnka7" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/saw_idle.png" id="1_1evwo"]
+assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_saw_deactivate.tres	3		[ext_resource type="Texture2D" uid="uid://b206rg3f88yju" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/saw_deactivate.png" id="1_mc02v"]
+assets/legacy/shaders/Tiler.gdshader	1		shader_type canvas_item;
+assets/legacy/shaders/Tiler.gdshader	2		
+assets/legacy/shaders/Tiler.gdshader	3		// enable/disable rotation
+assets/legacy/shaders/Tiler.gdshader	4		#define USE_ROTATION 1
+assets/legacy/shaders/Tiler.gdshader	5		
+assets/legacy/shaders/Tiler.gdshader	6		// enable/disable color modulation
+assets/legacy/shaders/Tiler.gdshader	7		#define USE_COLOR_MODULATION 1
+assets/legacy/shaders/Tiler.gdshader	8		
+assets/legacy/shaders/Tiler.gdshader	9		uniform float g_random_seed = 0.0;
+assets/legacy/shaders/Tiler.gdshader	10		uniform vec2 g_grid_size = vec2(16.0, 9.0); // x=cols, y=rows (16 and 9 are good values for a full screen rect in 16:9 aspect ratio display)
+assets/legacy/shaders/Tiler.gdshader	11		uniform vec2 g_cell_offset = vec2(0.0, 0.0);
+assets/legacy/shaders/Tiler.gdshader	12		uniform vec2 g_speed = vec2(0.0, 0.0);
+assets/legacy/shaders/Tiler.gdshader	13		uniform float g_draw_size_min : hint_range(0.0, 1.0) = 0.1; // value between 0 and 1 (avoid 0)
+assets/legacy/shaders/Tiler.gdshader	14		uniform float g_draw_size_max : hint_range(0.0, 1.0) = 0.4; // value between 0 and 1 (avoid 0)
+assets/legacy/shaders/Tiler.gdshader	15		uniform sampler2D tex_draw;
+assets/legacy/shaders/Tiler.gdshader	16		
+assets/legacy/shaders/Tiler.gdshader	17		#if USE_COLOR_MODULATION
+assets/legacy/shaders/Tiler.gdshader	18		uniform vec4 g_color_a : source_color = vec4(1.0, 1.0, 1.0, 0.0);
+assets/legacy/shaders/Tiler.gdshader	19		uniform vec4 g_color_b : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+assets/legacy/shaders/Tiler.gdshader	20		#endif
+assets/legacy/shaders/Tiler.gdshader	21		
+assets/legacy/shaders/Tiler.gdshader	22		#if USE_ROTATION
+assets/legacy/shaders/Tiler.gdshader	23		const float INV_SQRT2 = 0.70710678118;
+assets/legacy/shaders/Tiler.gdshader	24		group_uniforms Rotation;
+assets/legacy/shaders/Tiler.gdshader	25		uniform float g_rot_global_speed = 1.0;
+assets/legacy/shaders/Tiler.gdshader	26		uniform float g_rot_min_speed : hint_range(0.0, 1.0) = 0.1; // value between 0 and 1
+assets/legacy/shaders/Tiler.gdshader	27		uniform float g_rot_max_speed : hint_range(0.0, 1.0) = 1.0; // value between 0 and 1
+assets/legacy/shaders/Tiler.gdshader	28		#endif
+assets/legacy/shaders/Tiler.gdshader	29		
+assets/legacy/shaders/Tiler.gdshader	30		// returns a pseudo random number
+assets/legacy/shaders/Tiler.gdshader	31		float random(vec2 xy) {
+assets/legacy/shaders/Tiler.gdshader	32		return fract(sin(dot(xy, vec2(12.9898, 78.233))) * 43758.5453);
+assets/legacy/shaders/Tiler.gdshader	33		}
+assets/legacy/shaders/Tiler.gdshader	34		
+assets/legacy/shaders/Tiler.gdshader	35		#if USE_ROTATION
+assets/legacy/shaders/Tiler.gdshader	36		// taken from godotshaders :)
+assets/legacy/shaders/Tiler.gdshader	37		vec2 rotate(vec2 uv, vec2 pivot, float angle)
+assets/legacy/shaders/Tiler.gdshader	38		{
+assets/legacy/shaders/Tiler.gdshader	39		mat2 rotation = mat2(vec2(sin(angle), -cos(angle)),
+assets/legacy/shaders/Tiler.gdshader	40		vec2(cos(angle), sin(angle)));
+assets/legacy/shaders/Tiler.gdshader	41		
+assets/legacy/shaders/Tiler.gdshader	42		uv -= pivot;
+assets/legacy/shaders/Tiler.gdshader	43		uv = uv * rotation;
+assets/legacy/shaders/Tiler.gdshader	44		uv += pivot;
+assets/legacy/shaders/Tiler.gdshader	45		return uv;
+assets/legacy/shaders/Tiler.gdshader	46		}
+assets/legacy/shaders/Tiler.gdshader	47		#endif
+assets/legacy/shaders/Tiler.gdshader	48		
+assets/legacy/shaders/Tiler.gdshader	49		vec4 draw_tile(vec4 default_color, vec2 local_uv, vec2 center, float size, float speed, vec4 color)
+assets/legacy/shaders/Tiler.gdshader	50		{
+assets/legacy/shaders/Tiler.gdshader	51		vec2 tile_uv_map = (local_uv - center) / size + 0.5;
+assets/legacy/shaders/Tiler.gdshader	52		#if USE_ROTATION
+assets/legacy/shaders/Tiler.gdshader	53		tile_uv_map = rotate(tile_uv_map, vec2(0.5), TIME * speed);
+assets/legacy/shaders/Tiler.gdshader	54		#endif
+assets/legacy/shaders/Tiler.gdshader	55		
+assets/legacy/shaders/Tiler.gdshader	56		if (
+assets/legacy/shaders/Tiler.gdshader	57		tile_uv_map.x < 0.0 || tile_uv_map.x > 1.0 ||
+assets/legacy/shaders/Tiler.gdshader	58		tile_uv_map.y < 0.0 || tile_uv_map.y > 1.0
+assets/legacy/shaders/Tiler.gdshader	59		) {
+assets/legacy/shaders/Tiler.gdshader	60		return default_color;
+assets/legacy/shaders/Tiler.gdshader	61		}
+assets/legacy/shaders/Tiler.gdshader	62		
+assets/legacy/shaders/Tiler.gdshader	63		vec4 s = texture(tex_draw, tile_uv_map);
+assets/legacy/shaders/Tiler.gdshader	64		return s * color;
+assets/legacy/shaders/Tiler.gdshader	65		}
+assets/legacy/shaders/Tiler.gdshader	66		
+assets/legacy/shaders/Tiler.gdshader	67		vec4 draw_layer(
+assets/legacy/shaders/Tiler.gdshader	68		vec4 default_color,
+assets/legacy/shaders/Tiler.gdshader	69		float random_seed,
+assets/legacy/shaders/Tiler.gdshader	70		vec2 uv,
+assets/legacy/shaders/Tiler.gdshader	71		vec2 grid_size,
+assets/legacy/shaders/Tiler.gdshader	72		vec2 speed,
+assets/legacy/shaders/Tiler.gdshader	73		vec2 cell_offset,
+assets/legacy/shaders/Tiler.gdshader	74		float draw_size_min,
+assets/legacy/shaders/Tiler.gdshader	75		float draw_size_max
+assets/legacy/shaders/Tiler.gdshader	76		#if USE_ROTATION
+assets/legacy/shaders/Tiler.gdshader	77		,float rot_global_speed
+assets/legacy/shaders/Tiler.gdshader	78		,float rot_min_speed
+assets/legacy/shaders/Tiler.gdshader	79		,float rot_max_speed
+assets/legacy/shaders/Tiler.gdshader	80		#endif
+assets/legacy/shaders/Tiler.gdshader	81		#if USE_COLOR_MODULATION
+assets/legacy/shaders/Tiler.gdshader	82		,vec4 color_a
+assets/legacy/shaders/Tiler.gdshader	83		,vec4 color_b
+assets/legacy/shaders/Tiler.gdshader	84		#endif
+assets/legacy/shaders/Tiler.gdshader	85		) {
+assets/legacy/shaders/Tiler.gdshader	86		vec2 grid_uv = (uv * grid_size) - (speed * TIME) + cell_offset;
+assets/legacy/shaders/Tiler.gdshader	87		vec2 cell_num = floor(grid_uv); // cell indices
+assets/legacy/shaders/Tiler.gdshader	88		vec2 local_pos = fract(grid_uv); // position inside the cell
+assets/legacy/shaders/Tiler.gdshader	89		
+assets/legacy/shaders/Tiler.gdshader	90		// get draw size for this cell
+assets/legacy/shaders/Tiler.gdshader	91		vec2 random_offset = random_seed + cell_num;
+assets/legacy/shaders/Tiler.gdshader	92		#if USE_ROTATION
+assets/legacy/shaders/Tiler.gdshader	93		float draw_size = mix(draw_size_min, min(draw_size_max, INV_SQRT2), random(random_offset));
+assets/legacy/shaders/Tiler.gdshader	94		float edge_margin = draw_size * INV_SQRT2;
+assets/legacy/shaders/Tiler.gdshader	95		float tile_rot_speed =
+assets/legacy/shaders/Tiler.gdshader	96		rot_global_speed *
+assets/legacy/shaders/Tiler.gdshader	97		(step(0.5, random(cell_num + 1.0)) * 2.0 - 1.0) * // -1 or 1 (rotation direction)
+assets/legacy/shaders/Tiler.gdshader	98		mix(rot_min_speed, rot_max_speed, random(cell_num + 2.0)); // rotation speed
+assets/legacy/shaders/Tiler.gdshader	99		#else
+assets/legacy/shaders/Tiler.gdshader	100		float draw_size = mix(draw_size_min, draw_size_max, random(random_offset));
+assets/legacy/shaders/Tiler.gdshader	101		float edge_margin = draw_size * 0.5;
+assets/legacy/shaders/Tiler.gdshader	102		float tile_rot_speed = 0.0;
+assets/legacy/shaders/Tiler.gdshader	103		#endif
+assets/legacy/shaders/Tiler.gdshader	104		
+assets/legacy/shaders/Tiler.gdshader	105		// get "random" center for this cell
+assets/legacy/shaders/Tiler.gdshader	106		vec2 draw_center = vec2(
+assets/legacy/shaders/Tiler.gdshader	107		mix(edge_margin, 1.0 - edge_margin, random(cell_num + 3.0)),
+assets/legacy/shaders/Tiler.gdshader	108		mix(edge_margin, 1.0 - edge_margin, random(cell_num + 4.0))
+assets/legacy/shaders/Tiler.gdshader	109		);
+assets/legacy/shaders/Tiler.gdshader	110		
+assets/legacy/shaders/Tiler.gdshader	111		// get random color
+assets/legacy/shaders/Tiler.gdshader	112		vec4 tile_color = vec4(1.0);
+assets/legacy/shaders/Tiler.gdshader	113		#if USE_COLOR_MODULATION
+assets/legacy/shaders/Tiler.gdshader	114		tile_color.rgb = mix(color_a.rgb, color_b.rgb, random(cell_num + 5.0));
+assets/legacy/shaders/Tiler.gdshader	115		tile_color.a = mix(color_a.a, color_b.a, random(cell_num + 6.0));
+assets/legacy/shaders/Tiler.gdshader	116		#endif
+assets/legacy/shaders/Tiler.gdshader	117		
+assets/legacy/shaders/Tiler.gdshader	118		return draw_tile(default_color, local_pos, draw_center, draw_size, tile_rot_speed, tile_color);
+assets/legacy/shaders/Tiler.gdshader	119		}
+assets/legacy/shaders/Tiler.gdshader	120		
+assets/legacy/shaders/Tiler.gdshader	121		void fragment() {
+assets/legacy/shaders/Tiler.gdshader	122		vec4 color = vec4(0.0, 0.0, 0.0, 0.0);
+assets/legacy/shaders/Tiler.gdshader	123		color = draw_layer(
+assets/legacy/shaders/Tiler.gdshader	124		color,
+assets/legacy/shaders/Tiler.gdshader	125		g_random_seed,
+assets/legacy/shaders/Tiler.gdshader	126		UV,
+assets/legacy/shaders/Tiler.gdshader	127		g_grid_size,
+assets/legacy/shaders/Tiler.gdshader	128		g_speed,
+assets/legacy/shaders/Tiler.gdshader	129		g_cell_offset,
+assets/legacy/shaders/Tiler.gdshader	130		g_draw_size_min,
+assets/legacy/shaders/Tiler.gdshader	131		g_draw_size_max
+assets/legacy/shaders/Tiler.gdshader	132		#if USE_ROTATION
+assets/legacy/shaders/Tiler.gdshader	133		,g_rot_global_speed
+assets/legacy/shaders/Tiler.gdshader	134		,g_rot_min_speed
+assets/legacy/shaders/Tiler.gdshader	135		,g_rot_max_speed
+assets/legacy/shaders/Tiler.gdshader	136		#endif
+assets/legacy/shaders/Tiler.gdshader	137		#if USE_COLOR_MODULATION
+assets/legacy/shaders/Tiler.gdshader	138		,g_color_a
+assets/legacy/shaders/Tiler.gdshader	139		,g_color_b
+assets/legacy/shaders/Tiler.gdshader	140		#endif
+assets/legacy/shaders/Tiler.gdshader	141		);
+assets/legacy/shaders/Tiler.gdshader	142		
+assets/legacy/shaders/Tiler.gdshader	143		// draw tile
+assets/legacy/shaders/Tiler.gdshader	144		COLOR = color;
+assets/legacy/shaders/Tiler.gdshader	145		}
+test_scene.tscn	18	./GroundTileMap	[node name="GroundTileMap" type="TileMapLayer" parent="." unique_id=1000002]
+test_scene.tscn	22	./DecorTileMap	[node name="DecorTileMap" type="TileMapLayer" parent="." unique_id=1000003]
+test_scene.tscn	29	TestObjects/PlatformMoving	[node name="PlatformMoving" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000005]
+test_scene.tscn	34	TestObjects/Barrier	[node name="Barrier" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000006]
+test_scene.tscn	39	TestObjects/ControlPanel	[node name="ControlPanel" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000007]
+test_scene.tscn	44	TestObjects/Laser	[node name="Laser" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000008]
+test_scene.tscn	49	TestObjects/LaserSpikes	[node name="LaserSpikes" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000009]
+test_scene.tscn	54	TestObjects/LaserTurret	[node name="LaserTurret" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000010]
+test_scene.tscn	59	TestObjects/Saw	[node name="Saw" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000011]
+test_scene.tscn	64	TestObjects/ElectricTurret	[node name="ElectricTurret" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000012]
+test_scene.tscn	69	TestObjects/WallBlades	[node name="WallBlades" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000013]
+main_game.tscn	13	./UILayer	[node name="UILayer" type="CanvasLayer" parent="." unique_id=1431187386]
+main_game.tscn	22	UILayer/RoomFade	[node name="RoomFade" type="ColorRect" parent="UILayer" unique_id=1749145864]

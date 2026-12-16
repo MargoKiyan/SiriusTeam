@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bblrgu0j384bj"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/load_frame_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=808132504]
+script = ExtResource("room")
+title = "1 / LOAD FRAME"
+lesson = "Land on the receiving plate before committing to the next jump."
+lesson_zones = Dictionary[Rect2, String]({
+Rect2(170, 30, 102, 138): "Hold [{up}] against the brass ladder. Settle on its cap before taking the trench.",
+Rect2(279, -27, 93, 98): "Run to the white end line. Jump first, then dash [{dash}] over the pit."
+})
+line = "Assistant: The board saw you walk. Now they want to see what the joint can lift."
+bounds = Rect2(0, -138, 862, 478)
+kill_y = 248
+decks = Array[Rect2]([Rect2(0, 153, 132, 35), Rect2(170, 138, 79, 34), Rect2(249, 55, 20, 121), Rect2(269, 55, 92, 33), Rect2(548, 83, 73, 34), Rect2(686, 135, 176, 36)])
+overhangs = Array[Rect2]([Rect2(719, 66, 74, 13)])
+return_shelves = Array[Rect2]([Rect2(402, 185, 82, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(199, 138), Vector2(318, 55), Vector2(584, 83)])
+door_at = Vector2(811, 135)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=291647501]
+position = Vector2(43, 145)
+
+[node name="Player" parent="." unique_id=636408637 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(43, 145)
+fall_limit_y = 440

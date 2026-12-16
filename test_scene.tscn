@@ -1,0 +1,75 @@
+[gd_scene format=4 uid="uid://b70f1pyi4fgj5"]
+
+[ext_resource type="TileSet" uid="uid://bbswyikx42v24" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laboratory_tileset.tres" id="1_oo8pe"]
+[ext_resource type="TileSet" uid="uid://c711y1paxa6se" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_decor_tileset.tres" id="2_4gito"]
+[ext_resource type="SpriteFrames" uid="uid://8krp0c0mwe6l" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_platform_moving.tres" id="3_fbuy2"]
+[ext_resource type="SpriteFrames" uid="uid://q5h6c5f6xw83" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_barrier.tres" id="4_0k8yu"]
+[ext_resource type="SpriteFrames" uid="uid://dj4nl56n8hyo0" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_control_panel.tres" id="5_hiucn"]
+[ext_resource type="SpriteFrames" uid="uid://476dpawkxujb" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser.tres" id="6_k6its"]
+[ext_resource type="SpriteFrames" uid="uid://cs3o5cbwxnfhi" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser_spikes.tres" id="7_2dw41"]
+[ext_resource type="SpriteFrames" uid="uid://7ush48jxqwbh" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_laser_turret.tres" id="8_ykxp3"]
+[ext_resource type="SpriteFrames" uid="uid://o2hcq0lijulf" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_saw.tres" id="9_g6y4b"]
+[ext_resource type="SpriteFrames" uid="uid://sk4al7us1w0u" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_electric_turret.tres" id="10_pvxhv"]
+[ext_resource type="SpriteFrames" uid="uid://bexoo7142axn0" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_wall_blades.tres" id="11_6h1ut"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="12_6m80x"]
+
+[node name="TestScene" type="Node2D" unique_id=1000001]
+
+[node name="GroundTileMap" type="TileMapLayer" parent="." unique_id=1000002]
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAAAAABIAAAACAAEAAAABABIAAAABAAAAAAACABIAAAAAAAIAAAADABIAAAAAAAIAAAAEABIAAAAAAAIAAAAFABIAAAAFAAAAAAAGABIAAAAGAAAAAAAHABIAAAAHAAAAAAAIABIAAAAIAAAAAAAAABMAAAAGAAAAAAABABMAAAAAAAEAAAACABMAAAAAAAEAAAADABMAAAAAAAEAAAAEABMAAAAAAAEAAAAFABMAAAAAAAEAAAAGABMAAAAAAAEAAAAHABMAAAAAAAEAAAAIABMAAAAAAAEAAAAJABMAAAAAAAEAAAAKABMAAAAAAAEAAAALABMAAAAAAAEAAAAMABMAAAAAAAEAAAANABMAAAAAAAEAAAAOABMAAAAAAAEAAAAPABMAAAAAAAEAAAAQABMAAAAAAAEAAAARABMAAAAAAAEAAAASABMAAAAAAAEAAAATABMAAAAAAAEAAAAUABMAAAAAAAEAAAAVABMAAAAAAAEAAAAWABMAAAAAAAEAAAAXABMAAAAAAAEAAAAYABMAAAAAAAEAAAAZABMAAAAAAAEAAAAaABMAAAAAAAEAAAAbABMAAAAAAAEAAAAcABMAAAAAAAEAAAAdABMAAAAAAAEAAAAeABMAAAAAAAEAAAAfABMAAAAAAAEAAAAgABMAAAAAAAEAAAAhABMAAAAAAAEAAAAiABMAAAAAAAEAAAAjABMAAAAHAAAAAAABAAAAAAABAAEAAAACAAAAAAABAAEAAAADAAAAAAABAAEAAAAEAAAAAAABAAEAAAAFAAAAAAABAAEAAAAGAAAAAAABAAEAAAAHAAAAAAABAAEAAAAIAAAAAAABAAEAAAAJAAAAAAABAAEAAAAKAAAAAAABAAEAAAALAAAAAAABAAEAAAAMAAAAAAABAAEAAAANAAAAAAABAAEAAAAOAAAAAAABAAEAAAAPAAAAAAABAAEAAAAQAAAAAAABAAEAAAARAAAAAAABAAEAAAASAAAAAAABAAEAAAATAAAAAAABAAEAAAAUAAAAAAABAAEAAAAVAAAAAAABAAEAAAAWAAAAAAABAAEAAAAXAAAAAAABAAEAAAAYAAAAAAABAAEAAAAZAAAAAAABAAEAAAAaAAAAAAABAAEAAAAbAAAAAAABAAEAAAAcAAAAAAABAAEAAAAdAAAAAAABAAEAAAAeAAAAAAABAAEAAAAfAAAAAAABAAEAAAAgAAAAAAABAAEAAAAhAAAAAAABAAEAAAAiAAAAAAABAAEAAAAjAAAAAAAFAAAAAAAAAAEAAAACAAEAAAAAAAIAAAACAAEAAAAAAAMAAAACAAEAAAAAAAQAAAACAAEAAAAAAAUAAAACAAEAAAAAAAYAAAACAAEAAAAAAAcAAAACAAEAAAAAAAgAAAACAAEAAAAAAAkAAAACAAEAAAAAAAoAAAACAAEAAAAAAAsAAAACAAEAAAAAAAwAAAACAAEAAAAAAA0AAAACAAEAAAAAAA4AAAACAAEAAAAAAA8AAAACAAEAAAAAABAAAAACAAEAAAAAABEAAAACAAEAAAAjAAEAAAADAAEAAAAjAAIAAAADAAEAAAAjAAMAAAADAAEAAAAjAAQAAAADAAEAAAAjAAUAAAADAAEAAAAjAAYAAAADAAEAAAAjAAcAAAADAAEAAAAjAAgAAAADAAEAAAAjAAkAAAADAAEAAAAjAAoAAAADAAEAAAAjAAsAAAADAAEAAAAjAAwAAAADAAEAAAAjAA0AAAADAAEAAAAjAA4AAAADAAEAAAAjAA8AAAADAAEAAAAjABAAAAADAAEAAAAjABEAAAADAAEAAAAjABIAAAADAAEAAAAGAA4AAAAEAAIAAAAHAA4AAAAEAAIAAAAIAA4AAAAEAAIAAAAJAA4AAAAEAAIAAAAKAA4AAAAEAAIAAAALAA4AAAAEAAIAAAAMAA4AAAAEAAIAAAANAA4AAAAEAAIAAAAOAA4AAAAEAAIAAAAPAA4AAAAEAAIAAAAUAAoAAAAFAAIAAAAVAAoAAAAFAAIAAAAWAAoAAAAFAAIAAAAXAAoAAAAFAAIAAAAYAAoAAAAFAAIAAAAZAAoAAAAFAAIAAAAaAAoAAAAFAAIAAAAbAAoAAAAFAAIAAAAMAAYAAAAGAAMAAAANAAYAAAAGAAMAAAAOAAYAAAAGAAMAAAAPAAYAAAAGAAMAAAAQAAYAAAAGAAMAAAARAAYAAAAGAAMAAAAcAAgAAAAHAAMAAAAdAAgAAAAHAAMAAAAeAAgAAAAHAAMAAAAfAAgAAAAHAAMAAAAgAAgAAAAHAAMAAAAKABIAAAADAAIAAAALABIAAAADAAIAAAAMABIAAAADAAIAAAANABIAAAADAAIAAAAUABIAAAAAAAMAAAAVABIAAAAAAAMAAAAWABIAAAAAAAMAAAAeABIAAAABAAMAAAAfABIAAAABAAMAAAAgABIAAAABAAMAAAAhABIAAAABAAMAAAA=")
+tile_set = ExtResource("1_oo8pe")
+
+[node name="DecorTileMap" type="TileMapLayer" parent="." unique_id=1000003]
+z_index = 1
+tile_map_data = PackedByteArray("AAACABEAAAAAAAAAAAAFABEAAAABAAAAAAAMABEAAAACAAAAAAAWABEAAAAAAAEAAAAeABEAAAABAAEAAAAIAA0AAAACAAEAAAAYAAkAAAAAAAIAAAAPAAUAAAABAAIAAAAcAAcAAAACAAIAAAA=")
+tile_set = ExtResource("2_4gito")
+
+[node name="TestObjects" type="Node2D" parent="." unique_id=1000004]
+
+[node name="PlatformMoving" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000005]
+position = Vector2(200, 100)
+sprite_frames = ExtResource("3_fbuy2")
+animation = &"move"
+
+[node name="Barrier" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000006]
+position = Vector2(400, 100)
+sprite_frames = ExtResource("4_0k8yu")
+animation = &"idle"
+
+[node name="ControlPanel" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000007]
+position = Vector2(600, 100)
+sprite_frames = ExtResource("5_hiucn")
+animation = &"idle"
+
+[node name="Laser" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000008]
+position = Vector2(200, 300)
+sprite_frames = ExtResource("6_k6its")
+animation = &"idle"
+
+[node name="LaserSpikes" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000009]
+position = Vector2(400, 300)
+sprite_frames = ExtResource("7_2dw41")
+animation = &"idle"
+
+[node name="LaserTurret" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000010]
+position = Vector2(600, 300)
+sprite_frames = ExtResource("8_ykxp3")
+animation = &"idle"
+
+[node name="Saw" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000011]
+position = Vector2(200, 500)
+sprite_frames = ExtResource("9_g6y4b")
+animation = &"idle"
+
+[node name="ElectricTurret" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000012]
+position = Vector2(400, 500)
+sprite_frames = ExtResource("10_pvxhv")
+animation = &"idle"
+
+[node name="WallBlades" type="AnimatedSprite2D" parent="TestObjects" unique_id=1000013]
+position = Vector2(600, 500)
+sprite_frames = ExtResource("11_6h1ut")
+animation = &"idle"
+
+[node name="Player" parent="." unique_id=1000014 instance=ExtResource("12_6m80x")]
+position = Vector2(320, 50)

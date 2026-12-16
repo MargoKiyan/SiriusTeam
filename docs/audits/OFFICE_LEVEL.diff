@@ -1,0 +1,2455 @@
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -31,7 +31,7 @@
+ - `autoload/global.gd`: стан гри, енергія, пауза; Escape обробляється в `_unhandled_input`, щоб не конфліктувати з перепризначенням клавіш.
+ - `scenes/game/main_game.gd`: завантаження рівнів, restart, перехід у меню та завершення.
+ - `scenes/entities/`: персонаж і вороги; `scenes/objects/`: предмети, платформи й точки заряду.
+-- `scenes/levels/world_1/area_1_lab.tscn`: активна лабораторія; `lab_level.gd` будує її. `scenes/levels/area_exit.tscn`: вихід.
++- `scenes/levels/world_1/area_1_lab.tscn`: особистий сюжетний кабінет; геометрія збережена у сцені, `lab_level.gd` керує навчанням, взаємодіями й виходом. `scenes/levels/area_exit.tscn`: вихід.
+ - `scenes/ui/menus/`: головне меню, пауза та завершення. `main_screen.gd` також будує вибір єдиного наявного рівня.
+ - `scenes/ui/settings/`: спільна сцена налаштувань та перепризначення клавіш. Гучність і клавіші зберігаються в `user://menu_settings.cfg`.
+ - `scenes/ui/shared/menu_layout.gd`: спільне компонування, кнопки, рамки й піктограми меню. Під час виконання сцени будують дерево Control з контейнерів.
+@@ -55,3 +55,14 @@
+ - `GODOT_MCP_RUNTIME=0 godot --headless --path . --script res://tests/gameplay_regression.gd --quit-after 1200`
+ - `GODOT_MCP_RUNTIME=0 godot --headless --path . --script res://tests/menu_regression.gd --quit-after 1200`
+ - Графічний запуск другого тесту додатково зберігає знімки меню в `/tmp/menu-*.png`.
++
++
++## Перший сюжетний рівень (2026-11-27)
++
++`scenes/levels/world_1/area_1_lab.tscn` тепер містить особистий кабінет ученого до створення протеза: збережені TileMapLayer, Parallax2D, PlayerSpawn, єдиний Player, інтерактивні об'єкти, TutorialController та TutorialUI. Геометрія редагується в Godot; `tools/build_office.gd` — відтворюваний генератор, який перезаписує сцену, тому не запускай його поверх ручних правок без перевірки diff.
++
++`player.story_limited` вмикається лише в кабінеті: кульгання з наявних кадрів walk, невисокий стрибок, без бігу, dash, атак і лазіння. Початкові механіки інших рівнів збережені. Основний HUD прихований через `configure_for_level(false, [])`; майбутні рівні можуть відкривати компоненти через `reveal_component`.
++
++Новий Autoload `SaveManager` використовує окремий сумісний версійований слот `user://story_progress_v1.json`, тимчасовий файл, повторне читання та резервну копію. Налаштування меню й MCP не змінено. Наступної сюжетної сцени немає: `next_scene_path` і `next_spawn_id` навмисно порожні. Навчання зберігається, але перехід і Continue після завершення залишаються заблокованими з поясненням. Не підмінюй наступний рівень старою чи тестовою сценою.
++
++Перевірки: `tests/office_regression.gd` (реальний рух і взаємодія, завдання, збереження, помилки, Continue із тестовим призначенням на наявну сцену); `tests/office_visual.gd` (паралакс і скриншоти); `tests/gameplay_regression.gd` перевіряє збережений звичайний профіль персонажа. Звіт: `docs/audits/OFFICE_LEVEL.txt`.
+--- /dev/null
++++ b/assets/office/blueprint.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" shape-rendering="crispEdges"><path fill="#1a3449" stroke="#719faf" d="M2 1h27v30H2z"/><path stroke="#315a6d" d="M6 5h20M6 9h20M6 13h20M6 17h20M6 21h20M6 25h20M8 4v24M12 4v24M16 4v24M20 4v24M24 4v24"/><path fill="none" stroke="#c2e4d6" d="M13 5h7v8h-2v4l-2 5v4h7v3H11v-5l2-8z"/><path fill="#dfb77f" d="M13 13h6v3h-6zM13 22h4v3h-4z"/></svg>
+--- /dev/null
++++ b/assets/office/blueprint.svg.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://y1bi8bwvsgn7"
++path="res://.godot/imported/blueprint.svg-e98043bf55df6c210f89cf8eefab7a65.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/office/blueprint.svg"
++dest_files=["res://.godot/imported/blueprint.svg-e98043bf55df6c210f89cf8eefab7a65.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
++svg/scale=1.0
++editor/scale_with_editor_scale=false
++editor/convert_colors_with_editor_theme=false
+--- /dev/null
++++ b/assets/office/chair.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="24" height="32" shape-rendering="crispEdges"><path fill="#18232f" stroke="#617688" d="M5 1h12v15H5z"/><path fill="#526879" d="M7 3h8v10H7zM3 17h18v4H3z"/><path fill="#7c8f9a" d="M10 21h3v7h8v2H3v-2h7z"/><path fill="#1a2432" d="M1 29h5v3H1zM18 29h5v3h-5z"/></svg>
+--- /dev/null
++++ b/assets/office/chair.svg.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://cwpnxorei40dy"
++path="res://.godot/imported/chair.svg-6d6cd9970e081dbd7378ef49fac11285.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/office/chair.svg"
++dest_files=["res://.godot/imported/chair.svg-6d6cd9970e081dbd7378ef49fac11285.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
++svg/scale=1.0
++editor/scale_with_editor_scale=false
++editor/convert_colors_with_editor_theme=false
+--- /dev/null
++++ b/assets/office/documents.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="24" height="12" shape-rendering="crispEdges"><path fill="#75899b" d="M1 4h19v7H1z"/><path fill="#d1cdb9" d="M4 1h18v8H4z"/><path fill="#718092" d="M7 3h12v1H7zM7 5h8v1H7z"/><path fill="#293c4e" d="M20 2h2v9h-2z"/></svg>
+--- /dev/null
++++ b/assets/office/documents.svg.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://disj3xj7xfpc5"
++path="res://.godot/imported/documents.svg-41105de55141175f5dcdb4d04f36e57c.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/office/documents.svg"
++dest_files=["res://.godot/imported/documents.svg-41105de55141175f5dcdb4d04f36e57c.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
++svg/scale=1.0
++editor/scale_with_editor_scale=false
++editor/convert_colors_with_editor_theme=false
+--- /dev/null
++++ b/assets/office/door.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" shape-rendering="crispEdges"><path fill="#101c2b" d="M1 0h30v40H1z"/><path fill="#60758a" d="M2 1h28v39H2z"/><path fill="#273a4a" d="M5 5h22v35H5z"/><path fill="#3a5363" d="M7 7h8v30H7zM17 7h8v30h-8z"/><path fill="#8297a3" d="M7 8h7v1H7zM18 8h6v1h-6zM7 34h7v1H7zM18 34h6v1h-6z"/><path fill="#acded4" d="M7 2h18v2H7zM14 20h1v5h-1zM17 20h1v5h-1z"/></svg>
+--- /dev/null
++++ b/assets/office/door.svg.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://cccsjvcc0pp6w"
++path="res://.godot/imported/door.svg-c09e2303ddd570738ac9a28054d3d27a.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/office/door.svg"
++dest_files=["res://.godot/imported/door.svg-c09e2303ddd570738ac9a28054d3d27a.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
++svg/scale=1.0
++editor/scale_with_editor_scale=false
++editor/convert_colors_with_editor_theme=false
+--- /dev/null
++++ b/autoload/save_manager.gd
+@@ -0,0 +1,72 @@
++extends Node
++## Separate versioned story slot; existing menu settings and unknown saves stay intact.
++signal progress_saved
++const FORMAT_VERSION := 1
++const SAVE_PATH := "user://story_progress_v1.json"
++var last_error := ""
++var save_path := SAVE_PATH
++
++func read_progress(path: String = "") -> Dictionary:
++	if path.is_empty(): path = save_path
++	last_error = ""
++	if not FileAccess.file_exists(path): return {}
++	var file := FileAccess.open(path, FileAccess.READ)
++	if file == null:
++		last_error = "Cannot read the story save."
++		return {}
++	var value = JSON.parse_string(file.get_as_text())
++	if not value is Dictionary or value.get("format_version", -1) != FORMAT_VERSION:
++		last_error = "Unsupported or damaged story save. The file was not changed."
++		return {}
++	for key in ["current_level", "next_scene", "spawn_id", "tutorial_complete", "completed_tasks", "story_progress", "unlocked_abilities", "available_hud"]:
++		if not value.has(key):
++			last_error = "Story save is missing required fields."
++			return {}
++	if not value.current_level is String or not value.next_scene is String or not value.spawn_id is String or not value.tutorial_complete is bool or not value.completed_tasks is Array or not value.story_progress is Dictionary or not value.unlocked_abilities is Array or not value.available_hud is Array:
++		last_error = "Story save has invalid field types."
++		return {}
++	return value
++
++func write_progress(data: Dictionary, path: String = "") -> bool:
++	if path.is_empty(): path = save_path
++	if FileAccess.file_exists(path):
++		read_progress(path)
++		if not last_error.is_empty(): return false
++	var payload := data.duplicate(true)
++	payload["format_version"] = FORMAT_VERSION
++	var temporary := path + ".tmp"
++	var file := FileAccess.open(temporary, FileAccess.WRITE)
++	if file == null:
++		last_error = "Cannot write progress. Check available disk space and permissions."
++		return false
++	var serialized := JSON.stringify(payload, "\t")
++	file.store_string(serialized)
++	file.flush()
++	var error := file.get_error()
++	file.close()
++	if error != OK:
++		last_error = "Writing progress failed."
++		return false
++	var verified := read_progress(temporary)
++	if verified.is_empty() or FileAccess.get_file_as_string(temporary) != serialized:
++		last_error = "Save verification failed. Progress was not replaced."
++		return false
++	if FileAccess.file_exists(path):
++		if DirAccess.copy_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(path + ".bak")) != OK:
++			last_error = "Cannot back up the previous save."
++			return false
++	if DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary), ProjectSettings.globalize_path(path)) != OK:
++		last_error = "Cannot finalize the story save."
++		return false
++	if read_progress(path).is_empty() or FileAccess.get_file_as_string(path) != serialized:
++		last_error = "Final save verification failed."
++		return false
++	progress_saved.emit()
++	return true
++
++func continue_status(data: Dictionary) -> String:
++	if data.is_empty(): return last_error if not last_error.is_empty() else "No story progress saved yet."
++	if data.next_scene.is_empty(): return "Progress saved. The next story level has not been added yet."
++	if not ResourceLoader.exists(data.next_scene, "PackedScene"): return "The saved next level is unavailable."
++	if data.spawn_id.is_empty(): return "The next level spawn point has not been configured."
++	return ""
+--- /dev/null
++++ b/autoload/save_manager.gd.uid
+@@ -0,0 +1 @@
++uid://ce556coa4125b
+Binary artifact added: docs/screenshots/office/atlas-coordinates.png
+Binary artifact added: docs/screenshots/office/exit.png
+Binary artifact added: docs/screenshots/office/research.png
+Binary artifact added: docs/screenshots/office/start.png
+--- a/project.godot
++++ b/project.godot
+@@ -22,11 +22,14 @@
+ [autoload]
+ 
+ Global="*res://autoload/global.gd"
++SaveManager="*res://autoload/save_manager.gd"
+ MCPRuntimeServer="*res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd"
+ 
+ [display]
+ 
+ window/size/mode=3
++window/size/viewport_width=1152
++window/size/viewport_height=648
+ window/stretch/mode="canvas_items"
+ 
+ [editor_plugins]
+@@ -95,6 +98,11 @@
+ ]
+ }
+ 
++interact={
++"deadzone": 0.2,
++"events": [Object(InputEventKey,"physical_keycode":69)]
++}
++
+ [layer_names]
+ 
+ 2d_physics/layer_1="player"
+--- /dev/null
++++ b/resources/tilesets/office_background.tres
+@@ -0,0 +1,42 @@
++[gd_resource type="TileSet" format=3]
++
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/level_tileset.png" id="1_f6qbt"]
++
++[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eck03"]
++texture = ExtResource("1_f6qbt")
++texture_region_size = Vector2i(32, 32)
++0:0/0 = 0
++1:0/0 = 0
++2:0/0 = 0
++3:0/0 = 0
++0:1/0 = 0
++3:1/0 = 0
++0:2/0 = 0
++3:2/0 = 0
++0:3/0 = 0
++1:3/0 = 0
++2:3/0 = 0
++3:3/0 = 0
++1:1/0 = 0
++2:1/0 = 0
++1:2/0 = 0
++2:2/0 = 0
++6:3/0 = 0
++7:3/0 = 0
++8:3/0 = 0
++6:4/0 = 0
++7:4/0 = 0
++8:4/0 = 0
++6:5/0 = 0
++7:5/0 = 0
++8:5/0 = 0
++6:6/0 = 0
++8:6/0 = 0
++6:7/0 = 0
++7:7/0 = 0
++8:7/0 = 0
++5:1/0 = 0
++
++[resource]
++tile_size = Vector2i(32, 32)
++sources/0 = SubResource("TileSetAtlasSource_eck03")
+--- /dev/null
++++ b/resources/tilesets/office_ground.tres
+@@ -0,0 +1,82 @@
++[gd_resource type="TileSet" format=3]
++
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/level_tileset.png" id="1_kxese"]
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_6.png" id="2_a0w5r"]
++
++[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a0w5r"]
++texture = ExtResource("1_kxese")
++texture_region_size = Vector2i(32, 32)
++0:0/0 = 0
++0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++1:0/0 = 0
++1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++2:0/0 = 0
++2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++3:0/0 = 0
++3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++0:1/0 = 0
++0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++3:1/0 = 0
++3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++0:2/0 = 0
++0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++3:2/0 = 0
++3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++0:3/0 = 0
++0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++1:3/0 = 0
++1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++2:3/0 = 0
++2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++3:3/0 = 0
++3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++1:1/0 = 0
++1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++2:1/0 = 0
++2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++1:2/0 = 0
++1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++2:2/0 = 0
++2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++6:3/0 = 0
++6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++7:3/0 = 0
++7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++8:3/0 = 0
++8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++6:4/0 = 0
++6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++7:4/0 = 0
++7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++8:4/0 = 0
++8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++6:5/0 = 0
++6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++7:5/0 = 0
++7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++8:5/0 = 0
++8:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++6:6/0 = 0
++6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++8:6/0 = 0
++8:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++6:7/0 = 0
++6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++7:7/0 = 0
++7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++8:7/0 = 0
++8:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++5:1/0 = 0
++5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
++
++[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x78nl"]
++texture = ExtResource("2_a0w5r")
++texture_region_size = Vector2i(32, 32)
++0:0/0 = 0
++0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10, 3, 10, 3, 10, 16, -10, 16)
++
++[resource]
++tile_size = Vector2i(32, 32)
++physics_layer_0/collision_layer = 256
++sources/0 = SubResource("TileSetAtlasSource_a0w5r")
++sources/1 = SubResource("TileSetAtlasSource_x78nl")
+--- a/scenes/entities/player/player.gd
++++ b/scenes/entities/player/player.gd
+@@ -21,6 +21,12 @@
+ @export var wall_climb_speed = 150.0
+ @export var fall_limit_y = 150.0
+ var respawning = false
++@export var story_limited := false
++var cinematic_locked := false
++var interaction_hold := 0.0
++var gait_phase := 0.0
++signal story_motion(from: Vector2, to: Vector2, grounded: bool, commanded_jump: bool)
++
+ 
+ var def_speed = speed
+ var def_jump = jump_power
+@@ -130,6 +136,7 @@
+ 
+ # Рывок в выбранном направлении
+ func charge_dash(new_dash_direction: Vector2) -> void:
++	if story_limited or cinematic_locked: return
+ 	if is_attacking or not can_dash or new_dash_direction == Vector2.ZERO:
+ 		return
+ 
+@@ -148,6 +155,7 @@
+ 
+ 
+ func _unhandled_input(event):
++	if cinematic_locked: return
+ 	if event.is_action_pressed("move_left") and not event.is_echo():
+ 		last_horizontal_pressed = -1
+ 	elif event.is_action_pressed("move_right") and not event.is_echo():
+@@ -158,6 +166,7 @@
+ 	if event.is_action_pressed("jump"):
+ 		jump_buffer = jump_buffer_time
+ 
++	if story_limited: return
+ 	# Two fresh Shift presses; keyboard auto-repeat must not count as a tap.
+ 	if event.is_action_pressed("dash") and not event.is_echo():
+ 		var now = Time.get_ticks_msec()
+@@ -226,6 +235,7 @@
+ 
+ 
+ func start_attack(hand_animation: StringName = &"attack_left") -> void:
++	if story_limited or cinematic_locked: return
+ 	if is_attacking or is_dashing:
+ 		return
+ 	attack_direction = get_horizontal_facing()
+@@ -272,6 +282,9 @@
+ 
+ 
+ func _physics_process(delta):
++	if story_limited:
++		_story_physics(delta)
++		return
+ 	update_dash_cooldown(delta)
+ 	update_attack(delta)
+ 	update_wall_climb()
+@@ -408,3 +421,33 @@
+ 		else:
+ 			Global.reset_level_data()
+ 			get_tree().call_deferred("reload_current_scene")
++
++func _story_physics(delta: float) -> void:
++	var before := global_position
++	var grounded := is_on_floor()
++	var did_jump := false
++	interaction_hold = maxf(0, interaction_hold - delta)
++	jump_buffer -= delta
++	wall_attached = false
++	wall_climb = false
++	is_dashing = false
++	is_attacking = false
++	if grounded: coyote = coyote_time
++	else: coyote -= delta
++	direction = 0 if cinematic_locked or interaction_hold > 0 else get_horizontal_input()
++	gait_phase = fmod(gait_phase + delta, 0.92) if direction != 0 and grounded else 0.0
++	# A short weight-bearing hesitation on the affected leg, never a stop.
++	var walking_speed := 76.0 * (0.78 if gait_phase < 0.24 else 1.0)
++	if direction != 0 and velocity.x * direction < 0: velocity.x = absf(velocity.x) * direction
++	velocity.x = move_toward(velocity.x, direction * walking_speed, 520 * delta)
++	velocity.y += def_gravity * delta
++	if not cinematic_locked and interaction_hold <= 0 and jump_buffer > 0 and coyote > 0:
++		velocity.y = -245.0
++		jump_buffer = 0
++		coyote = 0
++		did_jump = true
++	if cinematic_locked: jump_buffer = 0
++	move_and_slide()
++	if direction != 0: current_direction = int(direction)
++	if not cinematic_locked:
++		story_motion.emit(before, global_position, is_on_floor(), did_jump)
+--- a/scenes/entities/player/player_animator.gd
++++ b/scenes/entities/player/player_animator.gd
+@@ -14,8 +14,8 @@
+ 	var wall_normal = player_controller.get_climb_wall_normal()
+ 	var touching_wall = player_controller.wall_attached
+ 	# Camera lag is reserved for dash; all other states track directly.
+-	camera.position_smoothing_enabled = player_controller.is_dashing
+-	camera.position_smoothing_speed = 8.0
++	camera.position_smoothing_enabled = player_controller.story_limited or player_controller.is_dashing
++	camera.position_smoothing_speed = 7.0 if player_controller.story_limited else 8.0
+ 	if player_controller.is_dashing:
+ 		if not is_zero_approx(player_controller.dash_direction.x):
+ 			sprite.flip_h = player_controller.dash_direction.x < 0
+@@ -46,6 +46,8 @@
+ 		next_animation = &"run"
+ 	elif abs(player_controller.velocity.x) > 0:
+ 		next_animation = &"move"
++	if player_controller.story_limited and next_animation == &"move":
++		next_animation = &"limp"
+ 	# Reverse the same timeline on descent; pause in place when W/S are released.
+ 	if next_animation == &"wall_climb":
+ 		animation_player.speed_scale = -signf(player_controller.velocity.y) if absf(player_controller.velocity.y) > 0.1 else 0.0
+@@ -67,3 +69,21 @@
+ 		climb_position = 0.0
+ 	# Keep a stable pixel grid instead of continuously rescaling the sprite.
+ 	sprite.scale = Vector2.ONE
++
++func _ready() -> void:
++	if player_controller.story_limited:
++		var library := animation_player.get_animation_library("").duplicate(true) as AnimationLibrary
++		animation_player.remove_animation_library("")
++		animation_player.add_animation_library("", library)
++		var limp := library.get_animation("move").duplicate(true) as Animation
++		limp.resource_name = "limp"
++		limp.length = 0.92
++		var times := [0.0, 0.24, 0.36, 0.48, 0.60, 0.80]
++		var frames: Array = []
++		for i in limp.track_get_key_count(0):
++			frames.append(limp.track_get_key_value(0, i))
++		for i in range(limp.track_get_key_count(0) - 1, -1, -1):
++			limp.track_remove_key(0, i)
++		for i in mini(times.size(), frames.size()):
++			limp.track_insert_key(0, times[i], frames[i])
++		library.add_animation("limp", limp)
+--- a/scenes/game/main_game.gd
++++ b/scenes/game/main_game.gd
+@@ -22,6 +22,7 @@
+ 		return
+ 
+ 	_clear_current_level()
++	$UILayer/HUD.configure_for_level(level_path != LEVEL_PATH)
+ 	var level = level_scene.instantiate()
+ 	if level_path == END_SCREEN_PATH:
+ 		ui_layer.add_child(level)
+@@ -75,3 +76,35 @@
+ 
+ func exit_game() -> void:
+ 	Global.exit_game()
++
++func validate_story_destination(data: Dictionary) -> String:
++	var reason := SaveManager.continue_status(data)
++	if not reason.is_empty(): return reason
++	var packed := load(str(data.next_scene)) as PackedScene
++	if packed == null: return "The next scene is not a playable level."
++	var instance := packed.instantiate()
++	var spawn := instance.get_node_or_null(NodePath(str(data.spawn_id)))
++	var actor := instance.find_child("Player", true, false)
++	var valid := spawn is Marker2D and actor is CharacterBody2D
++	instance.free()
++	return "" if valid else "The next level needs a valid Player and spawn marker."
++
++func continue_game() -> bool:
++	var data := SaveManager.read_progress()
++	var reason := validate_story_destination(data)
++	if not reason.is_empty():
++		main_menu.show_continue_message(reason)
++		return false
++	Global.set_pause(false)
++	Global.is_game_started = true
++	Global.current_level = 2 if data.tutorial_complete else 1
++	Global.reset_level_data()
++	main_menu.close_windows()
++	main_menu.hide()
++	load_level(str(data.next_scene))
++	var level := level_holder.get_child(0)
++	var marker := level.get_node(NodePath(str(data.spawn_id))) as Marker2D
++	var actor := level.find_child("Player", true, false) as CharacterBody2D
++	actor.global_position = marker.global_position
++	actor.velocity = Vector2.ZERO
++	return true
+--- a/scenes/levels/world_1/area_1_lab.tscn
++++ b/scenes/levels/world_1/area_1_lab.tscn
+@@ -1,14 +1,467 @@
+-[gd_scene load_steps=6 format=4]
+-
+-[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="1_player"]
+-[ext_resource type="PackedScene" path="res://scenes/levels/area_exit.tscn" id="2_exit"]
+-[ext_resource type="PackedScene" path="res://scenes/objects/collectibles/coin.tscn" id="3_coin"]
+-[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/Individual_PNGs/Level_Tileset/tile000.png" id="4_tile_texture"]
+-[ext_resource type="Script" path="res://scenes/levels/world_1/lab_level.gd" id="5_script"]
+-
+-[node name="LabLevel" type="Node2D"]
+-script = ExtResource("5_script")
+-player_scene = ExtResource("1_player")
+-exit_scene = ExtResource("2_exit")
+-coin_scene = ExtResource("3_coin")
+-tile_texture = ExtResource("4_tile_texture")
++[gd_scene format=4]
++
++[ext_resource type="Script" path="res://scenes/levels/world_1/lab_level.gd" id="1_x4iwn"]
++[ext_resource type="Texture2D" path="res://assets/backgrounds/lab_background.jpg" id="2_40s8m"]
++[ext_resource type="TileSet" path="res://resources/tilesets/office_background.tres" id="3_kxa03"]
++[ext_resource type="TileSet" path="res://resources/tilesets/office_ground.tres" id="4_yha8t"]
++[ext_resource type="TileSet" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_decor_tileset.tres" id="5_unojk"]
++[ext_resource type="Script" path="res://scenes/levels/world_1/office/office_interactable.gd" id="6_6gmma"]
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_8.png" id="7_s4xxd"]
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_3.png" id="8_lvvxp"]
++[ext_resource type="Texture2D" path="res://assets/office/blueprint.svg" id="9_loxnk"]
++[ext_resource type="Texture2D" path="res://assets/office/chair.svg" id="10_fctmb"]
++[ext_resource type="Texture2D" path="res://assets/office/documents.svg" id="11_ui8wh"]
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_4.png" id="12_pkrt1"]
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Decor/Individual_PNGs/decor_5.png" id="13_hvepx"]
++[ext_resource type="SpriteFrames" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_control_panel.tres" id="14_gtfyh"]
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/level_tileset.png" id="15_c4rt0"]
++[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="16_wfbed"]
++[ext_resource type="Script" path="res://scenes/entities/player/player.gd" id="17_agplp"]
++[ext_resource type="Script" path="res://scenes/levels/world_1/office/tutorial_controller.gd" id="18_0kijk"]
++[ext_resource type="Texture2D" path="res://assets/office/door.svg" id="19_xqrdy"]
++[ext_resource type="Script" path="res://scenes/levels/world_1/office/tutorial_ui.gd" id="20_yc7cf"]
++
++[sub_resource type="RectangleShape2D" id="RectangleShape2D_jy7f1"]
++size = Vector2(72, 60)
++
++[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcdnu"]
++size = Vector2(72, 60)
++
++[sub_resource type="RectangleShape2D" id="RectangleShape2D_h66qb"]
++size = Vector2(72, 60)
++
++[sub_resource type="RectangleShape2D" id="RectangleShape2D_ilra7"]
++size = Vector2(72, 60)
++
++[sub_resource type="AtlasTexture" id="AtlasTexture_64mk5"]
++atlas = ExtResource("15_c4rt0")
++region = Rect2(128, 160, 32, 8)
++
++[sub_resource type="Gradient" id="Gradient_ahqr7"]
++colors = PackedColorArray(0.5, 0.8, 0.85, 0.2, 0.5, 0.8, 0.85, 0)
++
++[sub_resource type="GradientTexture2D" id="GradientTexture2D_bwssy"]
++gradient = SubResource("Gradient_ahqr7")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
++[sub_resource type="AtlasTexture" id="AtlasTexture_riyou"]
++atlas = ExtResource("15_c4rt0")
++region = Rect2(128, 160, 32, 8)
++
++[sub_resource type="Gradient" id="Gradient_cr842"]
++colors = PackedColorArray(0.5, 0.8, 0.85, 0.2, 0.5, 0.8, 0.85, 0)
++
++[sub_resource type="GradientTexture2D" id="GradientTexture2D_n1j0p"]
++gradient = SubResource("Gradient_cr842")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
++[sub_resource type="AtlasTexture" id="AtlasTexture_kampy"]
++atlas = ExtResource("15_c4rt0")
++region = Rect2(128, 160, 32, 8)
++
++[sub_resource type="Gradient" id="Gradient_utpua"]
++colors = PackedColorArray(0.5, 0.8, 0.85, 0.2, 0.5, 0.8, 0.85, 0)
++
++[sub_resource type="GradientTexture2D" id="GradientTexture2D_4had1"]
++gradient = SubResource("Gradient_utpua")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
++[sub_resource type="AtlasTexture" id="AtlasTexture_u6ksx"]
++atlas = ExtResource("15_c4rt0")
++region = Rect2(128, 160, 32, 8)
++
++[sub_resource type="Gradient" id="Gradient_edmuy"]
++colors = PackedColorArray(0.5, 0.8, 0.85, 0.2, 0.5, 0.8, 0.85, 0)
++
++[sub_resource type="GradientTexture2D" id="GradientTexture2D_t7lyw"]
++gradient = SubResource("Gradient_edmuy")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
++[sub_resource type="AtlasTexture" id="AtlasTexture_fwxxg"]
++atlas = ExtResource("15_c4rt0")
++region = Rect2(128, 160, 32, 8)
++
++[sub_resource type="Gradient" id="Gradient_7v25j"]
++colors = PackedColorArray(0.5, 0.8, 0.85, 0.2, 0.5, 0.8, 0.85, 0)
++
++[sub_resource type="GradientTexture2D" id="GradientTexture2D_iet6f"]
++gradient = SubResource("Gradient_7v25j")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
++[sub_resource type="AtlasTexture" id="AtlasTexture_esk4p"]
++atlas = ExtResource("15_c4rt0")
++region = Rect2(128, 160, 32, 8)
++
++[sub_resource type="Gradient" id="Gradient_lpmyp"]
++colors = PackedColorArray(0.5, 0.8, 0.85, 0.2, 0.5, 0.8, 0.85, 0)
++
++[sub_resource type="GradientTexture2D" id="GradientTexture2D_h8ybp"]
++gradient = SubResource("Gradient_lpmyp")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
++[sub_resource type="AtlasTexture" id="AtlasTexture_amvm5"]
++atlas = ExtResource("15_c4rt0")
++region = Rect2(128, 160, 32, 8)
++
++[sub_resource type="Gradient" id="Gradient_6k7c3"]
++colors = PackedColorArray(0.5, 0.8, 0.85, 0.2, 0.5, 0.8, 0.85, 0)
++
++[sub_resource type="GradientTexture2D" id="GradientTexture2D_5f3rn"]
++gradient = SubResource("Gradient_6k7c3")
++width = 128
++height = 128
++fill = 1
++fill_from = Vector2(0.5, 0.5)
++fill_to = Vector2(1, 0.5)
++
++[sub_resource type="RectangleShape2D" id="RectangleShape2D_yr1ci"]
++size = Vector2(48, 80)
++
++[sub_resource type="RectangleShape2D" id="RectangleShape2D_g7bth"]
++size = Vector2(42, 56)
++
++[node name="LabLevel" type="Node2D" unique_id=2122792766]
++script = ExtResource("1_x4iwn")
++
++[node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1473322992]
++z_index = -100
++texture_filter = 1
++scroll_scale = Vector2(0.25, 0.1)
++
++[node name="BackgroundSprite" type="Sprite2D" parent="BackgroundParallax" unique_id=845589392]
++modulate = Color(0.5, 0.6, 0.69, 1)
++texture_filter = 1
++position = Vector2(256, 41.8)
++texture = ExtResource("2_40s8m")
++
++[node name="Environment" type="Node2D" parent="." unique_id=546283279]
++
++[node name="BackgroundTileMap" type="TileMapLayer" parent="Environment" unique_id=392860488]
++z_index = -30
++texture_filter = 1
++tile_map_data = PackedByteArray("AAAAAAgAAAAIAAMAAAAAAAkAAAAIAAMAAAAAAAoAAAAIAAMAAAAAAAsAAAAIAAMAAAAAAAwAAAAIAAMAAAAAAA0AAAAIAAMAAAAAAA4AAAAIAAMAAAAAAA8AAAAIAAMAAAABAAgAAAAIAAMAAAABAAkAAAAIAAMAAAABAAoAAAAIAAMAAAABAAsAAAAIAAMAAAABAAwAAAAIAAMAAAABAA0AAAAIAAMAAAABAA4AAAAIAAMAAAABAA8AAAAIAAMAAAACAAgAAAAHAAUAAAACAAkAAAAGAAMAAAACAAoAAAAIAAQAAAACAAsAAAAIAAQAAAACAAwAAAAIAAQAAAACAA0AAAAIAAQAAAACAA4AAAAIAAQAAAACAA8AAAAIAAQAAAADAAgAAAAHAAUAAAADAAkAAAAIAAMAAAADAAoAAAAIAAMAAAADAAsAAAAIAAMAAAADAAwAAAAIAAMAAAADAA0AAAAIAAMAAAADAA4AAAAIAAMAAAADAA8AAAAIAAMAAAAEAAgAAAAHAAUAAAAEAAkAAAAIAAMAAAAEAAoAAAAIAAMAAAAEAAsAAAAIAAMAAAAEAAwAAAAIAAMAAAAEAA0AAAAIAAMAAAAEAA4AAAAIAAMAAAAEAA8AAAAIAAMAAAAFAAgAAAAHAAUAAAAFAAkAAAAIAAMAAAAFAAoAAAAIAAMAAAAFAAsAAAAIAAMAAAAFAAwAAAAIAAMAAAAFAA0AAAAIAAMAAAAFAA4AAAAIAAMAAAAFAA8AAAAIAAMAAAAGAAgAAAAHAAUAAAAGAAkAAAAIAAMAAAAGAAoAAAAIAAMAAAAGAAsAAAAIAAMAAAAGAAwAAAAIAAMAAAAGAA0AAAAIAAMAAAAGAA4AAAAIAAMAAAAGAA8AAAAIAAMAAAAHAAgAAAAHAAUAAAAHAAkAAAAGAAMAAAAHAAoAAAAIAAQAAAAHAAsAAAAIAAQAAAAHAAwAAAAIAAQAAAAHAA0AAAAIAAQAAAAHAA4AAAAIAAQAAAAHAA8AAAAIAAQAAAAIAAgAAAAHAAUAAAAIAAkAAAAIAAMAAAAIAAoAAAAIAAMAAAAIAAsAAAAIAAMAAAAIAAwAAAAIAAMAAAAIAA0AAAAIAAMAAAAIAA4AAAAIAAMAAAAIAA8AAAAIAAMAAAAJAAgAAAAHAAUAAAAJAAkAAAAIAAMAAAAJAA4AAAAIAAMAAAAJAA8AAAAIAAMAAAAKAAgAAAAHAAUAAAAKAAkAAAAIAAMAAAAKAA4AAAAIAAMAAAAKAA8AAAAIAAMAAAALAAgAAAAHAAUAAAALAAkAAAAIAAMAAAALAA4AAAAIAAMAAAALAA8AAAAIAAMAAAAMAAgAAAAHAAUAAAAMAAkAAAAIAAMAAAAMAA4AAAAIAAMAAAAMAA8AAAAIAAMAAAANAAgAAAAHAAUAAAANAAkAAAAIAAMAAAANAA4AAAAIAAMAAAANAA8AAAAIAAMAAAAOAAgAAAAHAAUAAAAOAAkAAAAIAAMAAAAOAA4AAAAIAAMAAAAOAA8AAAAIAAMAAAAPAAgAAAAHAAUAAAAPAAkAAAAIAAMAAAAPAA4AAAAIAAMAAAAPAA8AAAAIAAMAAAAQAAgAAAAHAAUAAAAQAAkAAAAIAAMAAAAQAA4AAAAIAAMAAAAQAA8AAAAIAAMAAAARAAgAAAAHAAUAAAARAAkAAAAIAAMAAAARAA4AAAAIAAMAAAARAA8AAAAIAAMAAAASAAgAAAAHAAUAAAASAAkAAAAIAAMAAAASAAoAAAAIAAMAAAASAAsAAAAIAAMAAAASAAwAAAAIAAMAAAASAA0AAAAIAAMAAAASAA4AAAAIAAMAAAASAA8AAAAIAAMAAAATAAgAAAAHAAUAAAATAAkAAAAGAAMAAAATAAoAAAAIAAQAAAATAAsAAAAIAAQAAAATAAwAAAAIAAQAAAATAA0AAAAIAAQAAAATAA4AAAAIAAQAAAATAA8AAAAIAAQAAAAUAAgAAAAHAAUAAAAUAAkAAAAIAAMAAAAUAAoAAAAIAAMAAAAUAAsAAAAIAAMAAAAUAAwAAAAIAAMAAAAUAA0AAAAIAAMAAAAUAA4AAAAIAAMAAAAUAA8AAAAIAAMAAAAVAAgAAAAHAAUAAAAVAAkAAAAIAAMAAAAVAAoAAAAIAAMAAAAVAAsAAAAIAAMAAAAVAAwAAAAIAAMAAAAVAA0AAAAIAAMAAAAVAA4AAAAIAAMAAAAVAA8AAAAIAAMAAAAWAAgAAAAHAAUAAAAWAAkAAAAIAAMAAAAWAAoAAAAIAAMAAAAWAAsAAAAIAAMAAAAWAAwAAAAIAAMAAAAWAA0AAAAIAAMAAAAWAA4AAAAIAAMAAAAWAA8AAAAIAAMAAAAXAAgAAAAHAAUAAAAXAAkAAAAIAAMAAAAXAAoAAAAIAAMAAAAXAAsAAAAIAAMAAAAXAAwAAAAIAAMAAAAXAA0AAAAIAAMAAAAXAA4AAAAIAAMAAAAXAA8AAAAIAAMAAAAYAAgAAAAHAAUAAAAYAAkAAAAIAAMAAAAYAAoAAAAIAAMAAAAYAAsAAAAIAAMAAAAYAAwAAAAIAAMAAAAYAA0AAAAIAAMAAAAYAA4AAAAIAAMAAAAYAA8AAAAIAAMAAAAZAAgAAAAHAAUAAAAZAAkAAAAGAAMAAAAZAAoAAAAIAAQAAAAZAAsAAAAIAAQAAAAZAAwAAAAIAAQAAAAZAA0AAAAIAAQAAAAZAA4AAAAIAAQAAAAZAA8AAAAIAAQAAAAaAAgAAAAHAAUAAAAaAAkAAAAIAAMAAAAaAAoAAAAIAAMAAAAaAAsAAAAIAAMAAAAaAAwAAAAIAAMAAAAaAA0AAAAIAAMAAAAaAA4AAAAIAAMAAAAaAA8AAAAIAAMAAAAbAAgAAAAHAAUAAAAbAAkAAAAIAAMAAAAbAA4AAAAIAAMAAAAbAA8AAAAIAAMAAAAcAAgAAAAHAAUAAAAcAAkAAAAIAAMAAAAcAA4AAAAIAAMAAAAcAA8AAAAIAAMAAAAdAAgAAAAHAAUAAAAdAAkAAAAIAAMAAAAdAA4AAAAIAAMAAAAdAA8AAAAIAAMAAAAeAAgAAAAHAAUAAAAeAAkAAAAIAAMAAAAeAA4AAAAIAAMAAAAeAA8AAAAIAAMAAAAfAAgAAAAHAAUAAAAfAAkAAAAIAAMAAAAfAA4AAAAIAAMAAAAfAA8AAAAIAAMAAAAgAAgAAAAHAAUAAAAgAAkAAAAIAAMAAAAgAA4AAAAIAAMAAAAgAA8AAAAIAAMAAAAhAAgAAAAHAAUAAAAhAAkAAAAIAAMAAAAhAA4AAAAIAAMAAAAhAA8AAAAIAAMAAAAiAAgAAAAHAAUAAAAiAAkAAAAIAAMAAAAiAA4AAAAIAAMAAAAiAA8AAAAIAAMAAAAjAAgAAAAHAAUAAAAjAAkAAAAIAAMAAAAjAA4AAAAIAAMAAAAjAA8AAAAIAAMAAAAkAAgAAAAHAAUAAAAkAAkAAAAIAAMAAAAkAA4AAAAIAAMAAAAkAA8AAAAIAAMAAAAlAAgAAAAHAAUAAAAlAAkAAAAIAAMAAAAlAA4AAAAIAAMAAAAlAA8AAAAIAAMAAAAmAAgAAAAHAAUAAAAmAAkAAAAIAAMAAAAmAAoAAAAIAAMAAAAmAAsAAAAIAAMAAAAmAAwAAAAIAAMAAAAmAA0AAAAIAAMAAAAmAA4AAAAIAAMAAAAmAA8AAAAIAAMAAAAnAAgAAAAHAAUAAAAnAAkAAAAGAAMAAAAnAAoAAAAIAAQAAAAnAAsAAAAIAAQAAAAnAAwAAAAIAAQAAAAnAA0AAAAIAAQAAAAnAA4AAAAIAAQAAAAnAA8AAAAIAAQAAAAoAAgAAAAHAAUAAAAoAAkAAAAIAAMAAAAoAAoAAAAIAAMAAAAoAAsAAAAIAAMAAAAoAAwAAAAIAAMAAAAoAA0AAAAIAAMAAAAoAA4AAAAIAAMAAAAoAA8AAAAIAAMAAAApAAgAAAAHAAUAAAApAAkAAAAIAAMAAAApAAoAAAAIAAMAAAApAAsAAAAIAAMAAAApAAwAAAAIAAMAAAApAA0AAAAIAAMAAAApAA4AAAAIAAMAAAApAA8AAAAIAAMAAAAqAAgAAAAHAAUAAAAqAAkAAAAIAAMAAAAqAAoAAAAIAAMAAAAqAAsAAAAIAAMAAAAqAAwAAAAIAAMAAAAqAA0AAAAIAAMAAAAqAA4AAAAIAAMAAAAqAA8AAAAIAAMAAAArAAgAAAAHAAUAAAArAAkAAAAIAAMAAAArAAoAAAAIAAMAAAArAAsAAAAIAAMAAAArAAwAAAAIAAMAAAArAA0AAAAIAAMAAAArAA4AAAAIAAMAAAArAA8AAAAIAAMAAAAsAAgAAAAHAAUAAAAsAAkAAAAGAAMAAAAsAAoAAAAIAAQAAAAsAAsAAAAIAAQAAAAsAAwAAAAIAAQAAAAsAA0AAAAIAAQAAAAsAA4AAAAIAAQAAAAsAA8AAAAIAAQAAAAtAAgAAAAHAAUAAAAtAAkAAAAIAAMAAAAtAAoAAAAIAAMAAAAtAAsAAAAIAAMAAAAtAAwAAAAIAAMAAAAtAA0AAAAIAAMAAAAtAA4AAAAIAAMAAAAtAA8AAAAIAAMAAAAuAAgAAAAHAAUAAAAuAAkAAAAIAAMAAAAuAA4AAAAIAAMAAAAuAA8AAAAIAAMAAAAvAAgAAAAHAAUAAAAvAAkAAAAIAAMAAAAvAA4AAAAIAAMAAAAvAA8AAAAIAAMAAAAwAAgAAAAHAAUAAAAwAAkAAAAIAAMAAAAwAA4AAAAIAAMAAAAwAA8AAAAIAAMAAAAxAAgAAAAHAAUAAAAxAAkAAAAIAAMAAAAxAA4AAAAIAAMAAAAxAA8AAAAIAAMAAAAyAAgAAAAHAAUAAAAyAAkAAAAIAAMAAAAyAA4AAAAIAAMAAAAyAA8AAAAIAAMAAAAzAAgAAAAHAAUAAAAzAAkAAAAIAAMAAAAzAA4AAAAIAAMAAAAzAA8AAAAIAAMAAAA0AAgAAAAHAAUAAAA0AAkAAAAIAAMAAAA0AA4AAAAIAAMAAAA0AA8AAAAIAAMAAAA1AAgAAAAHAAUAAAA1AAkAAAAIAAMAAAA1AA4AAAAIAAMAAAA1AA8AAAAIAAMAAAA2AAgAAAAHAAUAAAA2AAkAAAAIAAMAAAA2AA4AAAAIAAMAAAA2AA8AAAAIAAMAAAA3AAgAAAAHAAUAAAA3AAkAAAAIAAMAAAA3AA4AAAAIAAMAAAA3AA8AAAAIAAMAAAA4AAgAAAAHAAUAAAA4AAkAAAAIAAMAAAA4AA4AAAAIAAMAAAA4AA8AAAAIAAMAAAA5AAgAAAAHAAUAAAA5AAkAAAAIAAMAAAA5AA4AAAAIAAMAAAA5AA8AAAAIAAMAAAA6AAgAAAAHAAUAAAA6AAkAAAAIAAMAAAA6AAoAAAAIAAMAAAA6AAsAAAAIAAMAAAA6AAwAAAAIAAMAAAA6AA0AAAAIAAMAAAA6AA4AAAAIAAMAAAA6AA8AAAAIAAMAAAA7AAgAAAAHAAUAAAA7AAkAAAAGAAMAAAA7AAoAAAAIAAQAAAA7AAsAAAAIAAQAAAA7AAwAAAAIAAQAAAA7AA0AAAAIAAQAAAA7AA4AAAAIAAQAAAA7AA8AAAAIAAQAAAA8AAgAAAAHAAUAAAA8AAkAAAAIAAMAAAA8AAoAAAAIAAMAAAA8AAsAAAAIAAMAAAA8AAwAAAAIAAMAAAA8AA0AAAAIAAMAAAA8AA4AAAAIAAMAAAA8AA8AAAAIAAMAAAA9AAgAAAAHAAUAAAA9AAkAAAAGAAMAAAA9AAoAAAAIAAQAAAA9AAsAAAAIAAQAAAA9AAwAAAAIAAQAAAA9AA0AAAAIAAQAAAA9AA4AAAAIAAQAAAA9AA8AAAAIAAQAAAA+AAgAAAAIAAMAAAA+AAkAAAAIAAMAAAA+AAoAAAAIAAMAAAA+AAsAAAAIAAMAAAA+AAwAAAAIAAMAAAA+AA0AAAAIAAMAAAA+AA4AAAAIAAMAAAA+AA8AAAAIAAMAAAA/AAgAAAAIAAMAAAA/AAkAAAAIAAMAAAA/AAoAAAAIAAMAAAA/AAsAAAAIAAMAAAA/AAwAAAAIAAMAAAA/AA0AAAAIAAMAAAA/AA4AAAAIAAMAAAA/AA8AAAAIAAMAAAA=")
++tile_set = ExtResource("3_kxa03")
++
++[node name="GroundTileMap" type="TileMapLayer" parent="Environment" unique_id=1517207590]
++z_index = -5
++texture_filter = 1
++tile_map_data = PackedByteArray("AAAAABAAAAAAAAAAAAAAABEAAAAAAAEAAAAAABIAAAAAAAIAAAAAABMAAAAAAAMAAAAAAAcAAAABAAMAAAABABAAAAACAAAAAAABABEAAAACAAEAAAABABIAAAACAAIAAAABABMAAAACAAMAAAABAAcAAAACAAMAAAACABAAAAABAAAAAAACABEAAAABAAEAAAACABIAAAABAAIAAAACABMAAAABAAMAAAACAAcAAAABAAMAAAADABAAAAACAAAAAAADABEAAAACAAEAAAADABIAAAACAAIAAAADABMAAAACAAMAAAADAAcAAAACAAMAAAAEABAAAAABAAAAAAAEABEAAAABAAEAAAAEABIAAAABAAIAAAAEABMAAAABAAMAAAAEAAcAAAABAAMAAAAFABAAAAACAAAAAAAFABEAAAACAAEAAAAFABIAAAACAAIAAAAFABMAAAACAAMAAAAFAAcAAAACAAMAAAAGABAAAAABAAAAAAAGABEAAAABAAEAAAAGABIAAAABAAIAAAAGABMAAAABAAMAAAAGAAcAAAABAAMAAAAHABAAAAACAAAAAAAHABEAAAACAAEAAAAHABIAAAACAAIAAAAHABMAAAACAAMAAAAHAAcAAAACAAMAAAAIABAAAAABAAAAAAAIABEAAAABAAEAAAAIABIAAAABAAIAAAAIABMAAAABAAMAAAAIAAcAAAABAAMAAAAJABAAAAACAAAAAAAJABEAAAACAAEAAAAJABIAAAACAAIAAAAJABMAAAACAAMAAAAJAAcAAAACAAMAAAAKABAAAAABAAAAAAAKABEAAAABAAEAAAAKABIAAAABAAIAAAAKABMAAAABAAMAAAAKAAcAAAABAAMAAAALABAAAAACAAAAAAALABEAAAACAAEAAAALABIAAAACAAIAAAALABMAAAACAAMAAAALAAcAAAACAAMAAAAMABAAAAABAAAAAAAMABEAAAABAAEAAAAMABIAAAABAAIAAAAMABMAAAABAAMAAAAMAAcAAAABAAMAAAANABAAAAACAAAAAAANABEAAAACAAEAAAANABIAAAACAAIAAAANABMAAAACAAMAAAANAAcAAAACAAMAAAAOABAAAAABAAAAAAAOABEAAAABAAEAAAAOABIAAAABAAIAAAAOABMAAAABAAMAAAAOAAcAAAABAAMAAAAPABAAAAACAAAAAAAPABEAAAACAAEAAAAPABIAAAACAAIAAAAPABMAAAACAAMAAAAPAAcAAAACAAMAAAAQABAAAAABAAAAAAAQABEAAAABAAEAAAAQABIAAAABAAIAAAAQABMAAAABAAMAAAAQAAcAAAABAAMAAAARABAAAAACAAAAAAARABEAAAACAAEAAAARABIAAAACAAIAAAARABMAAAACAAMAAAARAAcAAAACAAMAAAASABAAAAABAAAAAAASABEAAAABAAEAAAASABIAAAABAAIAAAASABMAAAABAAMAAAASAAcAAAABAAMAAAATABAAAAACAAAAAAATABEAAAACAAEAAAATABIAAAACAAIAAAATABMAAAACAAMAAAATAAcAAAACAAMAAAAUABAAAAABAAAAAAAUABEAAAABAAEAAAAUABIAAAABAAIAAAAUABMAAAABAAMAAAAUAAcAAAABAAMAAAAVABAAAAACAAAAAAAVABEAAAACAAEAAAAVABIAAAACAAIAAAAVABMAAAACAAMAAAAVAAcAAAACAAMAAAAWABAAAAABAAAAAAAWABEAAAABAAEAAAAWABIAAAABAAIAAAAWABMAAAABAAMAAAAWAAcAAAABAAMAAAAXABAAAAACAAAAAAAXABEAAAACAAEAAAAXABIAAAACAAIAAAAXABMAAAACAAMAAAAXAAcAAAACAAMAAAAYABAAAAABAAAAAAAYABEAAAABAAEAAAAYABIAAAABAAIAAAAYABMAAAABAAMAAAAYAAcAAAABAAMAAAAZABAAAAACAAAAAAAZABEAAAACAAEAAAAZABIAAAACAAIAAAAZABMAAAACAAMAAAAZAAcAAAACAAMAAAAaABAAAAABAAAAAAAaABEAAAABAAEAAAAaABIAAAABAAIAAAAaABMAAAABAAMAAAAaAAcAAAABAAMAAAAbABAAAAACAAAAAAAbABEAAAACAAEAAAAbABIAAAACAAIAAAAbABMAAAACAAMAAAAbAAcAAAACAAMAAAAcABAAAAABAAAAAAAcABEAAAABAAEAAAAcABIAAAABAAIAAAAcABMAAAABAAMAAAAcAAcAAAABAAMAAAAdABAAAAACAAAAAAAdABEAAAACAAEAAAAdABIAAAACAAIAAAAdABMAAAACAAMAAAAdAAcAAAACAAMAAAAeABAAAAABAAAAAAAeABEAAAABAAEAAAAeABIAAAABAAIAAAAeABMAAAABAAMAAAAeAAcAAAABAAMAAAAfABAAAAACAAAAAAAfABEAAAACAAEAAAAfABIAAAACAAIAAAAfABMAAAACAAMAAAAfAAcAAAACAAMAAAAgABAAAAABAAAAAAAgABEAAAABAAEAAAAgABIAAAABAAIAAAAgABMAAAABAAMAAAAgAAcAAAABAAMAAAAhABAAAAACAAAAAAAhABEAAAACAAEAAAAhABIAAAACAAIAAAAhABMAAAACAAMAAAAhAAcAAAACAAMAAAAiABAAAAABAAAAAAAiABEAAAABAAEAAAAiABIAAAABAAIAAAAiABMAAAABAAMAAAAiAAcAAAABAAMAAAAjABAAAAACAAAAAAAjABEAAAACAAEAAAAjABIAAAACAAIAAAAjABMAAAACAAMAAAAjAAcAAAACAAMAAAAkABAAAAABAAAAAAAkABEAAAABAAEAAAAkABIAAAABAAIAAAAkABMAAAABAAMAAAAkAAcAAAABAAMAAAAlABAAAAACAAAAAAAlABEAAAACAAEAAAAlABIAAAACAAIAAAAlABMAAAACAAMAAAAlAAcAAAACAAMAAAAmABAAAAABAAAAAAAmABEAAAABAAEAAAAmABIAAAABAAIAAAAmABMAAAABAAMAAAAmAAcAAAABAAMAAAAnABAAAAACAAAAAAAnABEAAAACAAEAAAAnABIAAAACAAIAAAAnABMAAAACAAMAAAAnAAcAAAACAAMAAAAoABAAAAABAAAAAAAoABEAAAABAAEAAAAoABIAAAABAAIAAAAoABMAAAABAAMAAAAoAAcAAAABAAMAAAApABAAAAACAAAAAAApABEAAAACAAEAAAApABIAAAACAAIAAAApABMAAAACAAMAAAApAAcAAAACAAMAAAAqABAAAAABAAAAAAAqABEAAAABAAEAAAAqABIAAAABAAIAAAAqABMAAAABAAMAAAAqAAcAAAABAAMAAAArABAAAAACAAAAAAArABEAAAACAAEAAAArABIAAAACAAIAAAArABMAAAACAAMAAAArAAcAAAACAAMAAAAsABAAAAABAAAAAAAsABEAAAABAAEAAAAsABIAAAABAAIAAAAsABMAAAABAAMAAAAsAAcAAAABAAMAAAAtABAAAAACAAAAAAAtABEAAAACAAEAAAAtABIAAAACAAIAAAAtABMAAAACAAMAAAAtAAcAAAACAAMAAAAuABAAAAABAAAAAAAuABEAAAABAAEAAAAuABIAAAABAAIAAAAuABMAAAABAAMAAAAuAAcAAAABAAMAAAAvABAAAAACAAAAAAAvABEAAAACAAEAAAAvABIAAAACAAIAAAAvABMAAAACAAMAAAAvAAcAAAACAAMAAAAwABAAAAABAAAAAAAwABEAAAABAAEAAAAwABIAAAABAAIAAAAwABMAAAABAAMAAAAwAAcAAAABAAMAAAAxABAAAAACAAAAAAAxABEAAAACAAEAAAAxABIAAAACAAIAAAAxABMAAAACAAMAAAAxAAcAAAACAAMAAAAyABAAAAABAAAAAAAyABEAAAABAAEAAAAyABIAAAABAAIAAAAyABMAAAABAAMAAAAyAAcAAAABAAMAAAAzABAAAAACAAAAAAAzABEAAAACAAEAAAAzABIAAAACAAIAAAAzABMAAAACAAMAAAAzAAcAAAACAAMAAAA0ABAAAAABAAAAAAA0ABEAAAABAAEAAAA0ABIAAAABAAIAAAA0ABMAAAABAAMAAAA0AAcAAAABAAMAAAA1ABAAAAACAAAAAAA1ABEAAAACAAEAAAA1ABIAAAACAAIAAAA1ABMAAAACAAMAAAA1AAcAAAACAAMAAAA2ABAAAAABAAAAAAA2ABEAAAABAAEAAAA2ABIAAAABAAIAAAA2ABMAAAABAAMAAAA2AAcAAAABAAMAAAA3ABAAAAACAAAAAAA3ABEAAAACAAEAAAA3ABIAAAACAAIAAAA3ABMAAAACAAMAAAA3AAcAAAACAAMAAAA4ABAAAAABAAAAAAA4ABEAAAABAAEAAAA4ABIAAAABAAIAAAA4ABMAAAABAAMAAAA4AAcAAAABAAMAAAA5ABAAAAACAAAAAAA5ABEAAAACAAEAAAA5ABIAAAACAAIAAAA5ABMAAAACAAMAAAA5AAcAAAACAAMAAAA6ABAAAAABAAAAAAA6ABEAAAABAAEAAAA6ABIAAAABAAIAAAA6ABMAAAABAAMAAAA6AAcAAAABAAMAAAA7ABAAAAACAAAAAAA7ABEAAAACAAEAAAA7ABIAAAACAAIAAAA7ABMAAAACAAMAAAA7AAcAAAACAAMAAAA8ABAAAAABAAAAAAA8ABEAAAABAAEAAAA8ABIAAAABAAIAAAA8ABMAAAABAAMAAAA8AAcAAAABAAMAAAA9ABAAAAACAAAAAAA9ABEAAAACAAEAAAA9ABIAAAACAAIAAAA9ABMAAAACAAMAAAA9AAcAAAACAAMAAAA+ABAAAAABAAAAAAA+ABEAAAABAAEAAAA+ABIAAAABAAIAAAA+ABMAAAABAAMAAAA+AAcAAAABAAMAAAA/ABAAAAADAAAAAAA/ABEAAAADAAEAAAA/ABIAAAADAAIAAAA/ABMAAAADAAMAAAA/AAcAAAACAAMAAAAAAAgAAAAAAAEAAAA/AAgAAAADAAEAAAAAAAkAAAAAAAEAAAA/AAkAAAADAAEAAAAAAAoAAAAAAAEAAAA/AAoAAAADAAEAAAAAAAsAAAAAAAEAAAA/AAsAAAADAAEAAAAAAAwAAAAAAAEAAAA/AAwAAAADAAEAAAAAAA0AAAAAAAEAAAA/AA0AAAADAAEAAAAAAA4AAAAAAAEAAAA/AA4AAAADAAEAAAAAAA8AAAAAAAEAAAA/AA8AAAADAAEAAAAUAA8AAQAAAAAAAAA=")
++tile_set = ExtResource("4_yha8t")
++
++[node name="DecorTileMap" type="TileMapLayer" parent="Environment" unique_id=1914268433]
++z_index = -15
++texture_filter = 1
++tile_map_data = PackedByteArray("AAA2AA8AAAABAAAAAAA3AA8AAAAAAAAAAAAXAA8AAAAAAAAAAAAaAA8AAAABAAAAAAAiAA8AAAABAAAAAAApAA8AAAAAAAAAAAAuAA8AAAABAAAAAAAxAA8AAAAAAAAAAAA0AA8AAAABAAAAAAA5AA8AAAAAAAAAAAA=")
++tile_set = ExtResource("5_unojk")
++
++[node name="ForegroundTileMap" type="TileMapLayer" parent="Environment" unique_id=1054362393]
++z_index = 2
++texture_filter = 1
++tile_map_data = PackedByteArray("AAADABIAAAAGAAMAAAAoABIAAAAGAAMAAAA8ABIAAAAGAAMAAAA=")
++tile_set = ExtResource("3_kxa03")
++
++[node name="Props" type="Node2D" parent="." unique_id=674545898]
++z_index = -1
++
++[node name="Desk" type="Area2D" parent="Props" unique_id=1209720091]
++position = Vector2(160, 488)
++collision_layer = 0
++script = ExtResource("6_6gmma")
++interaction_id = "desk"
++prompt = "Review the research notes"
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Desk" unique_id=773687550]
++shape = SubResource("RectangleShape2D_jy7f1")
++
++[node name="Visual" type="Sprite2D" parent="Props/Desk" unique_id=1653275081]
++texture_filter = 1
++position = Vector2(0, -8)
++scale = Vector2(2, 2)
++texture = ExtResource("7_s4xxd")
++
++[node name="Computer" type="Area2D" parent="Props" unique_id=1044481320]
++position = Vector2(416, 488)
++collision_layer = 0
++script = ExtResource("6_6gmma")
++interaction_id = "computer"
++prompt = "Read the medical research log"
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Computer" unique_id=1826137082]
++shape = SubResource("RectangleShape2D_kcdnu")
++
++[node name="Visual" type="Sprite2D" parent="Props/Computer" unique_id=1289320379]
++texture_filter = 1
++position = Vector2(0, -8)
++scale = Vector2(2, 2)
++texture = ExtResource("8_lvvxp")
++
++[node name="Workbench" type="Area2D" parent="Props" unique_id=370239795]
++position = Vector2(1056, 488)
++collision_layer = 0
++script = ExtResource("6_6gmma")
++interaction_id = "workbench"
++prompt = "Inspect the unfinished actuator"
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/Workbench" unique_id=2044218525]
++shape = SubResource("RectangleShape2D_h66qb")
++
++[node name="Visual" type="Sprite2D" parent="Props/Workbench" unique_id=580436772]
++texture_filter = 1
++position = Vector2(0, -8)
++scale = Vector2(2, 2)
++texture = ExtResource("8_lvvxp")
++
++[node name="ProsthesisBlueprint" type="Area2D" parent="Props" unique_id=791041322]
++position = Vector2(1168, 488)
++collision_layer = 0
++script = ExtResource("6_6gmma")
++interaction_id = "blueprint"
++prompt = "Study the prosthesis blueprint"
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/ProsthesisBlueprint" unique_id=2141280974]
++shape = SubResource("RectangleShape2D_ilra7")
++
++[node name="Visual" type="Sprite2D" parent="Props/ProsthesisBlueprint" unique_id=1352969898]
++texture_filter = 1
++position = Vector2(0, -8)
++texture = ExtResource("9_loxnk")
++
++[node name="Chair" type="Sprite2D" parent="Props" unique_id=1690822619]
++texture_filter = 1
++position = Vector2(216, 496)
++texture = ExtResource("10_fctmb")
++
++[node name="Documents" type="Sprite2D" parent="Props" unique_id=831588232]
++texture_filter = 1
++position = Vector2(144, 493)
++texture = ExtResource("11_ui8wh")
++
++[node name="Equipment1440" type="Sprite2D" parent="Props" unique_id=112164049]
++texture_filter = 1
++position = Vector2(1440, 480)
++scale = Vector2(2, 2)
++texture = ExtResource("12_pkrt1")
++
++[node name="Equipment1568" type="Sprite2D" parent="Props" unique_id=548708052]
++texture_filter = 1
++position = Vector2(1568, 480)
++scale = Vector2(2, 2)
++texture = ExtResource("12_pkrt1")
++
++[node name="Equipment1696" type="Sprite2D" parent="Props" unique_id=1002479518]
++texture_filter = 1
++position = Vector2(1696, 480)
++scale = Vector2(2, 2)
++texture = ExtResource("12_pkrt1")
++
++[node name="SpecimenCabinet" type="Sprite2D" parent="Props" unique_id=1795763642]
++texture_filter = 1
++position = Vector2(1510, 480)
++scale = Vector2(2, 2)
++texture = ExtResource("13_hvepx")
++
++[node name="DiagnosticMonitor" type="AnimatedSprite2D" parent="Props" unique_id=920359127]
++modulate = Color(0.65, 0.8, 0.85, 1)
++position = Vector2(1632, 496)
++sprite_frames = ExtResource("14_gtfyh")
++animation = &"idle"
++autoplay = "idle"
++
++[node name="PersonalSign" type="Label" parent="Props" unique_id=1402652839]
++offset_left = 72.0
++offset_top = 366.0
++offset_right = 72.0
++offset_bottom = 366.0
++theme_override_colors/font_color = Color(0.627451, 0.7294118, 0.76862746, 1)
++theme_override_font_sizes/font_size = 10
++text = "PERSONAL RESEARCH / DR. MORGAN"
++
++[node name="DeskSign" type="Label" parent="Props" unique_id=917127227]
++offset_left = 72.0
++offset_top = 350.0
++offset_right = 72.0
++offset_bottom = 350.0
++theme_override_colors/font_color = Color(0.627451, 0.7294118, 0.76862746, 1)
++theme_override_font_sizes/font_size = 12
++text = "01 / PRIVATE OFFICE"
++
++[node name="ResearchSign" type="Label" parent="Props" unique_id=1511967600]
++offset_left = 960.0
++offset_top = 350.0
++offset_right = 960.0
++offset_bottom = 350.0
++theme_override_colors/font_color = Color(0.627451, 0.7294118, 0.76862746, 1)
++theme_override_font_sizes/font_size = 12
++text = "02 / PROSTHETICS RESEARCH"
++
++[node name="TechnicalSign" type="Label" parent="Props" unique_id=1430547815]
++offset_left = 1408.0
++offset_top = 350.0
++offset_right = 1408.0
++offset_bottom = 350.0
++theme_override_colors/font_color = Color(0.627451, 0.7294118, 0.76862746, 1)
++theme_override_font_sizes/font_size = 12
++text = "03 / DIAGNOSTICS"
++
++[node name="BlueprintSign" type="Label" parent="Props" unique_id=895872420]
++offset_left = 1104.0
++offset_top = 440.0
++offset_right = 1104.0
++offset_bottom = 440.0
++theme_override_colors/font_color = Color(0.627451, 0.7294118, 0.76862746, 1)
++theme_override_font_sizes/font_size = 8
++text = "LOWER LIMB / PROTOTYPE 01"
++
++[node name="Wayfinding" type="Label" parent="Props" unique_id=660370435]
++offset_left = 704.0
++offset_top = 436.0
++offset_right = 704.0
++offset_bottom = 436.0
++theme_override_colors/font_color = Color(0.627451, 0.7294118, 0.76862746, 1)
++theme_override_font_sizes/font_size = 10
++text = "RESEARCH >"
++
++[node name="Lighting" type="Node2D" parent="." unique_id=489977686]
++
++[node name="Lamp144" type="Sprite2D" parent="Lighting" unique_id=431836493]
++position = Vector2(144, 300)
++texture = SubResource("AtlasTexture_64mk5")
++
++[node name="TaskLight144" type="PointLight2D" parent="Lighting" unique_id=1258336142]
++position = Vector2(144, 344)
++energy = 0.4
++texture = SubResource("GradientTexture2D_bwssy")
++texture_scale = 2.0
++
++[node name="Lamp416" type="Sprite2D" parent="Lighting" unique_id=1415141071]
++position = Vector2(416, 300)
++texture = SubResource("AtlasTexture_riyou")
++
++[node name="TaskLight416" type="PointLight2D" parent="Lighting" unique_id=597302549]
++position = Vector2(416, 344)
++energy = 0.4
++texture = SubResource("GradientTexture2D_n1j0p")
++texture_scale = 2.0
++
++[node name="Lamp736" type="Sprite2D" parent="Lighting" unique_id=587299333]
++position = Vector2(736, 300)
++texture = SubResource("AtlasTexture_kampy")
++
++[node name="TaskLight736" type="PointLight2D" parent="Lighting" unique_id=676816466]
++position = Vector2(736, 344)
++energy = 0.4
++texture = SubResource("GradientTexture2D_4had1")
++texture_scale = 2.0
++
++[node name="Lamp1056" type="Sprite2D" parent="Lighting" unique_id=1655807094]
++position = Vector2(1056, 300)
++texture = SubResource("AtlasTexture_u6ksx")
++
++[node name="TaskLight1056" type="PointLight2D" parent="Lighting" unique_id=1316945627]
++position = Vector2(1056, 344)
++energy = 0.4
++texture = SubResource("GradientTexture2D_t7lyw")
++texture_scale = 2.0
++
++[node name="Lamp1392" type="Sprite2D" parent="Lighting" unique_id=262780084]
++position = Vector2(1392, 300)
++texture = SubResource("AtlasTexture_fwxxg")
++
++[node name="TaskLight1392" type="PointLight2D" parent="Lighting" unique_id=1909793187]
++position = Vector2(1392, 344)
++energy = 0.4
++texture = SubResource("GradientTexture2D_iet6f")
++texture_scale = 2.0
++
++[node name="Lamp1712" type="Sprite2D" parent="Lighting" unique_id=543547424]
++position = Vector2(1712, 300)
++texture = SubResource("AtlasTexture_esk4p")
++
++[node name="TaskLight1712" type="PointLight2D" parent="Lighting" unique_id=1866237820]
++position = Vector2(1712, 344)
++energy = 0.4
++texture = SubResource("GradientTexture2D_h8ybp")
++texture_scale = 2.0
++
++[node name="Lamp1936" type="Sprite2D" parent="Lighting" unique_id=1752062129]
++position = Vector2(1936, 300)
++texture = SubResource("AtlasTexture_amvm5")
++
++[node name="TaskLight1936" type="PointLight2D" parent="Lighting" unique_id=1226966199]
++position = Vector2(1936, 344)
++energy = 0.4
++texture = SubResource("GradientTexture2D_5f3rn")
++texture_scale = 2.0
++
++[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1814416179]
++position = Vector2(256, 504)
++
++[node name="Player" type="CharacterBody2D" parent="." unique_id=81142486 groups=["main_player"] instance=ExtResource("16_wfbed")]
++position = Vector2(256, 504)
++collision_mask = 768
++floor_snap_length = 4.0
++script = ExtResource("17_agplp")
++fall_limit_y = 768
++story_limited = true
++
++[node name="TutorialController" type="Node" parent="." unique_id=1657430770]
++script = ExtResource("18_0kijk")
++
++[node name="TutorialTriggers" type="Node2D" parent="." unique_id=198580358]
++
++[node name="AfterObstacle" type="Area2D" parent="TutorialTriggers" unique_id=202195247]
++position = Vector2(708, 472)
++collision_layer = 0
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTriggers/AfterObstacle" unique_id=378711303]
++shape = SubResource("RectangleShape2D_yr1ci")
++
++[node name="ExitDoor" type="Area2D" parent="." unique_id=1568352941]
++position = Vector2(1944, 484)
++collision_layer = 0
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=680193278]
++shape = SubResource("RectangleShape2D_g7bth")
++
++[node name="Visual" type="Sprite2D" parent="ExitDoor" unique_id=94489027]
++modulate = Color(0.5647059, 0.6117647, 0.6745098, 1)
++texture_filter = 1
++position = Vector2(0, -12)
++scale = Vector2(2, 2)
++texture = ExtResource("19_xqrdy")
++
++[node name="Status" type="Label" parent="ExitDoor" unique_id=2136026972]
++offset_left = -36.0
++offset_top = -62.0
++offset_right = -36.0
++offset_bottom = -62.0
++theme_override_colors/font_color = Color(0.627451, 0.7294118, 0.76862746, 1)
++theme_override_font_sizes/font_size = 9
++text = "ACCESS LOCKED"
++
++[node name="TutorialUI" type="CanvasLayer" parent="." unique_id=507169892]
++script = ExtResource("20_yc7cf")
+--- a/scenes/levels/world_1/lab_level.gd
++++ b/scenes/levels/world_1/lab_level.gd
+@@ -1,176 +1,170 @@
+ extends Node2D
+-
+ class_name LabLevel
+-
+-# Експортовані ресурси (налаштовуються у scenaх)
+-@export var player_scene: PackedScene
+-@export var exit_scene: PackedScene
+-@export var coin_scene: PackedScene
+-@export var tile_texture: Texture2D
+-
+-# Навчальні кроки
+-const STEP_MOVE := 0
+-const STEP_RUN := 1
+-const STEP_JUMP := 2
+-const STEP_ATTACK := 3
+-const STEP_COLLECT := 4
+-const STEP_DONE := 5
+-
+-# Шар зіткнень "ground" (1 << 8 = 256) — саме цей шар бачить гравець (collision_mask = 768).
+-const GROUND_LAYER := 256
+-const TILE_SIZE := 32
+-
+-var tutorial_step: int = STEP_MOVE
+-var tutorial_label: Label = null
+-var tutorial_canvas: CanvasLayer = null
+-var player: PlatformerHeroController = null
+-var exit_node: AreaExit = null
+-var was_on_floor: bool = false
+-
+-# Верхня поверхня основної підлоги
+-var ground_y: float = 256.0
++## Personal office before the prosthesis. No destination is invented for chapter two.
++@export_file("*.tscn") var next_scene_path := ""
++@export var next_spawn_id := ""
++@onready var player: PlatformerHeroController = $Player
++@onready var tutorial: Node = $TutorialController
++@onready var tutorial_ui: CanvasLayer = $TutorialUI
++@onready var door: Area2D = $ExitDoor
++@onready var background: Parallax2D = $BackgroundParallax
++var ground_y := 512.0
++var intro_active := true
++var intro_tween: Tween
++var exit_started := false
++var entry_failed := false
++var interaction_targets: Array[Area2D] = []
++var selected_target: Area2D
++var line_timer := 0.0
+ 
+ func _ready() -> void:
+-	Global.energy_cells_changed.connect(_on_energy_cells_changed)
+-	_build_level()
+-	_build_tutorial_ui()
+-	_show_tutorial(STEP_MOVE)
++	if get_tree().current_scene.has_node("UILayer/HUD"):
++		get_tree().current_scene.get_node("UILayer/HUD").configure_for_level(false, [])
++	tutorial_ui.bind_tutorial(tutorial)
++	player.story_motion.connect(tutorial.observe_motion)
++	$TutorialTriggers/AfterObstacle.body_entered.connect(func(body: Node2D):
++		if body == player: tutorial.crossed_obstacle())
++	for child in $Props.get_children():
++		if child is Area2D:
++			interaction_targets.append(child)
++			child.used.connect(_interact)
++	door.body_entered.connect(_entered_door)
++	door.body_exited.connect(func(body: Node2D):
++		if body == player and entry_failed: exit_started = false)
++	tutorial.exit_unlocked.connect(_unlock_door)
++	tutorial.task_completed.connect(_task_finished)
++	_fit_background()
++	get_viewport().size_changed.connect(_fit_background)
++	player.cinematic_locked = true
++	var camera: Camera2D = player.get_node("Camera2D")
++	camera.zoom = Vector2(2, 2)
++	camera.offset = Vector2.ZERO
++	camera.limit_left = 0
++	camera.limit_right = 2048
++	camera.limit_top = 240
++	camera.limit_bottom = 564
++	camera.drag_vertical_enabled = false
++	camera.drag_top_margin = 0.8
++	camera.drag_bottom_margin = 0.8
++	camera.position_smoothing_enabled = true
++	camera.position_smoothing_speed = 7
++	camera.position = Vector2(120, -102)
++	_fit_background()
++	intro_tween = create_tween().set_parallel(true)
++	intro_tween.tween_property(tutorial_ui.fade, "modulate:a", 0.0, 1.3)
++	intro_tween.tween_property(camera, "position", Vector2(56, -102), 3.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
++	intro_tween.chain().tween_callback(finish_intro)
++	tutorial_ui.say("PERSONAL LABORATORY  /  02:14 AM", 2.2)
++	_animate_monitors()
+ 
+-func _build_level() -> void:
+-	# Платформи (x, верх y, ширина, висота)
+-	var platforms: Array[Array] = [
+-		[0, ground_y, 256, 96],        # стартова
+-		[288, ground_y - 32, 128, 128], # східець (стрибок)
+-		[448, ground_y, 192, 96],       # середня
+-		[672, ground_y - 32, 128, 128], # східець (стрибок)
+-		[832, ground_y, 256, 96],       # фінальна з виходом
+-	]
+-	for p in platforms:
+-		_add_platform(p[0], p[1], p[2], p[3])
++func _fit_background() -> void:
++	var camera: Camera2D = player.get_node("Camera2D")
++	var view := get_viewport_rect().size / camera.zoom
++	var travel := Vector2(maxf(2048 - view.x, 0), 0)
++	var needed := view + travel * background.scroll_scale + Vector2(160, 160)
++	var sprite: Sprite2D = background.get_node("BackgroundSprite")
++	var texture_size := sprite.texture.get_size()
++	var factor := maxf(needed.x / texture_size.x, needed.y / texture_size.y)
++	sprite.scale = Vector2.ONE * factor
++	# Center the non-repeating image over the complete camera sweep.
++	sprite.position = view * (Vector2.ONE - background.scroll_scale * 0.5) + Vector2(travel.x * 0.5, 240) * background.scroll_scale
+ 
+-	# Гравець
+-	if player_scene:
+-		player = player_scene.instantiate() as PlatformerHeroController
+-		player.position = Vector2(48, ground_y - 64)
+-		player.fall_limit_y = ground_y + 320.0
+-		add_child(player)
++func finish_intro() -> void:
++	if not intro_active: return
++	intro_active = false
++	if intro_tween and intro_tween.is_running(): intro_tween.kill()
++	player.get_node("Camera2D").position = Vector2(56, -102)
++	player.cinematic_locked = false
++	player.jump_buffer = 0
++	tutorial_ui.fade.modulate.a = 0
++	var tween := create_tween()
++	tween.tween_property(tutorial_ui.panel, "modulate:a", 1.0, 1.0)
++	tutorial_ui.say("That pain again... The usual treatments no longer help.", 4.0)
+ 
+-	# Вихід (портал)
+-	if exit_scene:
+-		exit_node = exit_scene.instantiate() as AreaExit
+-		exit_node.position = Vector2(960, ground_y - 16)
+-		add_child(exit_node)
+-
+-	# Монеты (4 шт, як REQUIRED_ENERGY_CELLS)
+-	if coin_scene:
+-		var coin_positions: Array[Vector2] = [
+-			Vector2(128, ground_y - 40),
+-			Vector2(352, ground_y - 72),
+-			Vector2(544, ground_y - 40),
+-			Vector2(736, ground_y - 72),
+-		]
+-		for pos in coin_positions:
+-			var coin = coin_scene.instantiate()
+-			coin.position = pos
+-			coin.visible = true
+-			add_child(coin)
+-
+-func _add_platform(x: float, y: float, w: float, h: float) -> void:
+-	var body = StaticBody2D.new()
+-	body.name = "Platform"
+-	body.position = Vector2(x, y)
+-	# Гравець має collision_mask = 768 (ground + one_way_ground); платформи кладемо на "ground".
+-	body.collision_layer = GROUND_LAYER
+-	body.collision_mask = 0
+-
+-	var collision = CollisionShape2D.new()
+-	var shape = RectangleShape2D.new()
+-	shape.size = Vector2(w, h)
+-	collision.shape = shape
+-	collision.position = Vector2(w * 0.5, h * 0.5)
+-	body.add_child(collision)
+-
+-	# Візуал: заповнюємо платформу тайлами 32×32.
+-	var cols := int(ceil(w / TILE_SIZE))
+-	var rows := int(ceil(h / TILE_SIZE))
+-	for col in cols:
+-		for row in rows:
+-			var sprite = Sprite2D.new()
+-			sprite.texture = tile_texture
+-			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+-			sprite.position = Vector2(col * TILE_SIZE + TILE_SIZE * 0.5, row * TILE_SIZE + TILE_SIZE * 0.5)
+-			body.add_child(sprite)
+-
+-	add_child(body)
+-
+-func _build_tutorial_ui() -> void:
+-	tutorial_canvas = CanvasLayer.new()
+-	tutorial_canvas.name = "TutorialCanvas"
+-	add_child(tutorial_canvas)
+-
+-	var container = Control.new()
+-	container.anchors_preset = Control.PRESET_TOP_LEFT
+-	container.offset_left = 20
+-	container.offset_top = 156
+-	container.custom_minimum_size = Vector2(420, 80)
+-	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-	tutorial_canvas.add_child(container)
+-
+-	var label = Label.new()
+-	label.name = "TutorialLabel"
+-	label.text = ""
+-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-	label.add_theme_font_size_override("font_size", 24)
+-	container.add_child(label)
+-
+-	tutorial_label = label
+-
+-func _show_tutorial(step: int) -> void:
+-	tutorial_step = step
+-	match step:
+-		STEP_MOVE:
+-			tutorial_label.text = "Move with A / D"
+-		STEP_RUN:
+-			tutorial_label.text = "Hold Shift to run"
+-		STEP_JUMP:
+-			tutorial_label.text = "Press Space to jump"
+-		STEP_ATTACK:
+-			tutorial_label.text = "Left-click to punch"
+-		STEP_COLLECT:
+-			tutorial_label.text = "All cells collected! Enter the exit." if Global.energy_cells >= Global.REQUIRED_ENERGY_CELLS else "Collect energy cells and enter the exit"
+-		STEP_DONE:
+-			tutorial_label.text = "Tutorial complete!"
+-
+-func _complete_step() -> void:
+-	var next_step = tutorial_step + 1
+-	if next_step <= STEP_COLLECT:
+-		_show_tutorial(next_step)
+-	else:
+-		_show_tutorial(STEP_DONE)
++func _unhandled_input(event: InputEvent) -> void:
++	if event.is_echo(): return
++	if intro_active and (event.is_action_pressed("ui_accept") or event.is_action_pressed("jump")):
++		get_viewport().set_input_as_handled()
++		finish_intro()
++	elif not intro_active and event.is_action_pressed("interact"):
++		if selected_target and selected_target.activate():
++			get_viewport().set_input_as_handled()
++		elif door.overlaps_body(player) and tutorial.can_exit():
++			exit_started = false
++			_entered_door(player)
+ 
+ func _process(_delta: float) -> void:
+-	if not is_instance_valid(player):
++	selected_target = null
++	var closest := INF
++	for target in interaction_targets:
++		if target.nearby_player == player:
++			var distance := player.global_position.distance_squared_to(target.global_position)
++			if distance < closest:
++				closest = distance
++				selected_target = target
++	if intro_active: tutorial_ui.prompt.text = "ENTER / SPACE  Skip introduction"
++	elif selected_target:
++		tutorial_ui.prompt.text = "[ %s ]  %s" % [tutorial_ui.key("interact"), selected_target.prompt]
++	elif door.overlaps_body(player):
++		if not tutorial.can_exit():
++			tutorial_ui.prompt.text = "Finish your preparations before leaving."
++		elif entry_failed:
++			tutorial_ui.prompt.text = "Save failed  /  [%s] Retry" % tutorial_ui.key("interact")
++		else:
++			tutorial_ui.prompt.text = "Exit ready" if not exit_started else "Progress saved / next room unavailable"
++	else: tutorial_ui.prompt.text = ""
++
++func _interact(id: String) -> void:
++	player.interaction_hold = 0.5
++	tutorial.interacted(id)
++	match id:
++		"desk": tutorial_ui.say("Thirty-six, and every step hurts. I need another approach.")
++		"computer": tutorial_ui.say("Research log: conventional treatment has reached its limits.")
++		"blueprint":
++			tutorial_ui.say("If medicine cannot solve this, I will. Start with a prototype.", 5)
++			$Props/ProsthesisBlueprint/Visual.modulate = Color("afece3")
++		"workbench": tutorial_ui.say("A lightweight joint, a small actuator... Not a working leg. Not yet.")
++
++func _task_finished(id: String) -> void:
++	if id == "obstacle": tutorial_ui.say("Even a small step takes effort. The design has to change that.")
++
++func _unlock_door() -> void:
++	$ExitDoor/Visual.modulate = Color("8ee4c7")
++	$ExitDoor/Status.text = "ACCESS GRANTED"
++	$ExitDoor/Status.modulate = Color("8ee4c7")
++	if door.overlaps_body(player): _entered_door(player)
++
++func _entered_door(body: Node2D) -> void:
++	if body != player or exit_started or intro_active: return
++	if not tutorial.can_exit():
++		tutorial_ui.say("I should finish my notes before I leave.")
+ 		return
++	exit_started = true
++	entry_failed = false
++	tutorial.record("exit")
++	var data := {"current_level": "scientist_office", "next_scene": next_scene_path, "spawn_id": next_spawn_id, "tutorial_complete": true, "completed_tasks": tutorial.completed.duplicate(), "story_progress": {"prototype_planned": true, "prosthesis_built": false}, "unlocked_abilities": [], "available_hud": []}
++	if not SaveManager.write_progress(data):
++		entry_failed = true
++		tutorial_ui.say(SaveManager.last_error + " Press the interaction key to retry.", 8)
++		return
++	var reason := SaveManager.continue_status(data)
++	if not reason.is_empty():
++		tutorial_ui.say(reason, 9)
++		return
++	var manager := get_tree().current_scene
++	var validation: String = manager.validate_story_destination(data)
++	if not validation.is_empty():
++		tutorial_ui.say(validation, 8)
++		return
++	player.cinematic_locked = true
++	var tween := create_tween()
++	tween.tween_property(tutorial_ui.fade, "modulate:a", 1.0, 0.8)
++	await tween.finished
++	manager.continue_game()
+ 
+-	match tutorial_step:
+-		STEP_MOVE:
+-			if player.is_on_floor() and abs(player.velocity.x) > 10.0:
+-				_complete_step()
+-		STEP_RUN:
+-			if Input.is_action_pressed("run") and abs(player.velocity.x) > 100.0:
+-				_complete_step()
+-		STEP_JUMP:
+-			if was_on_floor and not player.is_on_floor() and player.velocity.y < 0.0:
+-				_complete_step()
+-		STEP_ATTACK:
+-			if player.is_attacking:
+-				_complete_step()
+-
+-	was_on_floor = player.is_on_floor()
+-
+-func _on_energy_cells_changed(count: int) -> void:
+-	if count >= Global.REQUIRED_ENERGY_CELLS:
+-		if exit_node:
+-			exit_node.open()
+-		if tutorial_step == STEP_COLLECT:
+-			tutorial_label.text = "All cells collected! Enter the exit."
++func _animate_monitors() -> void:
++	for name in ["Computer", "Workbench"]:
++		var visual := $Props.get_node(name).get_node("Visual") as Sprite2D
++		var tween := create_tween().set_loops()
++		tween.tween_property(visual, "modulate", Color(0.75, 1.0, 1.0), 1.8)
++		tween.tween_property(visual, "modulate", Color.WHITE, 2.6)
+--- /dev/null
++++ b/scenes/levels/world_1/office/office_interactable.gd
+@@ -0,0 +1,29 @@
++extends Area2D
++signal used(id: String)
++signal proximity_changed
++@export var interaction_id := ""
++@export var prompt := "Inspect"
++var nearby_player: Node2D
++var available := true
++
++func _ready() -> void:
++	collision_layer = 0
++	collision_mask = 1
++	body_entered.connect(_entered)
++	body_exited.connect(_exited)
++
++func _entered(body: Node2D) -> void:
++	if body.is_in_group("main_player"):
++		nearby_player = body
++		proximity_changed.emit()
++
++func _exited(body: Node2D) -> void:
++	if body == nearby_player:
++		nearby_player = null
++		proximity_changed.emit()
++
++func activate() -> bool:
++	if not available or not is_instance_valid(nearby_player): return false
++	if not overlaps_body(nearby_player): return false
++	used.emit(interaction_id)
++	return true
+--- /dev/null
++++ b/scenes/levels/world_1/office/office_interactable.gd.uid
+@@ -0,0 +1 @@
++uid://c7hu0y0tfihyy
+--- /dev/null
++++ b/scenes/levels/world_1/office/tutorial_controller.gd
+@@ -0,0 +1,53 @@
++extends Node
++## Records evidence independently of presentation order. Each task completes once.
++signal task_completed(id: String)
++signal tasks_changed
++signal exit_unlocked
++const TASKS = ["left", "right", "jump", "obstacle", "desk", "blueprint", "exit"]
++var completed: Array[String] = []
++var left_distance := 0.0
++var right_distance := 0.0
++var obstacle_started := false
++var airborne_over_obstacle := false
++var ready_emitted := false
++
++func record(id: String) -> void:
++	if id not in TASKS or id in completed:
++		return
++	completed.append(id)
++	task_completed.emit(id)
++	tasks_changed.emit()
++	if can_exit() and not ready_emitted:
++		ready_emitted = true
++		exit_unlocked.emit()
++
++func observe_motion(from: Vector2, to: Vector2, grounded: bool, commanded_jump: bool) -> void:
++	var dx := to.x - from.x
++	# Reject teleports and accumulate only real grounded, directional displacement.
++	if absf(dx) < 8 and grounded:
++		left_distance += maxf(-dx, 0)
++		right_distance += maxf(dx, 0)
++	if left_distance >= 32: record("left")
++	if right_distance >= 32: record("right")
++	if commanded_jump and not grounded and to.y < from.y:
++		record("jump")
++		if from.x < 640: obstacle_started = true
++	if obstacle_started and not grounded and to.x >= 632 and to.x <= 680 and to.y <= 488:
++		airborne_over_obstacle = true
++
++func crossed_obstacle() -> void:
++	if obstacle_started and airborne_over_obstacle:
++		record("obstacle")
++
++func interacted(id: String) -> void:
++	if id in ["desk", "blueprint"]: record(id)
++
++func can_exit() -> bool:
++	for id in TASKS.slice(0, 6):
++		if id not in completed: return false
++	return true
++
++func active_task() -> String:
++	for id in TASKS:
++		if id not in completed: return id
++	return "exit"
+--- /dev/null
++++ b/scenes/levels/world_1/office/tutorial_controller.gd.uid
+@@ -0,0 +1 @@
++uid://dkc6rshg3vwry
+--- /dev/null
++++ b/scenes/levels/world_1/office/tutorial_ui.gd
+@@ -0,0 +1,126 @@
++extends CanvasLayer
++var controller: Node
++var panel: PanelContainer
++var rows: Array[Label] = []
++var dialogue: Label
++var prompt: Label
++var fade: ColorRect
++var dialogue_tween: Tween
++var appearance: Tween
++var elapsed := 0.0
++
++func _ready() -> void:
++	layer = 6
++	var root := Control.new()
++	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	add_child(root)
++	panel = PanelContainer.new()
++	root.add_child(panel)
++	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
++	panel.offset_left = -300
++	panel.offset_right = -20
++	panel.offset_top = 24
++	var style := StyleBoxFlat.new()
++	style.bg_color = Color(0.035, 0.08, 0.12, 0.89)
++	style.border_color = Color("45616d")
++	style.set_border_width_all(1)
++	style.set_content_margin_all(16)
++	panel.add_theme_stylebox_override("panel", style)
++	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	var box := VBoxContainer.new()
++	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	box.add_theme_constant_override("separation", 8)
++	panel.add_child(box)
++	var header := Label.new()
++	header.text = "PERSONAL LAB  /  ORIENTATION"
++	header.add_theme_font_size_override("font_size", 19)
++	header.modulate = Color("89c7ca")
++	box.add_child(header)
++	for i in 3:
++		var row := Label.new()
++		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++		row.add_theme_font_size_override("font_size", 22)
++		row.custom_minimum_size.x = 248
++		box.add_child(row)
++		rows.append(row)
++	var pause_hint := Label.new()
++	pause_hint.text = "ESC  Pause"
++	pause_hint.add_theme_font_size_override("font_size", 18)
++	pause_hint.modulate = Color("718b9a")
++	box.add_child(pause_hint)
++	dialogue = Label.new()
++	root.add_child(dialogue)
++	dialogue.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
++	dialogue.offset_left = 100
++	dialogue.offset_right = -100
++	dialogue.offset_top = -100
++	dialogue.offset_bottom = -44
++	dialogue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
++	dialogue.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	dialogue.add_theme_font_size_override("font_size", 28)
++	dialogue.add_theme_color_override("font_shadow_color", Color.BLACK)
++	dialogue.add_theme_constant_override("shadow_offset_x", 2)
++	dialogue.add_theme_constant_override("shadow_offset_y", 2)
++	dialogue.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	prompt = Label.new()
++	root.add_child(prompt)
++	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
++	prompt.offset_left = -300
++	prompt.offset_right = 300
++	prompt.offset_top = -136
++	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
++	prompt.add_theme_font_size_override("font_size", 23)
++	prompt.modulate = Color("e1c998")
++	prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	fade = ColorRect.new()
++	root.add_child(fade)
++	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	fade.color = Color.BLACK
++	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
++	panel.modulate.a = 0
++	Global.pause_state_changed.connect(func(paused: bool): visible = not paused)
++
++func bind_tutorial(value: Node) -> void:
++	controller = value
++	controller.tasks_changed.connect(refresh)
++	controller.task_completed.connect(func(_id: String):
++		if appearance and appearance.is_valid(): appearance.kill()
++		panel.modulate.a = 0.6
++		appearance = create_tween()
++		appearance.tween_property(panel, "modulate:a", 1.0, 0.4))
++	refresh()
++
++func key(action: String) -> String:
++	for event in InputMap.action_get_events(action):
++		if event is InputEventKey:
++			return OS.get_keycode_string(event.physical_keycode if event.physical_keycode else event.keycode)
++	return "?"
++
++func refresh() -> void:
++	if controller == null: return
++	var labels := {"left": "Walk left  [" + key("move_left") + "]", "right": "Walk right  [" + key("move_right") + "]", "jump": "Make a small jump  [" + key("jump") + "]", "obstacle": "Cross the low equipment case", "desk": "Review your work at the desk  [" + key("interact") + "]", "blueprint": "Study the prosthesis blueprint  [" + key("interact") + "]", "exit": "Leave through the laboratory door"}
++	var active: String = controller.active_task()
++	var index: int = controller.TASKS.find(active)
++	var start := maxi(0, index - 1)
++	start = mini(start, 4)
++	for i in 3:
++		var id: String = controller.TASKS[start + i]
++		var done: bool = id in controller.completed
++		rows[i].text = ("✓  " if done else "›  " if id == active else "·  ") + labels[id]
++		rows[i].modulate = Color("84c4ae") if done else Color("edf4e8") if id == active else Color("758a98")
++
++func say(text: String, duration: float = 4.0) -> void:
++	if dialogue_tween and dialogue_tween.is_valid(): dialogue_tween.kill()
++	dialogue.text = text
++	dialogue.modulate.a = 0
++	dialogue_tween = create_tween()
++	dialogue_tween.tween_property(dialogue, "modulate:a", 1.0, 0.35)
++	dialogue_tween.tween_interval(duration)
++	dialogue_tween.tween_property(dialogue, "modulate:a", 0.0, 0.65)
++
++func _process(delta: float) -> void:
++	elapsed += delta
++	if elapsed > 0.3:
++		elapsed = 0
++		refresh()
+--- /dev/null
++++ b/scenes/levels/world_1/office/tutorial_ui.gd.uid
+@@ -0,0 +1 @@
++uid://b7a7erb8ker44
+--- a/scenes/ui/hud/hud.gd
++++ b/scenes/ui/hud/hud.gd
+@@ -15,6 +15,8 @@
+ var player: PlatformerHeroController
+ var pause_button: Button
+ var hint_elapsed = 1.0
++var level_hud_enabled := true
++var component_tweens: Array[Tween] = []
+ 
+ func _ready() -> void:
+ 	process_mode = Node.PROCESS_MODE_ALWAYS
+@@ -167,7 +169,7 @@
+ 		gems[i].texture = load(KIT + "icons/icon_gem_24" + ("" if i < count else "_disabled") + ".png")
+ 
+ func _process(delta: float) -> void:
+-	visible = Global.is_game_started and not Global.is_paused
++	visible = level_hud_enabled and Global.is_game_started and not Global.is_paused
+ 	if not visible:
+ 		return
+ 	if not is_instance_valid(player) or player.is_queued_for_deletion():
+@@ -189,3 +191,23 @@
+ 	if hint_elapsed >= 0.25:
+ 		hint_elapsed = 0.0
+ 		_refresh_hints()
++
++func configure_for_level(enabled: bool, components: Array = ["Objective", "Level", "Dash", "Controls"]) -> void:
++	level_hud_enabled = enabled
++	for tween in component_tweens:
++		if tween.is_valid(): tween.kill()
++	component_tweens.clear()
++	visible = enabled and Global.is_game_started and not Global.is_paused
++	for section in ["Objective", "Level", "Dash", "Controls"]:
++		var panel := find_child(section, true, false) as Control
++		panel.visible = section in components
++		panel.modulate.a = 1.0
++
++func reveal_component(section: String) -> void:
++	var panel := find_child(section, true, false) as Control
++	if panel == null: return
++	panel.show()
++	panel.modulate.a = 0
++	var tween := create_tween()
++	component_tweens.append(tween)
++	tween.tween_property(panel, "modulate:a", 1.0, 0.8)
+--- a/scenes/ui/menus/main_screen.gd
++++ b/scenes/ui/menus/main_screen.gd
+@@ -6,12 +6,21 @@
+ var levels: Control
+ var content: VBoxContainer
+ var play_button: Button
++var continue_button: Button
++var continue_message: Label
+ 
+ func _ready() -> void:
+ 	content = UI.screen(self)
+ 	UI.heading(content, "A PIXEL PLATFORMER", "STRUCTURE", "icon_bat_24")
+-	UI.label(content, "Find the energy. Reach the exit.", 22)
++	UI.label(content, "Every invention begins with a need.", 22)
+ 	play_button = UI.button(content, "New game", _on_new_game_pressed)
++	continue_button = UI.button(content, "Continue", func(): get_tree().current_scene.continue_game())
++	continue_message = UI.label(content, "", 18)
++	continue_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
++	continue_message.custom_minimum_size.x = 360
++	SaveManager.progress_saved.connect(_refresh_continue)
++	visibility_changed.connect(_refresh_continue)
++	_refresh_continue()
+ 	UI.button(content, "Level select", _on_levsel_pressed)
+ 	UI.button(content, "Settings", _on_options_pressed)
+ 	UI.button(content, "Quit game", _on_exit_pressed)
+@@ -21,8 +30,8 @@
+ 	add_child(levels)
+ 	var box := UI.screen(levels)
+ 	UI.heading(box, "CHOOSE YOUR DESTINATION", "Level select", "icon_map_24")
+-	UI.label(box, "01  /  THE LABORATORY", 30)
+-	UI.label(box, "Collect 4 energy cells to unlock the exit.", 22)
++	UI.label(box, "01  /  THE SCIENTIST'S OFFICE", 30)
++	UI.label(box, "Begin the first prosthesis research notes.", 22)
+ 	var level_button := UI.button(box, "Enter the laboratory", _on_new_game_pressed)
+ 	UI.button(box, "Back", close_windows)
+ 	UI.focus_when_shown(levels, level_button)
+@@ -59,3 +68,16 @@
+ 	if is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+ 		close_windows()
+ 		get_viewport().set_input_as_handled()
++
++func _refresh_continue() -> void:
++	if continue_button == null: return
++	var data := SaveManager.read_progress()
++	var reason := SaveManager.continue_status(data)
++	continue_button.disabled = not reason.is_empty()
++	continue_button.tooltip_text = reason
++	continue_message.text = reason if not data.is_empty() or not SaveManager.last_error.is_empty() else ""
++	continue_message.visible = not continue_message.text.is_empty()
++
++func show_continue_message(message: String) -> void:
++	continue_message.text = message
++	continue_message.show()
+--- a/scenes/ui/menus/pause.gd
++++ b/scenes/ui/menus/pause.gd
+@@ -29,7 +29,7 @@
+ 	options.hide()
+ 	content.show()
+ 	if visible_state:
+-		level_info.text = "LEVEL %02d  /  %d OF %d ENERGY CELLS" % [Global.current_level, Global.energy_cells, Global.REQUIRED_ENERGY_CELLS]
++		level_info.text = "PERSONAL LABORATORY / PROLOGUE" if get_tree().current_scene.current_level_path == get_tree().current_scene.LEVEL_PATH else "LEVEL %02d" % Global.current_level
+ 		resume_button.grab_focus.call_deferred()
+ 
+ func close_options() -> bool:
+--- a/scenes/ui/settings/settings.gd
++++ b/scenes/ui/settings/settings.gd
+@@ -39,7 +39,7 @@
+ 	grid.add_theme_constant_override("h_separation", 12)
+ 	grid.add_theme_constant_override("v_separation", 6)
+ 	categories[1].add_child(grid)
+-	for item in [["Left", "move_left"], ["Right", "move_right"], ["Climb up", "move_up"], ["Climb down", "move_down"], ["Jump", "jump"], ["Run", "run"], ["Dash (2x)", "dash"], ["Charge", "charge"]]:
++	for item in [["Left", "move_left"], ["Right", "move_right"], ["Climb up", "move_up"], ["Climb down", "move_down"], ["Jump", "jump"], ["Run", "run"], ["Dash (2x)", "dash"], ["Charge", "charge"], ["Interact", "interact"]]:
+ 		UI.label(grid, item[0], 22)
+ 		var key := Button.new()
+ 		key.set_script(BIND)
+--- /dev/null
++++ b/tests/atlas_inspect.gd
+@@ -0,0 +1,35 @@
++extends SceneTree
++func _initialize() -> void:
++	call_deferred("run")
++func run() -> void:
++	var view := SubViewport.new()
++	view.size = Vector2i(900, 990)
++	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
++	root.add_child(view)
++	var grid := GridContainer.new()
++	grid.columns = 9
++	view.add_child(grid)
++	var atlas = load("res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/level_tileset.png")
++	print("Lab atlas: ", atlas.get_size())
++	for y in 9:
++		for x in 9:
++			var box := VBoxContainer.new()
++			grid.add_child(box)
++			var tex := TextureRect.new()
++			var region := AtlasTexture.new()
++			region.atlas = atlas
++			region.region = Rect2(x * 32, y * 32, 32, 32)
++			tex.texture = region
++			tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++			tex.custom_minimum_size = Vector2(96, 80)
++			tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
++			tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
++			box.add_child(tex)
++			var label := Label.new()
++			label.text = "%d,%d" % [x,y]
++			label.add_theme_font_size_override("font_size",18)
++			box.add_child(label)
++	await process_frame
++	await RenderingServer.frame_post_draw
++	view.get_texture().get_image().save_png("/tmp/lab-atlas-contact.png")
++	quit()
+--- /dev/null
++++ b/tests/atlas_inspect.gd.uid
+@@ -0,0 +1 @@
++uid://dxd3brf2hprnq
+--- a/tests/gameplay_regression.gd
++++ b/tests/gameplay_regression.gd
+@@ -18,8 +18,11 @@
+ 	game.start_new_game()
+ 	await process_frame
+ 	var level = game.get_node("LevelHolder").get_child(0)
+-	assert(level.has_method("_build_level"))
++	assert(level.has_node("TutorialController"))
++	level.finish_intro()
+ 	var p = level.player
++	# Explicitly exercise the preserved non-story profile here.
++	p.story_limited = false
+ 	assert(is_instance_valid(p) and p.fall_limit_y > level.ground_y)
+ 	for i in 90:
+ 		await physics_frame
+@@ -72,6 +75,7 @@
+ 	p._physics_process(1.0/60)
+ 	assert(p.jump_buffer == 0.0 and p.velocity.y < 0)
+ 	var hud = game.get_node("UILayer/HUD")
++	hud.configure_for_level(true)
+ 	p.dash_cd = 1.5
+ 	p.can_dash = false
+ 	hud._process(0.016)
+@@ -83,14 +87,18 @@
+ 	await process_frame
+ 	await process_frame
+ 	level = game.get_node("LevelHolder").get_child(0)
+-	assert(level.has_method("_build_level") and global.is_game_started)
++	assert(level.has_node("TutorialController") and global.is_game_started)
++	level.finish_intro()
+ 	p = level.player
++	p.story_limited = false
+ 	p.set_physics_process(false)
+ 	game.restart_level()
+ 	await process_frame
+ 	level = game.get_node("LevelHolder").get_child(0)
+-	assert(level.has_method("_build_level"))
++	assert(level.has_node("TutorialController"))
++	level.finish_intro()
+ 	p = level.player
++	p.story_limited = false
+ 	p.set_physics_process(false)
+ 	var coin = load("res://scenes/objects/collectibles/coin.tscn").instantiate()
+ 	root.add_child(coin)
+@@ -99,20 +107,25 @@
+ 	assert(global.energy_cells == 1)
+ 	for i in 3:
+ 		global.add_energy_cell()
+-	assert(level.exit_node.is_open)
++	# Legacy energy exit remains reusable outside the story office.
++	var legacy_exit = load("res://scenes/levels/area_exit.tscn").instantiate()
++	root.add_child(legacy_exit)
++	legacy_exit.open()
++	assert(legacy_exit.is_open)
+ 	global.set_pause(true)
+ 	assert(game.get_node("UILayer/Pause").visible)
+ 	global.set_pause(false)
+-	level.exit_node._on_body_entered(p)
+-	level.exit_node._on_body_entered(p)
++	legacy_exit._on_body_entered(p)
++	legacy_exit._on_body_entered(p)
+ 	await process_frame
+ 	await process_frame
+ 	assert(not global.is_game_started and game.get_node_or_null("UILayer/EndScreen") != null)
+ 	game.start_new_game()
+ 	await process_frame
+-	assert(game.get_node("LevelHolder").get_child(0).has_method("_build_level"))
++	assert(game.get_node("LevelHolder").get_child(0).has_node("TutorialController"))
+ 	game.show_menu()
+ 	assert(not global.is_game_started and game.get_node("LevelHolder").get_child_count() == 0)
++	legacy_exit.queue_free()
+ 	# Preserve wall movement, reverse playback and stationary grip after combat changes.
+ 	var solo = load("res://scenes/entities/player/player.tscn").instantiate()
+ 	root.add_child(solo)
+--- /dev/null
++++ b/tests/office_regression.gd
+@@ -0,0 +1,199 @@
++extends SceneTree
++var game: Node
++var level: Node
++var player: CharacterBody2D
++var save: Node
++var global: Node
++var passed := 0
++const SLOT = "/tmp/office-regression-save.json"
++
++func _initialize() -> void:
++	call_deferred("verify")
++
++func frames(count: int) -> void:
++	for i in count:
++		await physics_frame
++		await process_frame
++
++func press(action: String) -> void:
++	Input.action_press(action)
++	var event := InputEventAction.new()
++	event.action = action
++	event.pressed = true
++	player._unhandled_input(event)
++
++func release(action: String) -> void:
++	Input.action_release(action)
++
++func walk_to(x: float) -> void:
++	var direction := signf(x - player.position.x)
++	var action := "move_right" if direction > 0 else "move_left"
++	press(action)
++	for i in 2500:
++		await frames(1)
++		if (player.position.x - x) * direction >= 0: break
++	release(action)
++	await frames(12)
++	assert(absf(player.position.x - x) < 8, "Could not walk to %s; position %s" % [x,player.position])
++
++func use_interaction() -> void:
++	await frames(3)
++	var event := InputEventAction.new()
++	event.action = "interact"
++	event.pressed = true
++	level._unhandled_input(event)
++	await frames(40)
++
++func check_layers() -> void:
++	var env = level.get_node("Environment")
++	var expected := {"BackgroundTileMap":384,"GroundTileMap":337,"DecorTileMap":10,"ForegroundTileMap":3}
++	for name in expected:
++		var layer: TileMapLayer = env.get_node(name)
++		assert(layer.get_used_cells().size() == expected[name])
++		for cell in layer.get_used_cells():
++			var source := layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource
++			var coords := layer.get_cell_atlas_coords(cell)
++			assert(source.has_tile(coords))
++			var image := source.texture.get_image()
++			var region := source.get_tile_texture_region(coords)
++			var opaque := 0
++			for y in range(region.position.y, region.end.y):
++				for x in range(region.position.x, region.end.x):
++					if image.get_pixel(x,y).a > 0.1: opaque += 1
++			assert(opaque > 0, "Empty atlas tile used at " + str(cell))
++		if name != "GroundTileMap": assert(layer.tile_set.get_physics_layers_count() == 0)
++	print("PASS tiles: verified counts, atlas coordinates, nonempty alpha and collision isolation")
++
++func verify() -> void:
++	global = root.get_node("Global")
++	save = root.get_node("SaveManager")
++	save.save_path = SLOT
++	for suffix in ["", ".tmp", ".bak"]:
++		if FileAccess.file_exists(SLOT+suffix): DirAccess.remove_absolute(SLOT+suffix)
++	game = load("res://main_game.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	game.start_new_game()
++	await frames(3)
++	level = game.get_node("LevelHolder").get_child(0)
++	player = level.player
++	assert(level.intro_active and player.cinematic_locked)
++	assert(not game.get_node("UILayer/HUD").visible)
++	check_layers()
++	level.finish_intro()
++	await frames(30)
++	assert(player.is_on_floor() and absf(player.position.y-504)<1)
++	assert(player.story_limited)
++	var animation_player = player.get_node("PlayerAnimator/AnimationPlayer")
++	assert(animation_player.has_animation("limp"))
++	var limp: Animation = animation_player.get_animation("limp")
++	var walk: Animation = animation_player.get_animation("move")
++	for i in 6:
++		assert(limp.track_get_key_value(0,i).region == walk.track_get_key_value(0,i).region)
++		assert(is_equal_approx(limp.track_get_key_time(0,i), [0.0,0.24,0.36,0.48,0.60,0.80][i]))
++	player.charge_dash(Vector2.RIGHT)
++	player.start_attack()
++	press("dash")
++	release("dash")
++	press("dash")
++	press("attack_left")
++	press("charge")
++	press("run")
++	await frames(10)
++	for action in ["dash","attack_left","charge","run"]: release(action)
++	assert(not player.is_dashing and not player.is_attacking and not player.wall_attached)
++	# A key press against a wall cannot complete a movement task.
++	player.position = Vector2(39,504)
++	press("move_left")
++	await frames(20)
++	release("move_left")
++	assert("left" not in level.tutorial.completed)
++	player.position = Vector2(256,504)
++	await frames(4)
++	await walk_to(160)
++	assert("left" in level.tutorial.completed)
++	await use_interaction()
++	assert("desk" in level.tutorial.completed)
++	assert("blueprint" not in level.tutorial.completed)
++	var count: int = level.tutorial.completed.size()
++	await use_interaction()
++	assert(level.tutorial.completed.size()==count)
++	assert(not level.get_node("Props/ProsthesisBlueprint").activate())
++	await walk_to(300)
++	assert("right" in level.tutorial.completed)
++	press("jump")
++	await frames(3)
++	release("jump")
++	assert("jump" in level.tutorial.completed and player.position.y < 500)
++	await frames(60)
++	assert(player.is_on_floor())
++	await walk_to(616)
++	press("move_right")
++	press("jump")
++	await frames(3)
++	release("jump")
++	await frames(100)
++	release("move_right")
++	await frames(15)
++	assert("obstacle" in level.tutorial.completed, "Obstacle traversal did not complete at " + str(player.position))
++	# Early door entry cannot save or unlock the exit.
++	var previous := player.position
++	player.position = Vector2(1944,504)
++	await frames(8)
++	assert(not level.exit_started and not FileAccess.file_exists(SLOT))
++	player.position = previous
++	await frames(8)
++	await walk_to(1168)
++	await use_interaction()
++	assert("blueprint" in level.tutorial.completed and level.tutorial.can_exit())
++	assert(level.get_node("ExitDoor/Status").text == "ACCESS GRANTED")
++	assert(not game.get_node("UILayer/HUD").visible)
++	print("PASS gameplay: real left/right displacement, jump, obstacle, out-of-order desk, blueprint, interaction range, deduplication, locked abilities, doors")
++	# A failed save must leave the player in this level with no fade or transition.
++	save.save_path = "/tmp/nonexistent-office-save-directory/progress.json"
++	await walk_to(1944)
++	await frames(8)
++	assert(level.entry_failed and game.get_node("LevelHolder").get_child(0)==level)
++	assert(not player.cinematic_locked and is_zero_approx(level.tutorial_ui.fade.modulate.a))
++	save.save_path = SLOT
++	await use_interaction()
++	assert(FileAccess.file_exists(SLOT))
++	var data: Dictionary = save.read_progress()
++	assert(data.tutorial_complete and data.completed_tasks.size()==7)
++	assert(data.next_scene.is_empty() and data.unlocked_abilities.is_empty() and data.available_hud.is_empty())
++	assert(data.story_progress.prototype_planned and not data.story_progress.prosthesis_built)
++	assert(not game.continue_game())
++	assert(game.get_node("LevelHolder").get_child(0)==level)
++	# Read from a fresh SaveManager object to exercise process-independent persistence.
++	var reader := Node.new()
++	reader.set_script(load("res://autoload/save_manager.gd"))
++	assert(reader.read_progress(SLOT)==data)
++	reader.free()
++	var file := FileAccess.open("/tmp/office-future-save.json",FileAccess.WRITE)
++	file.store_string('{"format_version":999}')
++	file.close()
++	assert(not save.write_progress(data,"/tmp/office-future-save.json"))
++	assert(FileAccess.get_file_as_string("/tmp/office-future-save.json")=='{"format_version":999}')
++	print("PASS save: failed-write guard, verified write/read, all story fields, future-version protection, missing-next-level blocker")
++	# Test the continuation mechanism using an existing valid scene as a test destination.
++	# This does NOT configure a fictional next story level in the shipped scene.
++	data.next_scene = "res://scenes/levels/world_1/area_1_lab.tscn"
++	data.spawn_id = "PlayerSpawn"
++	assert(save.write_progress(data))
++	assert(game.validate_story_destination(data).is_empty())
++	game.show_menu()
++	assert(game.continue_game())
++	await frames(5)
++	level = game.get_node("LevelHolder").get_child(0)
++	assert(level.player.position.distance_to(level.get_node("PlayerSpawn").position)<1)
++	print("PASS Continue: existing-scene fixture loaded at the validated spawn; production next level remains absent")
++	global.set_pause(true)
++	assert(not level.tutorial_ui.visible and game.get_node("UILayer/Pause").visible)
++	global.set_pause(false)
++	assert(level.tutorial_ui.visible)
++	game.show_menu()
++	for suffix in ["", ".tmp", ".bak"]:
++		if FileAccess.file_exists(SLOT+suffix): DirAccess.remove_absolute(SLOT+suffix)
++	DirAccess.remove_absolute("/tmp/office-future-save.json")
++	print("PASS OFFICE REGRESSION: all assertions passed; no user save was touched")
++	quit()
+--- /dev/null
++++ b/tests/office_visual.gd
+@@ -0,0 +1,41 @@
++extends SceneTree
++var game: Node
++var level: Node
++func _initialize() -> void:
++	call_deferred("run")
++func shot(label: String) -> void:
++	if level and not level.intro_active:
++		var bg = level.background.get_node("BackgroundSprite")
++		var rect: Rect2 = bg.get_global_transform_with_canvas() * bg.get_rect()
++		assert(rect.encloses(root.get_visible_rect()), "Background exposes an edge at " + label)
++		print(label, " bg screen bounds ",rect, " viewport ",root.get_visible_rect(), " camera ",level.player.get_node("Camera2D").get_screen_center_position())
++	await create_timer(0.35).timeout
++	for i in 15: await process_frame
++	await RenderingServer.frame_post_draw
++	root.get_texture().get_image().save_png("/tmp/office-"+label+".png")
++func run() -> void:
++	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
++	root.size = Vector2i(1152,648)
++	game = load("res://main_game.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	game.start_new_game()
++	await process_frame
++	level = game.get_node("LevelHolder").get_child(0)
++	await shot("intro")
++	level.finish_intro()
++	for i in 100: await process_frame
++	await shot("start")
++	for x in [1024,1900,1024,256]:
++		if x == 1024:
++			level.tutorial_ui.say("A lightweight joint, a small actuator... Not a working leg. Not yet.", 2)
++		if x == 1900:
++			for task in ["left","right","jump","obstacle","desk","blueprint"]: level.tutorial.record(task)
++			level.tutorial_ui.say("Start with a prototype.", 4)
++		level.player.position = Vector2(x,504)
++		level.player.velocity = Vector2.ZERO
++		level.player.get_node("Camera2D").reset_smoothing()
++		for i in 50: await process_frame
++		await shot(str(x))
++	print("VISUAL PASS: intro and camera at start, middle, end, then back.")
++	quit()
+--- a/tests/resource_integrity.gd
++++ b/tests/resource_integrity.gd
+@@ -2,6 +2,7 @@
+ 
+ var checked := 0
+ var failures := 0
++var missing: Dictionary = {}
+ 
+ func _initialize() -> void:
+ 	call_deferred("verify")
+@@ -13,6 +14,9 @@
+ 		walk(path.path_join(directory))
+ 	for file in DirAccess.get_files_at(path):
+ 		if file.get_extension() not in ["tscn", "tres", "gd"]:
++			continue
++		if not dependencies_exist(path.path_join(file), {}):
++			failures += 1
+ 			continue
+ 		var resource := load(path.path_join(file))
+ 		checked += 1
+@@ -30,3 +34,21 @@
+ 	walk("res://")
+ 	print("Resource integrity: %d checked, %d failures" % [checked, failures])
+ 	quit(1 if failures else 0)
++
++func dependencies_exist(path: String, visited: Dictionary) -> bool:
++	if visited.has(path): return true
++	visited[path] = true
++	var valid := true
++	for entry in ResourceLoader.get_dependencies(path):
++		var parts := entry.split("::")
++		var dependency: String = parts[parts.size() - 1]
++		if dependency.begins_with("uid://"):
++			dependency = ResourceUID.get_id_path(ResourceUID.text_to_id(dependency))
++		if not FileAccess.file_exists(dependency):
++			if not missing.has(dependency):
++				missing[dependency] = true
++				printerr("MISSING DEPENDENCY: ", dependency, " referenced by ", path)
++			valid = false
++		elif not dependencies_exist(dependency, visited):
++			valid = false
++	return valid
+--- /dev/null
++++ b/tools/build_office.gd
+@@ -0,0 +1,225 @@
++extends SceneTree
++## Reproducible editor bake. Coordinates were checked against atlas_inspect.gd.
++const LAB = "res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/"
++var level: Node2D
++var lab_set: TileSet
++var decor_set: TileSet
++
++func _initialize() -> void:
++	call_deferred("build")
++
++func attach(node: Node, parent: Node, label: String) -> Node:
++	node.name = label
++	parent.add_child(node)
++	node.owner = level
++	return node
++
++func curated_set(physical: bool) -> TileSet:
++	var result := TileSet.new()
++	result.tile_size = Vector2i(32, 32)
++	if physical:
++		result.add_physics_layer()
++		result.set_physics_layer_collision_layer(0, 256)
++	var source := TileSetAtlasSource.new()
++	source.texture = load(LAB + "Tileset/level_tileset.png")
++	source.texture_region_size = Vector2i(32, 32)
++	source.margins = Vector2i.ZERO
++	source.separation = Vector2i.ZERO
++	result.add_source(source, 0)
++	var coords := [Vector2i(0,0), Vector2i(1,0), Vector2i(2,0), Vector2i(3,0), Vector2i(0,1), Vector2i(3,1), Vector2i(0,2), Vector2i(3,2), Vector2i(0,3), Vector2i(1,3), Vector2i(2,3), Vector2i(3,3), Vector2i(1,1), Vector2i(2,1), Vector2i(1,2), Vector2i(2,2), Vector2i(6,3), Vector2i(7,3), Vector2i(8,3), Vector2i(6,4), Vector2i(7,4), Vector2i(8,4), Vector2i(6,5), Vector2i(7,5), Vector2i(8,5), Vector2i(6,6), Vector2i(8,6), Vector2i(6,7), Vector2i(7,7), Vector2i(8,7), Vector2i(5,1)]
++	for coord in coords:
++		source.create_tile(coord)
++		if physical:
++			var data := source.get_tile_data(coord, 0)
++			data.set_collision_polygons_count(0, 1)
++			data.set_collision_polygon_points(0, 0, PackedVector2Array([Vector2(-16,-16),Vector2(16,-16),Vector2(16,16),Vector2(-16,16)]))
++	return result
++
++func tile_layer(label: String, parent: Node, tiles: TileSet, z: int) -> TileMapLayer:
++	var layer := TileMapLayer.new()
++	layer.tile_set = tiles
++	layer.z_index = z
++	layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	attach(layer, parent, label)
++	return layer
++
++func text_at(parent: Node, label: String, text: String, point: Vector2, font_size: int = 10) -> Label:
++	var item := Label.new()
++	item.position = point
++	item.text = text
++	item.add_theme_font_size_override("font_size", font_size)
++	item.add_theme_color_override("font_color", Color("a0bac4"))
++	attach(item, parent, label)
++	return item
++
++func sprite_at(parent: Node, label: String, texture: Texture2D, point: Vector2, scale_value: float = 1.0) -> Sprite2D:
++	var item := Sprite2D.new()
++	item.position = point
++	item.texture = texture
++	item.scale = Vector2.ONE * scale_value
++	item.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	attach(item, parent, label)
++	return item
++
++func area(parent: Node, label: String, point: Vector2, dimensions: Vector2) -> Area2D:
++	var item := Area2D.new()
++	item.position = point
++	item.collision_layer = 0
++	item.collision_mask = 1
++	attach(item, parent, label)
++	var collider := CollisionShape2D.new()
++	var shape := RectangleShape2D.new()
++	shape.size = dimensions
++	collider.shape = shape
++	attach(collider, item, "CollisionShape2D")
++	return item
++
++func interactive(parent: Node, label: String, id: String, prompt: String, x: float, image: String) -> Area2D:
++	var item := area(parent, label, Vector2(x, 488), Vector2(72, 60))
++	item.set_script(load("res://scenes/levels/world_1/office/office_interactable.gd"))
++	item.set("interaction_id", id)
++	item.set("prompt", prompt)
++	sprite_at(item, "Visual", load(image), Vector2(0, -8), 2.0 if id != "blueprint" else 1.0)
++	return item
++
++func build() -> void:
++	level = Node2D.new()
++	level.name = "LabLevel"
++	level.set_script(load("res://scenes/levels/world_1/lab_level.gd"))
++	var parallax := Parallax2D.new()
++	parallax.scroll_scale = Vector2(0.25, 0.1)
++	parallax.autoscroll = Vector2.ZERO
++	parallax.ignore_camera_scroll = false
++	parallax.follow_viewport = true
++	parallax.repeat_size = Vector2.ZERO
++	parallax.z_index = -100
++	parallax.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
++	attach(parallax, level, "BackgroundParallax")
++	var bg := sprite_at(parallax, "BackgroundSprite", load("res://assets/backgrounds/lab_background.jpg"), Vector2(256, 41.8))
++	bg.modulate = Color(0.50, 0.60, 0.69, 1)
++	var environment := Node2D.new()
++	attach(environment, level, "Environment")
++	lab_set = curated_set(false)
++	var collision_set := curated_set(true)
++	ResourceSaver.save(lab_set, "res://resources/tilesets/office_background.tres")
++	ResourceSaver.save(collision_set, "res://resources/tilesets/office_ground.tres")
++	lab_set = load("res://resources/tilesets/office_background.tres")
++	collision_set = load("res://resources/tilesets/office_ground.tres")
++	decor_set = load(LAB + "Generated/foozle_decor_tileset.tres")
++	var walls := tile_layer("BackgroundTileMap", environment, lab_set, -30)
++	var ground := tile_layer("GroundTileMap", environment, collision_set, -5)
++	var decor := tile_layer("DecorTileMap", environment, decor_set, -15)
++	var front := tile_layer("ForegroundTileMap", environment, lab_set, 2)
++	for x in 64:
++		for y in range(8, 16):
++			# Large observation windows expose the real industrial parallax image.
++			var in_window := y >= 10 and y <= 13 and ((x >= 9 and x <= 17) or (x >= 27 and x <= 37) or (x >= 46 and x <= 57))
++			if not in_window: walls.set_cell(Vector2i(x,y), 0, Vector2i(8,3))
++		for y in range(16,20):
++			var coord := Vector2i(1 + x % 2, 0 if y == 16 else 1 if y == 17 else 2 if y == 18 else 3)
++			if x == 0: coord.x = 0
++			if x == 63: coord.x = 3
++			ground.set_cell(Vector2i(x,y),0,coord)
++		# Solid ceiling and side walls; no collidable background decorations.
++		ground.set_cell(Vector2i(x,7),0,Vector2i(1+x%2,3))
++	for y in range(8,16):
++		ground.set_cell(Vector2i(0,y),0,Vector2i(0,1))
++		ground.set_cell(Vector2i(63,y),0,Vector2i(3,1))
++	for x in [2,7,19,25,39,44,59,61]:
++		walls.set_cell(Vector2i(x,9),0,Vector2i(6,3))
++		for y in range(10,16):
++			walls.set_cell(Vector2i(x,y),0,Vector2i(8,4))
++	for x in range(2,62):
++		walls.set_cell(Vector2i(x,8),0,Vector2i(7,5))
++	for point in [Vector2i(54,15),Vector2i(55,15),Vector2i(23,15),Vector2i(26,15),Vector2i(34,15),Vector2i(41,15),Vector2i(46,15),Vector2i(49,15),Vector2i(52,15),Vector2i(57,15)]:
++		decor.set_cell(point,0,Vector2i(1,0) if point.x % 2 == 0 else Vector2i(0,0))
++	for x in [3,40,60]: front.set_cell(Vector2i(x,18),0,Vector2i(6,3))
++	# The only obstacle is a 13 px case. Its solid polygon matches its visible extent.
++	var obstacle_source := TileSetAtlasSource.new()
++	obstacle_source.texture = load(LAB + "Decor/Individual_PNGs/decor_6.png")
++	obstacle_source.texture_region_size = Vector2i(32,32)
++	collision_set.add_source(obstacle_source, 1)
++	obstacle_source.create_tile(Vector2i.ZERO)
++	var obstacle_data := obstacle_source.get_tile_data(Vector2i.ZERO,0)
++	# The original crate art occupies the lower part of its 32px cell.
++	obstacle_data.set_collision_polygons_count(0,1)
++	obstacle_data.set_collision_polygon_points(0,0,PackedVector2Array([Vector2(-10,3),Vector2(10,3),Vector2(10,16),Vector2(-10,16)]))
++	ground.set_cell(Vector2i(20,15),1,Vector2i.ZERO)
++	ResourceSaver.save(collision_set,"res://resources/tilesets/office_ground.tres")
++	var props := Node2D.new()
++	props.z_index = -1
++	attach(props,level,"Props")
++	interactive(props,"Desk","desk","Review the research notes",160,LAB+"Decor/Individual_PNGs/decor_8.png")
++	interactive(props,"Computer","computer","Read the medical research log",416,LAB+"Decor/Individual_PNGs/decor_3.png")
++	interactive(props,"Workbench","workbench","Inspect the unfinished actuator",1056,LAB+"Decor/Individual_PNGs/decor_3.png")
++	interactive(props,"ProsthesisBlueprint","blueprint","Study the prosthesis blueprint",1168,"res://assets/office/blueprint.svg")
++	sprite_at(props,"Chair",load("res://assets/office/chair.svg"),Vector2(216,496))
++	sprite_at(props,"Documents",load("res://assets/office/documents.svg"),Vector2(144,493))
++	for x in [1440,1568,1696]:
++		sprite_at(props,"Equipment%d"%x,load(LAB+"Decor/Individual_PNGs/decor_4.png"),Vector2(x,480),2)
++	sprite_at(props,"SpecimenCabinet",load(LAB+"Decor/Individual_PNGs/decor_5.png"),Vector2(1510,480),2)
++	var monitor := AnimatedSprite2D.new()
++	monitor.sprite_frames = load(LAB+"Generated/foozle_control_panel.tres")
++	monitor.position = Vector2(1632,496)
++	monitor.modulate = Color(0.65,0.8,0.85)
++	monitor.autoplay = "idle"
++	attach(monitor,props,"DiagnosticMonitor")
++	text_at(props,"PersonalSign","PERSONAL RESEARCH / DR. MORGAN",Vector2(72,366),10)
++	text_at(props,"DeskSign","01 / PRIVATE OFFICE",Vector2(72,350),12)
++	text_at(props,"ResearchSign","02 / PROSTHETICS RESEARCH",Vector2(960,350),12)
++	text_at(props,"TechnicalSign","03 / DIAGNOSTICS",Vector2(1408,350),12)
++	text_at(props,"BlueprintSign","LOWER LIMB / PROTOTYPE 01",Vector2(1104,440),8)
++	text_at(props,"Wayfinding","RESEARCH >",Vector2(704,436),10)
++	var lighting := Node2D.new()
++	attach(lighting,level,"Lighting")
++	for x in [144,416,736,1056,1392,1712,1936]:
++		var lamp := Sprite2D.new()
++		var texture := AtlasTexture.new()
++		texture.atlas = load(LAB+"Tileset/level_tileset.png")
++		texture.region = Rect2(128,160,32,8)
++		lamp.texture = texture
++		lamp.position = Vector2(x,300)
++		attach(lamp,lighting,"Lamp%d"%x)
++		var light := PointLight2D.new()
++		var gradient := Gradient.new()
++		gradient.set_color(0,Color(0.50,0.80,0.85,0.20))
++		gradient.set_color(1,Color(0.50,0.80,0.85,0))
++		var texture_light := GradientTexture2D.new()
++		texture_light.gradient = gradient
++		texture_light.width = 128
++		texture_light.height = 128
++		texture_light.fill = GradientTexture2D.FILL_RADIAL
++		texture_light.fill_from = Vector2(0.5,0.5)
++		texture_light.fill_to = Vector2(1,0.5)
++		light.texture = texture_light
++		light.position = Vector2(x,344)
++		light.texture_scale = 2
++		light.energy = 0.4
++		attach(light,lighting,"TaskLight%d"%x)
++	var spawn := Marker2D.new()
++	spawn.position = Vector2(256,504)
++	attach(spawn,level,"PlayerSpawn")
++	var player: CharacterBody2D = load("res://scenes/entities/player/player.tscn").instantiate()
++	player.set("story_limited",true)
++	player.set("fall_limit_y",768)
++	player.position = spawn.position
++	attach(player,level,"Player")
++	var tutorial := Node.new()
++	tutorial.set_script(load("res://scenes/levels/world_1/office/tutorial_controller.gd"))
++	attach(tutorial,level,"TutorialController")
++	var triggers := Node2D.new()
++	attach(triggers,level,"TutorialTriggers")
++	area(triggers,"AfterObstacle",Vector2(708,472),Vector2(48,80))
++	var door := area(level,"ExitDoor",Vector2(1944,484),Vector2(42,56))
++	var door_sprite := sprite_at(door,"Visual",load("res://assets/office/door.svg"),Vector2(0,-12),2)
++	door_sprite.modulate = Color("909cac")
++	text_at(door,"Status","ACCESS LOCKED",Vector2(-36,-62),9)
++	var ui := CanvasLayer.new()
++	ui.set_script(load("res://scenes/levels/world_1/office/tutorial_ui.gd"))
++	attach(ui,level,"TutorialUI")
++	var packed := PackedScene.new()
++	assert(packed.pack(level)==OK)
++	assert(ResourceSaver.save(packed,"res://scenes/levels/world_1/area_1_lab.tscn")==OK)
++	for layer in [walls,ground,decor,front]: print(layer.name, ": ",layer.get_used_cells().size(), " cells")
++	level.free()
++	quit()
+--- /dev/null
++++ b/tools/build_office.gd.uid
+@@ -0,0 +1 @@
++uid://b0y3m3pg8g376

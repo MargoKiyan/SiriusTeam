@@ -1,0 +1,821 @@
+[gd_scene format=3 uid="uid://ddmt8c7maqsqr"]
+
+[ext_resource type="Script" uid="uid://bo888macoutc4" path="res://scenes/entities/player/player.gd" id="1_8v6ty"]
+[ext_resource type="Texture2D" uid="uid://by1jjvk6xdpqu" path="res://assets/game_assets/main_character/ggmain.png" id="1_eicmg"]
+[ext_resource type="Script" uid="uid://dlu1rnu071kat" path="res://scenes/entities/player/player_animator.gd" id="2_1cegp"]
+[ext_resource type="Texture2D" uid="uid://ct5l76vo17s3i" path="res://assets/game_assets/main_character/fight/fight-sheet.png" id="4_attack_right"]
+[ext_resource type="Texture2D" uid="uid://b6w4x7olu8npu" path="res://assets/game_assets/main_character/walking/walk-sheet.png" id="5_walk"]
+[ext_resource type="Script" uid="uid://c5ggd0kd3nhgb" path="res://scenes/entities/player/follow_camera.gd" id="camera"]
+[ext_resource type="Script" uid="uid://bk4vfjue1w75y" path="res://scenes/entities/player/grapple.gd" id="grapple"]
+[ext_resource type="Texture2D" uid="uid://c222b8bwu5jpd" path="res://assets/sprites/main_player/prosthesis_motion.png" id="motion"]
+
+[sub_resource type="AtlasTexture" id="Atlas_RESET_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(0, 27, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_6f3ly"]
+resource_name = "RESET"
+length = 0.001
+step = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("Atlas_RESET_0")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_left_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(0, 527, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_left_1"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(48, 527, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_left_2"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(96, 527, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_left_3"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(144, 527, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_left_4"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(192, 527, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_left_5"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(240, 527, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_attack_left"]
+resource_name = "attack_left"
+length = 0.48
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Atlas_attack_left_0"), SubResource("Atlas_attack_left_1"), SubResource("Atlas_attack_left_2"), SubResource("Atlas_attack_left_3"), SubResource("Atlas_attack_left_4"), SubResource("Atlas_attack_left_5")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_right_0"]
+atlas = ExtResource("4_attack_right")
+region = Rect2(0, 0, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_right_1"]
+atlas = ExtResource("4_attack_right")
+region = Rect2(48, 0, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_right_2"]
+atlas = ExtResource("4_attack_right")
+region = Rect2(96, 0, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_right_3"]
+atlas = ExtResource("4_attack_right")
+region = Rect2(144, 0, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_right_4"]
+atlas = ExtResource("4_attack_right")
+region = Rect2(192, 0, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_attack_right_5"]
+atlas = ExtResource("4_attack_right")
+region = Rect2(240, 0, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_attack_right"]
+resource_name = "attack_right"
+length = 0.48
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Atlas_attack_right_0"), SubResource("Atlas_attack_right_1"), SubResource("Atlas_attack_right_2"), SubResource("Atlas_attack_right_3"), SubResource("Atlas_attack_right_4"), SubResource("Atlas_attack_right_5")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(0, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_1"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(48, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_2"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(96, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_3"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(144, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_4"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(192, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_5"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(240, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_6"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(288, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_7"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(336, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_dash_8"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(384, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_38rej"]
+resource_name = "dash"
+length = 0.36
+loop_mode = 1
+step = 0.04
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.24, 0.28, 0.32),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Atlas_dash_0"), SubResource("Atlas_dash_1"), SubResource("Atlas_dash_2"), SubResource("Atlas_dash_3"), SubResource("Atlas_dash_4"), SubResource("Atlas_dash_5"), SubResource("Atlas_dash_6"), SubResource("Atlas_dash_7"), SubResource("Atlas_dash_8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(128, 327, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_fall_1"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(160, 327, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_gw21u"]
+resource_name = "fall"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("Atlas_fall_0"), SubResource("Atlas_fall_1")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(0, 27, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_1"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(32, 27, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_2"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(64, 27, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_3"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(96, 27, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_32pi5"]
+resource_name = "idle"
+length = 0.64
+loop_mode = 1
+step = 0.16
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.32, 0.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Atlas_idle_0"), SubResource("Atlas_idle_1"), SubResource("Atlas_idle_2"), SubResource("Atlas_idle_3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_jump_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(0, 327, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_jump_1"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(32, 327, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_jump_2"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(64, 327, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_jump_3"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(96, 327, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_jwch5"]
+resource_name = "jump"
+length = 0.3
+step = 0.075
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.075, 0.15, 0.225),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Atlas_jump_0"), SubResource("Atlas_jump_1"), SubResource("Atlas_jump_2"), SubResource("Atlas_jump_3")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_move_0"]
+atlas = ExtResource("5_walk")
+region = Rect2(0, 0, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_move_1"]
+atlas = ExtResource("5_walk")
+region = Rect2(32, 0, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_move_2"]
+atlas = ExtResource("5_walk")
+region = Rect2(64, 0, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_move_3"]
+atlas = ExtResource("5_walk")
+region = Rect2(96, 0, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_move_4"]
+atlas = ExtResource("5_walk")
+region = Rect2(128, 0, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_move_5"]
+atlas = ExtResource("5_walk")
+region = Rect2(160, 0, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_gt1i5"]
+resource_name = "move"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Atlas_move_0"), SubResource("Atlas_move_1"), SubResource("Atlas_move_2"), SubResource("Atlas_move_3"), SubResource("Atlas_move_4"), SubResource("Atlas_move_5")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_run_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(0, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_1"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(48, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_2"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(96, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_3"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(144, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_4"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(192, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_5"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(240, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_6"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(288, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_7"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(336, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_8"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(384, 227, 48, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_w3t24"]
+resource_name = "run"
+length = 0.675
+loop_mode = 1
+step = 0.075
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.075, 0.15, 0.225, 0.3, 0.375, 0.45, 0.525, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Atlas_run_0"), SubResource("Atlas_run_1"), SubResource("Atlas_run_2"), SubResource("Atlas_run_3"), SubResource("Atlas_run_4"), SubResource("Atlas_run_5"), SubResource("Atlas_run_6"), SubResource("Atlas_run_7"), SubResource("Atlas_run_8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(0, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_1"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(32, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_2"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(64, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_3"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(96, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_4"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(128, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_5"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(160, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_6"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(192, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_7"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(224, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_climb_8"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(256, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_t1xgp"]
+resource_name = "wall_climb"
+length = 0.72
+loop_mode = 1
+step = 0.08
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56, 0.64),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Atlas_wall_climb_0"), SubResource("Atlas_wall_climb_1"), SubResource("Atlas_wall_climb_2"), SubResource("Atlas_wall_climb_3"), SubResource("Atlas_wall_climb_4"), SubResource("Atlas_wall_climb_5"), SubResource("Atlas_wall_climb_6"), SubResource("Atlas_wall_climb_7"), SubResource("Atlas_wall_climb_8")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AtlasTexture" id="Atlas_wall_slide_0"]
+atlas = ExtResource("1_eicmg")
+region = Rect2(0, 427, 32, 48)
+margin = Rect2(0, 2, 0, 4)
+
+[sub_resource type="Animation" id="Animation_23lac"]
+resource_name = "wall_slide"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("Atlas_wall_slide_0")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PlayerAnimator/Sprite2D:region_enabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PlayerAnimator/Sprite2D:offset")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uq15r"]
+_data = {
+&"RESET": SubResource("Animation_6f3ly"),
+&"attack_left": SubResource("Animation_attack_left"),
+&"attack_right": SubResource("Animation_attack_right"),
+&"dash": SubResource("Animation_38rej"),
+&"fall": SubResource("Animation_gw21u"),
+&"idle": SubResource("Animation_32pi5"),
+&"jump": SubResource("Animation_jwch5"),
+&"move": SubResource("Animation_gt1i5"),
+&"run": SubResource("Animation_w3t24"),
+&"wall_climb": SubResource("Animation_t1xgp"),
+&"wall_slide": SubResource("Animation_23lac")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4c802"]
+radius = 7.0
+height = 32.0
+
+[node name="Player" type="CharacterBody2D" unique_id=81142486 groups=["main_player"]]
+collision_mask = 768
+floor_snap_length = 4.0
+platform_on_leave = 2
+script = ExtResource("1_8v6ty")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1588891373]
+process_physics_priority = 20
+offset = Vector2(0, -15)
+zoom = Vector2(4, 4)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 12.0
+script = ExtResource("camera")
+
+[node name="PlayerAnimator" type="Node2D" parent="." unique_id=965103782 node_paths=PackedStringArray("player_controller", "animation_player", "sprite")]
+scale = Vector2(0.6666667, 0.6666667)
+script = ExtResource("2_1cegp")
+player_controller = NodePath("..")
+animation_player = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerAnimator" unique_id=530879240]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_uq15r")
+autoplay = &"idle"
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerAnimator" unique_id=263722188]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(0, -11.5)
+texture = SubResource("Atlas_RESET_0")
+offset = Vector2(0, 1)
+region_rect = Rect2(0, 0, 32, 50)
+
+[node name="MotionPose" type="Sprite2D" parent="PlayerAnimator" unique_id=1761142628]
+visible = false
+texture_filter = 1
+texture = ExtResource("motion")
+offset = Vector2(0, 1)
+hframes = 10
+vframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1189603617]
+position = Vector2(0, -8)
+shape = SubResource("CapsuleShape2D_4c802")
+
+[node name="Grapple" type="Node2D" parent="." unique_id=73833963]
+z_index = 1
+script = ExtResource("grapple")

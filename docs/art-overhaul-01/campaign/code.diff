@@ -1,0 +1,1073 @@
+--- a/scenes/game/main_game.gd
++++ b/scenes/game/main_game.gd
+@@ -40,8 +40,6 @@
+ 			hero.tether_borrowed = level_path == CAMPAIGN.SHAFT
+ 			hero.tether_enabled = hero.tether_borrowed or "grapple" in CAMPAIGN.modules(level_path)
+ 		level_holder.add_child(level)
+-		if not level_path in [CAMPAIGN.OFFICE, CAMPAIGN.WORKSHOP] and CAMPAIGN.chapter_of(level_path) and not level_path.contains("/house/"):
+-			level.add_child(preload("res://scenes/levels/campaign/city_detail.gd").new())
+ 
+ func _clear_current_level() -> void:
+ 	for child in level_holder.get_children():
+--- a/scenes/entities/player/grapple.gd
++++ b/scenes/entities/player/grapple.gd
+@@ -118,7 +118,10 @@
+ 		draw_line(port, end, Color("131e24"), 3.0)
+ 		draw_line(port, end, Color("f9edb7") if catch_flash > 0.0 and not Global.reduced_flash else Color("a8d7b8"), 1.0)
+ 		var thread := port.lerp(end,clampf(1.0-catch_flash/0.16,0,1))
+-		draw_circle(thread,1.8,Color("d4a669"))
++		for i in range(6,int(port.distance_to(thread)),8):
++			var joint := port+port.direction_to(thread)*i
++			draw_texture_rect_region(preload("res://assets/art/environment16/atlases/masonry.png"),Rect2(joint.round()-Vector2.ONE,Vector2(3,3)),Rect2(1,210,3,3))
++		draw_texture(preload("res://assets/art/environment16/campaign/props/claw.png"),thread.round()-Vector2(8,5))
+ 		if catch_flash > 0.0:
+ 			draw_arc(end, 7.0 + (0.16 - catch_flash) * 31.0, 0.0, TAU, 12,
+ 				Color(1.0, 0.88, 0.62, catch_flash / 0.16), 1.0)
+--- a/scenes/levels/campaign/instruments.gd
++++ b/scenes/levels/campaign/instruments.gd
+@@ -9,6 +9,10 @@
+ const RELAY := preload(ROOT+"relay.png")
+ var room
+ var office: bool
++var district := false
++var guards: Array[Sprite2D] = []
++var voice: Sprite2D
++var transcript: Label
+ var gate: Sprite2D
+ var socket: Sprite2D
+ var pad: Sprite2D
+@@ -54,6 +58,47 @@
+ func _ready() -> void:
+ 	room = get_parent().get_parent()
+ 	office = room.has_node("TutorialController")
++	var main := get_tree().current_scene
++	if main and main.has_node("UILayer/Pause"):
++		for panel in main.get_node("UILayer/Pause").find_children("*","PanelContainer",true,false):
++			_frame(panel,18)
++	district = not office and not room.has_node("AccessBarrier")
++	if district:
++		_district()
++	else:
++		_first_rooms()
++	if office: return
++	if main and main.has_node("UILayer/HUD"):
++		var hud = main.get_node("UILayer/HUD")
++		for path in ["TopBar/Objective","TopBar/Level","BottomBar/Dash"]:
++			_frame(hud.get_node(path),10)
++		var count: TextureRect = hud.energy_label.get_parent().get_child(0)
++		var old := count.texture
++		count.texture = preload(ROOT+"capsule.png")
++		var wake := TextureRect.new()
++		dash_icon = wake
++		wake.texture = _region(WAKE,Rect2(0,0,48,16))
++		wake.mouse_filter = Control.MOUSE_FILTER_IGNORE
++		hud.dash_label.add_child(wake)
++		wake.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
++		wake.offset_left = -48
++		wake.offset_right = 0
++		wake.offset_top = -8
++		wake.offset_bottom = 8
++		var old_fill: StyleBox = hud.dash_bar.get_theme_stylebox("fill")
++		var had_fill: bool = hud.dash_bar.has_theme_stylebox_override("fill")
++		var fill := StyleBoxTexture.new()
++		fill.texture = _region(WAKE,Rect2(0,0,48,16))
++		fill.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
++		hud.dash_bar.add_theme_stylebox_override("fill",fill)
++		restored.append(func():
++			if is_instance_valid(count):
++				count.texture = old
++				if had_fill: hud.dash_bar.add_theme_stylebox_override("fill",old_fill)
++				else: hud.dash_bar.remove_theme_stylebox_override("fill")
++			if is_instance_valid(wake): wake.queue_free())
++
++func _first_rooms() -> void:
+ 	door = room.get_node("ExitDoor/Visual")
+ 	door.texture = preload(ROOT+"oak_open.png") if office else preload(ROOT+"freight_open.png")
+ 	door.hframes = 4
+@@ -62,12 +107,9 @@
+ 	lamp = _part(room.get_node("ExitDoor"),SIGNAL,1,Vector2.ZERO)
+ 	lamp.global_position = door.global_position + Vector2(-20,-48)
+ 	lamp.z_index = -4
+-	var main := get_tree().current_scene
+-	if main and main.has_node("UILayer/Pause"):
+-		for panel in main.get_node("UILayer/Pause").find_children("*","PanelContainer",true,false):
+-			_frame(panel,18)
+ 	if office:
+ 		_frame(room.tutorial_ui.panel,12)
++		_portrait(room.tutorial_ui.dialogue)
+ 		for target in room.interaction_targets:
+ 			var visual: Sprite2D = target.get_node("Visual")
+ 			var pin := _part(visual,RELAY,1,Vector2(11,-27))
+@@ -107,35 +149,43 @@
+ 		icon.texture_filter = TEXTURE_FILTER_NEAREST
+ 		cells.append(icon)
+ 		item.tree_exiting.connect(_collected.bind(item))
+-	if main and main.has_node("UILayer/HUD"):
+-		var hud = main.get_node("UILayer/HUD")
+-		for path in ["TopBar/Objective","TopBar/Level","BottomBar/Dash"]:
+-			_frame(hud.get_node(path),10)
+-		var count: TextureRect = hud.energy_label.get_parent().get_child(0)
+-		var old := count.texture
+-		count.texture = preload(ROOT+"capsule.png")
+-		var wake := TextureRect.new()
+-		dash_icon = wake
+-		wake.texture = _region(WAKE,Rect2(0,0,48,16))
+-		wake.mouse_filter = Control.MOUSE_FILTER_IGNORE
+-		hud.dash_label.add_child(wake)
+-		wake.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+-		wake.offset_left = -48
+-		wake.offset_right = 0
+-		wake.offset_top = -8
+-		wake.offset_bottom = 8
+-		var old_fill: StyleBox = hud.dash_bar.get_theme_stylebox("fill")
+-		var had_fill: bool = hud.dash_bar.has_theme_stylebox_override("fill")
+-		var fill := StyleBoxTexture.new()
+-		fill.texture = _region(WAKE,Rect2(0,0,48,16))
+-		fill.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+-		hud.dash_bar.add_theme_stylebox_override("fill",fill)
+-		restored.append(func():
+-			if is_instance_valid(count):
+-				count.texture = old
+-				if had_fill: hud.dash_bar.add_theme_stylebox_override("fill",old_fill)
+-				else: hud.dash_bar.remove_theme_stylebox_override("fill")
+-			if is_instance_valid(wake): wake.queue_free())
++
++func _portrait(label: Label) -> void:
++	transcript = label
++	voice = _part(label,preload("res://assets/art/environment16/campaign/voice.png"),3,Vector2.ZERO)
++	voice.hide()
++	voice.z_index = 2
++
++func _district() -> void:
++	if "encounter" in room:
++		for node in room.layer.get_children():
++			if node is PanelContainer: _frame(node,12)
++		_portrait(room.message)
++		return
++	if room.has_node("PulsePlates"):
++		_portrait(room.hint)
++		_frame(room.get_node("RoomUI/Bottom"),10)
++		room.get_node("LiftLabel").hide()
++		var coil = room.get_node("LiftCoil")
++		coil.self_modulate.a = 0
++		pad = _part(coil,preload(ROOT+"spring.png"),4,Vector2(0,-10))
++		for item in room.get_node("Cells").get_children():
++			var icon: Sprite2D = item.get_node("Cell")
++			icon.region_enabled = false
++			icon.texture = preload(ROOT+"cell.png")
++			icon.hframes = 4
++			icon.texture_filter = TEXTURE_FILTER_NEAREST
++			cells.append(icon)
++			item.tree_exiting.connect(_collected.bind(item))
++	else:
++		_frame(room.panel,10)
++		_portrait(room.hint_label)
++	for node in room.get_children():
++		if node.is_in_group("route_drone"):
++			node.set_meta("sentinel_skin",true)
++			var guard := _part(node,preload(ROOT+"sentinel.png"),12,Vector2(0,-3))
++			guards.append(guard)
++			node.defeated.connect(func(): effect(BURST,node.global_position))
+ 
+ func _region(tex: Texture2D, rect: Rect2) -> AtlasTexture:
+ 	var slice := AtlasTexture.new()
+@@ -163,6 +213,23 @@
+ func _process(delta: float) -> void:
+ 	elapsed += delta
+ 	var pulse := int(elapsed*12)
++	if voice:
++		voice.visible = transcript.text.begins_with("Assistant:")
++		voice.frame = 2 if pulse%37==0 else pulse%2
++		voice.position = Vector2(44,-72 if "hint_label" in room else -43)
++	if district:
++		for guard in guards:
++			if is_instance_valid(guard):
++				var foe = guard.get_parent()
++				guard.flip_h = foe.heading < 0
++				guard.frame = int(foe.state)*3+pulse%3
++				guard.modulate = Color("a9ffdb") if foe.state == 3 else Color("ffac8a") if foe.state == 2 else Color.WHITE
++				guard.position.y = -1 if foe.state == 3 else -3
++		if pad:
++			pad.frame = 2 if pad.get_parent().pressed_for>0 else 0
++			for icon in cells:
++				if is_instance_valid(icon): icon.frame = pulse%4
++		return
+ 	var ready_now: bool = room.tutorial.can_exit() if office else room._exit_ready()
+ 	if ready_now != unlocked:
+ 		unlocked = ready_now
+--- a/scenes/levels/campaign/city_detail.gd
++++ b/scenes/levels/campaign/city_detail.gd
+@@ -1,98 +1,235 @@
+-extends Node2D
+-## Focal wall panel, secondary fixtures and a separate drifting foreground.
+-const FEATURES := {
+-	"area_1_lab": ["gauge", -113, -58, 18],
+-	"area_2": ["arch", 52, -110, 50],
+-	"calibration": ["valve", 246, -119, 62],
+-	"load_frame": ["arch", 98, -104, 57],
+-	"test_bay": ["clock", 193, -125, 172],
+-	"area_3": ["gauge", 153, -111, 73],
+-	"lift_well": ["window", 36, -106, 34],
+-	"counterweight": ["crest", 243, -116, 37],
+-	"bus_bars": ["bridge", 130, -110, 118],
+-	"windbreak": ["lamp", 45, -41, 20],
+-	"west_truss": ["arch", 260, -88, 85],
+-	"skybridge": ["lamp", 89, -53, 26],
+-	"gale_deck": ["crest", 18, -141, 38],
+-	"sorting_floor": ["hall", 123, -97, 150],
+-	"switchyard": ["gauge", 182, -92, 83],
+-	"press_line": ["valve", 219, -86, 74],
+-	"rolling_mill": ["window", 53, -100, 38],
+-	"signal_vault": ["arch", 95, -94, 76],
+-	"watch_room": ["vista", 149, -102, 188],
+-	"return_loop": ["clock", 166, -112, 221],
+-	"crown_channel": ["crest", 151, -102, 43],
+-	"uplink": ["bridge", 94, -103, 163],
++extends "res://scenes/levels/campaign/atelier.gd"
++
++# Props are ordered from the entrance through the middle stations to dispatch.
++const BAYS := {
++	"calibration":["bench","dial","rig","tools"],
++	"load_frame":["rig","piston","tackle","winch"],
++	"test_bay":["locker","terminal","gears","guild"],
++	"area_3":["winding","boiler","valve","tank"],
++	"lift_well":["tackle","winch","stacks","valve"],
++	"counterweight":["gears","tackle","winch","engine"],
++	"bus_bars":["dynamo","isolator","winding","turbine"],
++	"windbreak":["lamp","tower","guild","regulator"],
++	"west_truss":["tower","winch","lamp","bridge"],
++	"skybridge":["regulator","lamp","bridge","stacks"],
++	"gale_deck":["stacks","turbine","tower","lamp"],
++	"sorting_floor":["barrel","locker","records","crate"],
++	"switchyard":["winch","turbine","boiler","tackle"],
++	"press_line":["piston","engine","valve","rig"],
++	"rolling_mill":["turbine","gears","engine","stacks"],
++	"signal_vault":["wireless","records","winding","clock"],
++	"watch_room":["regulator","desk","terminal","guild"],
++	"return_loop":["clock","valve","dynamo","winding"],
++	"crown_channel":["winding","tower","isolator","regulator"],
++	"uplink":["wireless","terminal","tower","dynamo"]
+ }
+-var wind := false
+-var clock := 0.0
+-var origin: Vector2
+-var glow: GradientTexture2D
+-var dust: Node2D
++var falling: Array[Node2D] = []
++var house := false
++var shaft := false
++var district := 0
++var lever: Sprite2D
++var sender: Sprite2D
++var beacon: Sprite2D
++var light: Sprite2D
+ 
+ func _ready() -> void:
+-	var room = get_parent()
+-	var key: String = room.scene_file_path.get_file().get_basename()
+-	var f: Array = FEATURES[key]
+-	origin = room.get_node("PlayerSpawn").position + Vector2(0,8)
+-	z_index = -3
+-	wind = key in ["windbreak","west_truss","skybridge","gale_deck"]
+-	glow = GradientTexture2D.new()
+-	glow.fill = GradientTexture2D.FILL_RADIAL
+-	glow.fill_from = Vector2(0.5,0.5)
+-	glow.fill_to = Vector2(1,0.5)
+-	glow.gradient = Gradient.new()
+-	glow.gradient.colors = PackedColorArray([Color("ffb45582"),Color("fa834000")])
+-	var point := origin + Vector2(f[1],f[2])
+-	_fixture(f[0],point,f[3])
+-	if "decks" in room:
+-		for i in room.decks.size():
+-			var deck: Rect2 = room.decks[i]
+-			if i > 0 and i % 2 == 0:
+-				var pos := deck.position + Vector2(deck.size.x * 0.68,-48)
+-				if point.distance_to(pos) > 125:
+-					_fixture("lamp" if wind else ["window","valve","crest","arch","gauge"][room.theme_id],pos,24 if wind else 36)
+-			# Brass rivets and a chain below the deck, never above the walk line.
+-			for j in range(12,int(deck.size.x)-10,25):
+-				_image(load("res://assets/chapter/brick.png"),deck.position + Vector2(j,deck.size.y+6),25,Color("717383"))
+-	dust = Node2D.new()
+-	dust.z_index = 5
+-	add_child(dust)
+-	dust.draw.connect(_motes)
+-
+-func _fixture(kind: String, point: Vector2, width: float) -> void:
+-	var tex := load("res://assets/chapter/"+kind+".png") as Texture2D
+-	var size := Vector2(width,width*tex.get_height()/tex.get_width())
+-	if kind != "lamp":
+-		_image(load("res://assets/chapter/brick.png"),point,width+6,Color("534353")).scale.y = (size.y+6)/46
+-	_image(tex,point,width,Color("bbb2bd"))
+-	_image(glow,point-Vector2(0,size.y*0.28),maxf(105,width),Color.WHITE)
+-
+-func _image(tex: Texture2D, point: Vector2, width: float, color: Color) -> Sprite2D:
+-	var sprite := Sprite2D.new()
+-	sprite.texture = tex
+-	sprite.position = point.round()
+-	sprite.scale = Vector2.ONE * width / tex.get_width()
+-	sprite.modulate = color
+-	add_child(sprite)
+-	return sprite
+-
+-func _process(delta: float) -> void:
+-	clock += delta
+-	dust.queue_redraw()
+-
+-func _motes() -> void:
+-	var center := get_viewport().get_camera_2d().get_screen_center_position()
+-	for i in 42:
+-		var drift := Vector2(-60,98) if wind else Vector2(4+i%6,-7-i%4)
+-		var point := (Vector2(i*149,i*i*47)+drift*clock-center*1.12).posmodv(Vector2(640,380))+center-Vector2(320,190)
+-		dust.draw_line(point,point+drift.normalized()*(7 if wind else 1.4),Color("a7dbef45") if wind else Color("ffc68662"))
+-	if wind:
+-		for band in 2:
+-			var drift := fposmod(clock*12+band*350,710)-355
+-			dust.draw_line(center+Vector2(drift,65+band*14),center+Vector2(drift+225,58+band*14),Color("badfed0a"),15)
++	room = get_parent()
++	key = room.scene_file_path.get_file().get_basename()
++	name = "Environment16"
++	texture_filter = TEXTURE_FILTER_NEAREST
++	halo = _falloff(Color("ffb66382"))
++	shade = _falloff(Color("050614e8"))
++	house = "encounter" in room
++	shaft = key == "area_3"
++	if house:
++		_hall()
++	else:
++		district = 1 if shaft else room.theme_id
++		_sector()
++	for child in room.get_children():
++		if child.is_in_group("grapple_anchor"):
++			_suspend(child.position-Vector2(0,6),-27 if house else -280)
++		if child.is_in_group("route_lift") or child.name == &"RailLift":
++			var start: Vector2 = child.position+Vector2(child.lamp_center,4)
++			var steps := ceili(child.travel.length()/8.0)
++			for i in range(steps+1):
++				_put("trolley",start.x+child.travel.x*i/steps,start.y+child.travel.y*i/steps,-32,Color("696681"))
++	var devices := preload("res://scenes/levels/campaign/instruments.gd").new()
++	devices.name = "Instruments"
++	add_child(devices)
++
++func _sector() -> void:
++	var bounds: Rect2 = Rect2(0,-180,1056,448) if shaft else room.bounds
++	var width := ceili(bounds.size.x)
++	var top := floori(bounds.position.y)
++	var bottom := ceili(bounds.end.y)
++	var floors: Array = []
++	if shaft:
++		room.get_node("Surroundings").hide()
++		room.get_node("Scenery").hide()
++		for body in room.get_node("Architecture").get_children():
++			if body.size.x > 60 and not body.hazard_surface:
++				floors.append(Rect2(body.position,body.size))
++		var door: Sprite2D = room.get_node("ExitDoor/Visual")
++		door.texture = preload("res://assets/art/environment16/devices/freight_open.png")
++		door.hframes = 4
++		door.position = Vector2(0,-32)
++		door.scale = Vector2.ONE
++		door.z_index = -5
++		room.get_node("ExitDoor/Status").hide()
++	else:
++		floors = room.decks
++		if room.switch_at.is_finite(): lever = _put("lever",room.switch_at.x,room.switch_at.y,-4)
++		if room.relay_at.is_finite():
++			sender = _put("wireless",room.relay_at.x,room.relay_at.y,-4)
++			beacon = _put("winding",room.relay_at.x,room.relay_at.y-40,-8)
++		for point in room.chargers:
++			var charge := _put("winding",point.x,point.y+12,1)
++			var loop := charge.create_tween().set_loops()
++			loop.tween_property(charge,"modulate",Color("72e7cb"),0.45)
++			loop.tween_property(charge,"modulate",Color.WHITE,0.45)
++	light = _put("sconce",room.door.position.x-21,room.door.position.y-24,-4)
++	if district != 2:
++		var tint: Color = [Color("787994"),Color("535d7a"),Color.WHITE,Color("74576a"),Color("68627d")][district]
++		_walls(-32,top-32,ceili(width/32.0)+2,ceili(bounds.size.y/32.0)+3,[0,3,1,1,0][district],tint,5)
++		for y in range(top+60,bottom,144):
++			_course([10,8,6,6,10][district],Vector2(0,y),width,-40,Color("867c88"))
++		var pitch: int = [184,158,180,210,168][district]
++		for x in range(16,width,pitch):
++			_column("pier" if district==4 else "girder",x,bottom,ceili(bounds.size.y/32.0))
++			for y in range(top+120,bottom,144):
++				if district==1:
++					_put("valve",x+35,y,-35,Color("8688a4"))
++					_put("turbine",x+103,y,-37,Color("777992"))
++				else:
++					if key in ["watch_room","test_bay","rolling_mill"] and x < 220:
++						_put("regulator",x+88,y,-37,Color("998c91"))
++						continue
++					for dx in [65,110]:
++						_put("amber" if district==4 else "glass",x+dx,y,-38,Color("9291ab"))
++	var bay: Array = BAYS[key]
++	for i in floors.size():
++		var deck: Rect2 = floors[i]
++		var x := roundi(deck.get_center().x)
++		var y := roundi(deck.position.y)
++		if deck.size.x < 38: continue
++		var support := "pier" if district in [2,4] else "girder"
++		for side in [-1,1]:
++			var foot := roundi(x+side*maxf(0,deck.size.x*0.5-18))
++			_column(support,foot,bottom, maxi(1,ceili((bottom-y-16)/32.0)))
++		if district == 2:
++			_put("bridge",x,y+78,-31,Color("a99bb1"))
++		var station: int = roundi(3.0*i/maxi(1,floors.size()-1))
++		var prop: String = bay[station]
++		if prop == "tackle":
++			_suspend(Vector2(x-15,y-114),top)
++		var high := prop in ["tools","clock","dial","guild","tackle","piston"]
++		_put(prop,x-15,y-55 if high else y,-24,Color("aba9b6"))
++		if deck.size.x >= 90:
++			if district == 2:
++				_put("lamp",x+35,y,-22)
++				_pool(x+35,y-49,112,111,false,-23)
++			else:
++				_lamp(x+34,y-67)
++				if district in [0,3]: _put("barrel",x+23,y,-14)
++	_landmark()
++	if not shaft:
++		for hood in room.overhangs: _suspend(hood.get_center(),top)
++		for press in room.presses:
++			var mount := Vector2(press.x+press.z/2,press.y-110)
++			_suspend(mount,top)
++			var vent := preload("res://scenes/objects/trials/duct_exhaust.gd").new()
++			vent.position = mount + Vector2(9,-16)
++			vent.z_index = -7
++			add_child(vent)
++
++# Distinct construction at each approach, placed behind the play line.
++func _landmark() -> void:
++	var steel := Color("92869e")
++	match key:
++		"calibration":
++			_put("plan",102,85,-20)
++			_put("limb",91,156,-18)
++		"load_frame":
++			_put("tackle",110,65,-32,steel)
++			_put("valve",25,128,-32,steel)
++		"test_bay":
++			_put("tools",109,85,-25)
++		"area_3", "bus_bars":
++			_course(8,Vector2(0,22),420,-29,steel)
++			_put("winding",127,47,-25)
++		"lift_well":
++			_put("tower",111,154,-35,steel)
++			_suspend(Vector2(111,91),-255)
++		"counterweight":
++			_put("tackle",134,111,-25)
++			_suspend(Vector2(134,49),-225)
++		"windbreak","west_truss","gale_deck","skybridge":
++			_put("stacks" if key=="skybridge" else "tower",240,267,-70,Color("686279"))
++		"sorting_floor":
++			_put("records",116,160,-28,steel)
++		"switchyard":
++			_put("tackle",136,70,-25)
++			_suspend(Vector2(136,9),-170)
++		"press_line","rolling_mill":
++			_course(8,Vector2(0,18),420,-35,steel)
++			_put("valve",115,85,-32,steel)
++		"signal_vault":
++			_put("records",49,155,-34,steel)
++		"watch_room":
++			_put("drapes",148,121,-32,steel)
++		"return_loop":
++			_put("turbine",112,81,-30,steel)
++		"crown_channel":
++			_put("lustre",121,51,-28)
++			_pool(121,33,138,140,false,-29)
++		"uplink":
++			_put("wireless",93,92,-27)
++			_put("winding",93,55,-27)
++			_course(10,Vector2(62,92),65,-28,steel,8)
++
++func _hall() -> void:
++	_walls(-304,-224,33,20,5 if key=="archive" else 0,Color("635971"))
++	_course(10,Vector2(-304,-25),1056,-28)
++	_course(14,Vector2(-304,152),1056,-3)
++	_course(10,Vector2(-304,168),1056,-4)
++	for x in [9,104,314,411]:
++		_column("pier",x,152,5)
++		_lamp(x,89)
++	for x in [54,151,268,364]:
++		_put("amber",x,73,-36,Color("ceacc0"))
++		if key == "archive": _put("records",x,152,-20)
++		elif key == "study": _put("drapes",x,137,-26,Color("ab869a"))
++		else: _put("planter",x,152,-20)
++	_put("lustre",210,43,-20)
++	_pool(210,24,170,140,false,-23)
++	_put({"archive":"desk","study":"throne","vestibule":"regulator"}[key],210,152,-15)
++	if key == "study":
++		room.door.hide()
++		# Keep the walk line and the combatants anchored during demolition.
++		for section in get_children():
++			if section is Node2D and section.z_index <= -18 and section != wall:
++				section.set_meta("rest_y",section.position.y)
++				falling.append(section)
++		for x in [125,295]: _put("guild",x,69,-19)
++	elif key == "archive":
++		for x in [78,186,238,341]: _put("library",x,152,-26,Color("8f7b87"))
++	else:
++		for x in [56,362]: _put("drapes",x,138,-30,Color("907081"))
++
++func _process(_delta: float) -> void:
++	if house:
++		if room.collapse > 0.0:
++			for section in falling:
++				section.position.y = float(section.get_meta("rest_y")) + roundf(room.collapse)
+ 		return
+-	if get_parent().scene_file_path.ends_with("area_1_lab.tscn"): return
+-	for i in 4:
+-		var t := fposmod(clock*0.44+i*0.25,1.0)
+-		dust.draw_circle(origin+Vector2(77+sin(t*5)*5,6-54*t),3+8*t,Color(0.74,0.91,0.98,0.09*(1.0-t)))
++	var ready_now: bool = room._exit_ready() if shaft else room._is_gate_open()
++	light.modulate = Color("83ffbb") if ready_now else Color("ff6755")
++	if shaft:
++		room.get_node("ExitDoor/Visual").frame = 3 if ready_now else 0
++	if lever:
++		lever.flip_h = room.isolated
++		lever.modulate = Color("87ecce") if room.isolated else Color.WHITE
++	if sender:
++		sender.modulate = Color("8affe4") if room.relay_online else Color.WHITE
++		beacon.modulate = Color.WHITE if room.relay_online else Color("625372")
+--- a/scenes/levels/campaign/route_room.gd
++++ b/scenes/levels/campaign/route_room.gd
+@@ -8,9 +8,8 @@
+ const DRONE = preload("res://scenes/objects/trials/patrol_drone.gd")
+ const RAM = preload("res://scenes/objects/trials/press_ram.gd")
+ const SHUTTER = preload("res://scenes/objects/trials/isolation_shutter.gd")
+-const ART = preload("res://scenes/levels/campaign/route_art.gd")
++const ART = preload("res://scenes/levels/campaign/city_detail.gd")
+ const IMPACT = preload("res://scenes/objects/trials/impact.gd")
+-const HATCHES = preload("res://assets/campaign/architecture/chapter_hatches.png")
+ const MARK = preload("res://assets/trials/checkpoint.tres")
+ const TRIP = preload("res://assets/trials/trip.tres")
+ const WIND = preload("res://assets/campaign/gantry.tres")
+@@ -84,15 +83,6 @@
+ 
+ func _ready() -> void:
+ 	camera.zoom = Vector2(2.65, 2.65)
+-	scenery = ART.new()
+-	scenery.room = self
+-	scenery.z_index = -6 if set_dressing == null else -4
+-	add_child(scenery)
+-	if set_dressing:
+-		var dressing := set_dressing.instantiate()
+-		add_child(dressing)
+-		if theme_id == 2:
+-			_add_skyline(dressing)
+ 	for rect in decks:
+ 		_make_deck(rect, false)
+ 	for rect in ledges:
+@@ -129,10 +119,10 @@
+ 		relay_console = _make_trigger(relay_at - Vector2(0, 15), Vector2(32, 32))
+ 	door = _make_trigger(door_at - Vector2(0, 16), Vector2(26, 34))
+ 	door_sprite = Sprite2D.new()
+-	door_sprite.texture = HATCHES
+-	door_sprite.hframes = 5
+-	door_sprite.vframes = 2
+-	door_sprite.position.y = -4
++	door_sprite.texture = preload("res://assets/art/environment16/devices/freight_open.png")
++	door_sprite.hframes = 4
++	door_sprite.z_index = -5
++	door_sprite.position.y = -16
+ 	door.add_child(door_sprite)
+ 	_refresh_gate()
+ 	_build_ui()
+@@ -146,21 +136,21 @@
+ 	if game != null and game.has_node("UILayer/HUD"):
+ 		game.get_node("UILayer/HUD").configure_trial(true, false)
+ 	Global.pause_state_changed.connect(func(paused: bool): room_ui.visible = not paused)
++	scenery = ART.new()
++	add_child(scenery)
++	if theme_id == 2: _add_skyline(scenery)
+ 	if not line.is_empty():
+ 		_show(line, 3.4)
+ 
+ func _add_skyline(dressing: Node) -> void:
+-	for layer in dressing.get_children():
+-		if layer is Parallax2D:
+-			layer.modulate = Color(0.65, 0.76, 0.88, 0.58)
+ 	var skyline := Parallax2D.new()
+ 	skyline.name = "DistantDistrict"
+ 	var sector := ["windbreak","west_truss","skybridge","gale_deck"].find(scene_file_path.get_file().get_basename())
+ 	skyline.scroll_scale = Vector2(0.14 + sector * 0.035, 0.12)
+ 	dressing.add_child(skyline)
+-	dressing.move_child(skyline, dressing.get_node("Dusk").get_index() + 1)
++	skyline.z_index = -95
+ 	var city := Sprite2D.new()
+-	city.texture = preload("res://assets/campaign/city_dusk.png")
++	city.texture = preload("res://assets/art/environment16/sky/vesper.png")
+ 	city.modulate = [Color("c4c7e1df"),Color("eabca5df"),Color("97c3d6e0"),Color("ba9bbfee")][sector]
+ 	city.flip_h = sector in [1,3]
+ 	skyline.add_child(city)
+@@ -397,7 +387,11 @@
+ 	_cue(MARK)
+ 
+ func _refresh_gate() -> void:
+-	door_sprite.frame = theme_id + (5 if _is_gate_open() else 0)
++	var next_frame := 3 if _is_gate_open() else 0
++	if not is_node_ready():
++		door_sprite.frame = next_frame
++	elif door_sprite.frame != next_frame:
++		door_sprite.create_tween().tween_property(door_sprite,"frame",next_frame,0.18)
+ 
+ func _is_gate_open() -> bool:
+ 	return drone_count == 0 and (relay_console == null or relay_online)
+--- a/scenes/levels/campaign/atelier.gd
++++ b/scenes/levels/campaign/atelier.gd
+@@ -2,6 +2,23 @@
+ ## Decorative layer only. All positions are in the original gameplay coordinates.
+ const WALL := preload("res://assets/art/environment16/atlases/masonry.png")
+ const ART := {
++	"lamp": preload("res://assets/art/environment16/architecture/lamp.png"),
++	"bridge": preload("res://assets/art/environment16/campaign/props/bridge.png"),
++	"claw": preload("res://assets/art/environment16/campaign/props/claw.png"),
++	"drapes": preload("res://assets/art/environment16/campaign/props/drapes.png"),
++	"isolator": preload("res://assets/art/environment16/campaign/props/isolator.png"),
++	"lever": preload("res://assets/art/environment16/campaign/props/lever.png"),
++	"lustre": preload("res://assets/art/environment16/campaign/props/lustre.png"),
++	"piston": preload("res://assets/art/environment16/campaign/props/piston.png"),
++	"records": preload("res://assets/art/environment16/campaign/props/records.png"),
++	"regulator": preload("res://assets/art/environment16/campaign/props/regulator.png"),
++	"stacks": preload("res://assets/art/environment16/campaign/props/stacks.png"),
++	"throne": preload("res://assets/art/environment16/campaign/props/throne.png"),
++	"tower": preload("res://assets/art/environment16/campaign/props/tower.png"),
++	"trolley": preload("res://assets/art/environment16/campaign/props/trolley.png"),
++	"turbine": preload("res://assets/art/environment16/campaign/props/turbine.png"),
++	"winding": preload("res://assets/art/environment16/campaign/props/winding.png"),
++	"wireless": preload("res://assets/art/environment16/campaign/props/wireless.png"),
+ 	"amber": preload("res://assets/art/environment16/architecture/amber.png"),
+ 	"freight": preload("res://assets/art/environment16/architecture/freight.png"),
+ 	"girder": preload("res://assets/art/environment16/architecture/girder.png"),
+--- a/scenes/levels/house/pulse.gd
++++ b/scenes/levels/house/pulse.gd
+@@ -25,7 +25,6 @@
+ 		global_position = end
+ 
+ func _draw() -> void:
+-	var color := Color("71eff0") if friendly else Color("ff7a54")
+-	draw_line(-velocity.normalized()*14,Vector2.ZERO,Color(color,0.55),2)
+-	draw_circle(Vector2.ZERO,3,color)
+-	draw_circle(Vector2.ZERO,1,Color.WHITE)
++	var spark := preload("res://assets/art/environment16/campaign/charged.png") if friendly else preload("res://assets/art/environment16/campaign/hostile.png")
++	draw_set_transform(Vector2.ZERO,velocity.angle())
++	draw_texture(spark,Vector2(-14,-4))
+--- a/scenes/levels/house/house.gd
++++ b/scenes/levels/house/house.gd
+@@ -55,12 +55,15 @@
+ 		var ring := preload("res://scenes/objects/trials/grapple_anchor.gd").new()
+ 		ring.position = Vector2(x,21)
+ 		add_child(ring)
+-	door.texture = preload("res://assets/chapter/door.png")
++	door.texture = preload("res://assets/art/environment16/devices/oak_open.png")
++	door.hframes = 4
++	door.z_index = -5
+ 	door.position = door_at-Vector2(0,32)
+ 	add_child(door)
+ 	door.modulate = Color("867279")
+ 	_panel()
+ 	_begin()
++	add_child(preload("res://scenes/levels/campaign/city_detail.gd").new())
+ 
+ func _solid(at: Vector2, size: Vector2) -> void:
+ 	var body := StaticBody2D.new()
+@@ -231,7 +234,8 @@
+ 		_say("Jump the incoming pulse." if encounter==0 else "Dash through the shield or wait for the guard to tire.",2.2)
+ 	else:
+ 		cleared = true
+-		door.modulate = Color("a2ffdd")
++		door.modulate = Color.WHITE
++		door.create_tween().tween_property(door,"frame",3,0.22)
+ 		Global.audio.cue("ratchet")
+ 
+ func _finale(delta: float) -> void:
+@@ -259,38 +263,3 @@
+ 			cleared = true
+ 			_advance()
+ 
+-func _draw() -> void:
+-	draw_set_transform(Vector2(0,collapse))
+-	var base := Color("111422")
+-	draw_rect(Rect2(-780,-460,2000,1100),base)
+-	var art := [preload("res://assets/chapter/arch.png"),preload("res://assets/chapter/lantern.png"),preload("res://assets/chapter/hall.png")][encounter] as Texture2D
+-	for i in range(-1,4):
+-		var x := 140*i
+-		var panel := art
+-		if i == 1:
+-			panel = [preload("res://assets/chapter/vista.png"),preload("res://assets/chapter/arch.png"),preload("res://assets/chapter/clock.png")][encounter]
+-		elif i == 2:
+-			panel = [preload("res://assets/chapter/lantern.png"),preload("res://assets/chapter/hall.png"),preload("res://assets/chapter/arch.png")][encounter]
+-		draw_texture_rect(panel,Rect2(x,-23,140,175),false,Color("938eaa"))
+-		if i == 1 and encounter != 1:
+-			for y in [35,89]:
+-				draw_line(Vector2(x,y),Vector2(x+140,y),base,4)
+-			for offset in [45,95]:
+-				draw_line(Vector2(x+offset,-24),Vector2(x+offset,152),base,4)
+-		draw_rect(Rect2(x,82,140,70),Color("0c102550"))
+-		for row in 6:
+-			draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(x-10,-24+row*30,20,30),false)
+-		draw_texture_rect(preload("res://assets/chapter/crest.png"),Rect2(x-11,-9,23,58),false)
+-		if i<1 or i>2: continue
+-		var point := Vector2(119 if i==1 else 300,21)
+-		draw_line(point,point-Vector2(0,65),Color("b79268"),2)
+-	for i in range(-1,10):
+-		draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(i*48,152,48,46),false)
+-	draw_rect(Rect2(0,-29,420,9),Color("3a2b36"))
+-	draw_line(Vector2.ZERO-Vector2(0,20),Vector2(420,-20),Color("b38652"),2)
+-	draw_line(Vector2(-12,153),Vector2(432,153),Color("dcac73"),3)
+-	draw_rect(Rect2(-48,167,545,40),Color("111422bc"))
+-	if final_time > 9:
+-		for i in 58:
+-			var p := Vector2(i*79%420,fposmod((final_time-9)*(150+i*3)+i*54,240)-50)
+-			draw_texture_rect(preload("res://assets/chapter/brick.png"),Rect2(p,Vector2(9+i%13,8)),false)
+--- a/scenes/levels/house/syndicate.gd
++++ b/scenes/levels/house/syndicate.gd
+@@ -2,7 +2,8 @@
+ 
+ const FX = preload("res://scenes/objects/trials/impact.gd")
+ const NAMES := ["Collector","Lookout","Piston runner","House guard","The Director"]
+-const SPRITES := [2,1,3,1,3]
++const CHIEF_ART := preload("res://assets/art/environment16/campaign/chief.png")
++const CREW := preload("res://assets/art/environment16/campaign/retinue.png")
+ const HEALTH := [3,3,4,4,9]
+ enum { CLOSE, SHOT, RAM, SHIELD, CHIEF }
+ var role: int
+@@ -36,24 +37,40 @@
+ 	box.shape = shape
+ 	add_child(box)
+ 	add_child(skin)
+-	skin.scale = Vector2.ONE * 0.48
+-	skin.position.y = -15
++	skin.texture = CHIEF_ART if role == CHIEF else CREW
++	skin.hframes = 3 if role == CHIEF else 4
++	skin.vframes = 2 if role == CHIEF else 4
++	skin.position.y = -16 if role == CHIEF else -8
+ 	skin.texture_filter = TEXTURE_FILTER_NEAREST
+ 	skin.show_behind_parent = true
+-	if role == SHIELD: skin.modulate = Color("99c8ea")
+-	if role == CHIEF: skin.modulate = Color("e9ab89")
+ 	_play("Idle")
+ 
+ func _play(action: String) -> void:
+ 	if action != animation:
+ 		animation = action
+-		reel = 0
+-		skin.texture = load("res://assets/game_assets/characters/Gangsters_%d/%s.png" % [SPRITES[role],action])
+-		skin.hframes = skin.texture.get_width() >> 7
++		reel = 0.0
+ 	skin.flip_h = face < 0
+-	var loop := action in ["Walk","Idle"]
+-	var frame := int(reel*12)
+-	skin.frame = frame % skin.hframes if loop else mini(frame,skin.hframes-1)
++	var pose := 0
++	if role == CHIEF:
++		if hp <= 0: pose = 5
++		elif mode == "warn": pose = 3 if pattern == "quake" else 1
++		elif mode == "strike": pose = 4 if pattern == "quake" else 2
++		elif mode == "open" or stagger>0: pose = 1
++		skin.modulate = [Color.WHITE,Color("ffcea4"),Color("ff9682")][phase-1] if armoured() else Color("a9f3ea")
++		skin.frame = pose
++	else:
++		if action == "Walk": pose = int(reel*9)%2
++		if mode == "warn": pose = 1
++		if mode == "strike": pose = 2
++		if action in ["Hurt","Dead"]: pose = 3
++		skin.frame = role*4+pose
++		if hp <= 0:
++			var fall := clampf(reel*4,0,1)
++			skin.rotation = -face*fall*1.48
++			skin.position.y = -8+roundf(fall*11)
++	skin.position.x = face*(4 if mode=="strike" else -2 if stagger>0 else 0)
++	if hp>0 and action=="Idle" and mode=="hunt":
++		skin.position.y = (-16 if role==CHIEF else -8) - roundf(sin(reel*4)*0.55)
+ 
+ func _state(next: String, duration: float) -> void:
+ 	mode = next
+@@ -139,26 +156,11 @@
+ 
+ func _draw() -> void:
+ 	if not hp: return
+-	if role in [CHIEF,RAM,SHIELD]:
+-		var joint := Vector2(face*(13+2*sin(reel*7)),0)
+-		draw_line(Vector2(-face*5,-8),joint,Color("1a1b29"),8)
+-		draw_line(Vector2(-face*5,-9),joint,Color("a97147"),4)
+-		draw_circle(joint,6,Color("272235"))
+-		draw_arc(joint,5,0,TAU,10,Color("dfa763"),2)
+-		draw_circle(joint,2,Color("ff9564") if armoured() else Color("8affe4"))
+-		if role == CHIEF:
+-			for side in [-1,1]:
+-				var pin := Vector2(10*side,-11)
+-				draw_line(pin,Vector2(side*8,14),Color("332735"),6)
+-				draw_line(pin,Vector2(side*8,14),Color("996342"),2)
+-				draw_circle(pin,7,Color("513844"))
+-				draw_arc(pin,6,0,TAU,10,Color("efbb77"),1)
+-				draw_circle(pin,phase,Color("ff7148"))
+-				for tooth in 6:
+-					var v := Vector2.from_angle(tooth*TAU/6+reel*side*phase)
+-					draw_line(pin+v*5,pin+v*8,Color("bc864f"),2)
+-			draw_texture_rect(preload("res://assets/chapter/director.png"),Rect2(-6,-23,12,13),false)
+-		if armoured(): draw_arc(Vector2.ZERO,23, -1.1 if face>0 else 2.04,1.1 if face>0 else 4.24,15,Color("87d8f8"),1.5)
++	if role == CHIEF:
++		for i in phase:
++			draw_texture_rect_region(preload("res://assets/art/environment16/devices/relay.png"),Rect2(-10+i*7,-46,7,7),Rect2(3 if armoured() else 51,0,7,7))
++	if armoured():
++		draw_arc(Vector2.ZERO,23,-1.1 if face>0 else 2.04,1.1 if face>0 else 4.24,15,Color("87d8f8"),1.5)
+ 	if mode in ["warn","strike"]:
+ 		var ink := Color("ffa659") if mode=="warn" else Color("fc6347")
+ 		var end := Vector2(42*face,0)
+@@ -168,4 +170,4 @@
+ 			draw_line(Vector2(-position.x,13),Vector2(420-position.x,13),ink,3 if mode=="warn" else 12)
+ 		else:
+ 			draw_line(Vector2.ZERO,end,Color(ink,0.65),1.5 if mode=="warn" else 3)
+-		draw_arc(Vector2(0,-32),6,-PI/2,-PI/2+TAU*elapsed/maxf(0.01,elapsed+seconds),18,ink,2)
++		draw_arc(Vector2(0,-55 if role==CHIEF else -32),6,-PI/2,-PI/2+TAU*elapsed/maxf(0.01,elapsed+seconds),18,ink,2)
+--- a/scenes/levels/world_1/trials/trial_level.gd
++++ b/scenes/levels/world_1/trials/trial_level.gd
+@@ -85,6 +85,8 @@
+ 		player.grapple.swing_released.connect(_calibrate_reel)
+ 	_show_room_ui(Global.is_paused)
+ 	_show_message(arrival_hint.format({"charge": _key_hint("charge"), "dash": _key_hint("dash")}), 4.0)
++	if bench == null:
++		add_child(preload("res://scenes/levels/campaign/city_detail.gd").new())
+ 
+ func _calibrate_reel() -> void:
+ 	if reel_calibrated or finishing or respawn_pending:
+--- a/scenes/objects/trials/grapple_anchor.gd
++++ b/scenes/objects/trials/grapple_anchor.gd
+@@ -10,12 +10,7 @@
+ 	add_to_group("grapple_anchor")
+ 
+ func _draw() -> void:
+-	var outline := PackedVector2Array([Vector2(-7, -3), Vector2(-3, -7), Vector2(3, -7),
+-		Vector2(7, -3), Vector2(7, 3), Vector2(3, 7), Vector2(-3, 7), Vector2(-7, 3)])
+-	draw_colored_polygon(outline, Color("18262b"))
+-	draw_arc(Vector2.ZERO, 5.0, 0.0, TAU, 8, Color("8fddc1"), 2.0)
+-	draw_rect(Rect2(-1, -1, 2, 2), Color("e8f4c0"))
+-	draw_rect(Rect2(-2, -11, 4, 5), Color("506764"))
++	draw_texture(preload("res://assets/art/environment16/campaign/ring.png"),Vector2(-8,-8))
++	draw_texture_rect_region(preload("res://assets/art/environment16/devices/relay.png"),Rect2(-3,-3,7,7),Rect2(51 if highlighted else 19,0,7,7))
+ 	if highlighted:
+-		draw_arc(Vector2.ZERO, 9.0, 0.0, TAU, 16, Color("d5fbd6"), 1.0)
+-		draw_rect(Rect2(-1, 10, 2, 3), Color("d5fbd6"))
++		draw_arc(Vector2.ZERO,10,0,TAU,16,Color("98fbd6"),1)
+--- a/scenes/objects/trials/deck.gd
++++ b/scenes/objects/trials/deck.gd
+@@ -1,10 +1,5 @@
+ @tool
+ extends Node2D
+-
+-const ATLAS: Texture2D = preload("res://assets/campaign/architecture/deck_materials.png")
+-const PANELS := [2, 0, 7, 6, 3, 2, 1, 6]
+-const BASE := [Color("382b2b"), Color("293a3b"), Color("29343e"), Color("43312a"), Color("343641")]
+-const EDGE := [Color("d5ae7f"), Color("adbfaa"), Color("c4d4ce"), Color("dec196"), Color("d3c6a2")]
+ 
+ @export var size := Vector2(96, 32):
+ 	set(value):
+@@ -36,76 +31,18 @@
+ 		queue_redraw()
+ 
+ func _draw() -> void:
+-	var height := minf(size.y, 32.0)
+-	var base: Color = BASE[finish]
+-	var edge: Color = EDGE[finish]
+-	draw_rect(Rect2(Vector2.ZERO, size), base)
+-	if grip_panel or (size.y > 100.0 and size.x <= 16.0):
+-		_draw_bulkhead(base)
+-		return
+-	if hazard_surface:
+-		draw_rect(Rect2(0, 3, size.x, 1), Color("584632"))
+-		for x in range(0, int(size.x), 8):
+-			draw_rect(Rect2(x, 0, minf(4.0, size.x - x), 3), Color("ae794b"))
+-		return
+-
+-	for x in range(0, int(size.x), 16):
+-		var width := minf(16, size.x - x)
+-		var tile: int = 4 if x == 0 else (5 if x + 16 >= size.x else PANELS[floori(x / 16.0) % PANELS.size()])
+-		var source_x := tile * 16 + (16.0 - width if tile == 5 else 0.0)
+-		draw_texture_rect_region(ATLAS, Rect2(x, 0, width, height), Rect2(source_x, finish * 32, width, height))
+-
+-	if size.y > 36:
+-		draw_rect(Rect2(0, 33, size.x, 2), base.lightened(0.10))
+-		draw_rect(Rect2(0, size.y - 2.0, size.x, 2), base.darkened(0.25))
+-		for x in range(10, int(size.x) - 18, 51):
+-			draw_line(Vector2(x, 35), Vector2(x + 14, size.y - 4), base.lightened(0.16), 2.0)
+-			draw_rect(Rect2(x + 12, size.y - 5, 6, 2), base.lightened(0.09))
+-	draw_rect(Rect2(0, 0, size.x, 1), edge)
+-	for edge_x in [0.0, size.x - 4.0]:
+-		draw_rect(Rect2(edge_x, 1, 4, 2), edge)
+-	if mark_left_edge:
+-		_draw_edge_marks(0.0)
+-	if mark_right_edge:
+-		_draw_edge_marks(size.x - 20.0)
+-	if size.y >= 23.0:
+-		_draw_finish(edge)
+-	if return_surface:
+-		for x in range(6, int(size.x) - 4, 9):
+-			draw_rect(Rect2(x, 0, 4, 2), Color("87bfd0"))
+-
+-func _draw_finish(edge: Color) -> void:
+-	match finish:
+-		2:
+-			for x in range(11, int(size.x) - 6, 28):
+-				draw_rect(Rect2(x, 3, 2, 2), edge.darkened(0.29))
+-		3:
+-			draw_rect(Rect2(0, 9, size.x, 2), Color("48362c"))
+-			for x in range(5, int(size.x) - 9, 32):
+-				draw_rect(Rect2(x, 9, 9, 2), Color("a77752"))
+-		4:
+-			for x in range(10, int(size.x) - 5, 24):
+-				draw_rect(Rect2(x, 4, 4, 3), Color("706b62"))
+-				draw_rect(Rect2(x + 1, 5, 2, 1), edge)
+-
+-func _draw_edge_marks(left: float) -> void:
+-	draw_rect(Rect2(left, 1, 20, 4), Color("353332"))
+-	for x in range(0, 20, 6):
+-		draw_colored_polygon(PackedVector2Array([
+-			Vector2(left + x, 5), Vector2(left + x + 2, 1),
+-			Vector2(left + x + 4, 1), Vector2(left + x + 2, 5),
+-		]), Color("c6a065"))
+-
+-func _draw_bulkhead(base: Color) -> void:
+-	draw_rect(Rect2(1, 0, size.x - 2, size.y), base.darkened(0.22))
+-	draw_rect(Rect2(3, 0, 3, size.y), base.lightened(0.18))
+-	draw_rect(Rect2(size.x - 3, 0, 2, size.y), base.lightened(0.08))
+-	for y in range(20, int(size.y) - 6, 41):
+-		draw_rect(Rect2(1, y, size.x - 2, 5), base.lightened(0.10))
+-		draw_rect(Rect2(4, y + 1, 2, 2), base.lightened(0.23))
+-	if grip_panel:
+-		draw_rect(Rect2(1, 0, size.x - 2.0, 1), Color("e4c78f"))
+-		for y in range(10, int(size.y) - 5, 12):
+-			draw_rect(Rect2(1, y, size.x - 2.0, 2), Color("a57d4e"))
+-			draw_rect(Rect2(1, y, 4, 1), Color("e4c78f"))
+-			draw_rect(Rect2(size.x - 5, y, 4, 1), Color("e4c78f"))
++	var tiles := preload("res://assets/art/environment16/atlases/masonry.png")
++	for y in range(0,ceili(size.y),16):
++		var row: int = [12,13,12,13,12][finish] if y==0 else [5,7,15,6,10][finish] if y==16 else 3
++		if grip_panel or size.y>100: row = 6
++		if return_surface: row = 4
++		for x in range(0,ceili(size.x),16):
++			var span := Vector2(minf(size.x-x,16),minf(size.y-y,16))
++			draw_texture_rect_region(tiles,Rect2(Vector2(x,y),span),Rect2(Vector2(0,row*16),span))
++	if hazard_surface or return_surface:
++		for x in range(0,int(size.x),16):
++			var w := minf(16,size.x-x)
++			draw_texture_rect_region(preload("res://assets/art/environment16/campaign/ram.png"),Rect2(x,0,w,5),Rect2(0,4,w,5),Color.WHITE if hazard_surface else Color("85e4ff"))
++	for side in [0,1]:
++		if mark_left_edge if side==0 else mark_right_edge:
++			draw_texture_rect_region(tiles,Rect2((size.x-12)*side,0,12,4),Rect2(0,192,12,4),Color("fff1ba"))
+--- a/scenes/objects/trials/checkpoint.gd
++++ b/scenes/objects/trials/checkpoint.gd
+@@ -1,7 +1,6 @@
+ @tool
+ extends Area2D
+ 
+-const ATLAS: Texture2D = preload("res://assets/trials/mechanisms.png")
+ var active := false
+ 
+ func set_active(value: bool) -> void:
+@@ -9,4 +8,5 @@
+ 	queue_redraw()
+ 
+ func _draw() -> void:
+-	draw_texture_rect_region(ATLAS, Rect2(-10, -32, 20, 32), Rect2(20 if active else 0, 0, 20, 32))
++	var texture := preload("res://assets/art/environment16/devices/relay.png")
++	draw_texture_rect_region(texture,Rect2(-8,-32,16,32),Rect2(48 if active else 16,0,16,32))
+--- a/scenes/objects/trials/pulse_plate.gd
++++ b/scenes/objects/trials/pulse_plate.gd
+@@ -46,7 +46,11 @@
+ 		tint = Color("ff7970")
+ 		draw_rect(Rect2(left, -23, width, 23), Color("e4445438"))
+ 		draw_line(Vector2(left, -23), Vector2(-left, -23), Color("ff8d7199"), 1.0)
+-	draw_rect(Rect2(left, -4, width, 4), Color("16212e"))
++	for x in range(0,ceili(width),16):
++		var w := minf(16,width-x)
++		draw_texture_rect_region(preload("res://assets/art/environment16/atlases/masonry.png"),Rect2(left+x,-5,w,5),Rect2(0,208,w,5))
++	for x in [left,-left-12]:
++		draw_texture(preload("res://assets/art/environment16/campaign/props/isolator.png"),Vector2(x,-20),tint)
+ 	for x in range(2, int(width) - 2, 8):
+ 		draw_rect(Rect2(left + x, -3, 5, 2), tint)
+ 		if phase == Phase.LIVE:
+--- a/scenes/objects/trials/isolation_shutter.gd
++++ b/scenes/objects/trials/isolation_shutter.gd
+@@ -24,9 +24,9 @@
+ 	motion.tween_callback(queue_free)
+ 
+ func _draw() -> void:
+-	draw_rect(Rect2(Vector2.ZERO, span), Color("42323a"))
+-	draw_rect(Rect2(1, 0, 2, span.y), Color("a0765b"))
+-	draw_rect(Rect2(span.x - 3.0, 0, 2, span.y), Color("302833"))
+-	for y in range(8, int(span.y) - 7, 12):
+-		draw_rect(Rect2(3, y, span.x - 6.0, 4), Color("72534b"))
+-	draw_rect(Rect2(1, span.y - 7, span.x - 2.0, 2), Color("97d5ad") if open else Color("e89864"))
++	for y in range(0,ceili(span.y),16):
++		for x in range(0,ceili(span.x),16):
++			var w := minf(16,span.x-x)
++			var h := minf(16,span.y-y)
++			draw_texture_rect_region(preload("res://assets/art/environment16/atlases/masonry.png"),Rect2(x,y,w,h),Rect2(0,96,w,h))
++	draw_texture_rect_region(preload("res://assets/art/environment16/devices/relay.png"),Rect2(span.x/2-3,span.y-9,7,7),Rect2(51 if open else 3,0,7,7))
+--- a/scenes/objects/trials/press_ram.gd
++++ b/scenes/objects/trials/press_ram.gd
+@@ -60,14 +60,12 @@
+ 		draw_rect(Rect2(left + 4.0, -4, (width - 8.0) * countdown, 2), light)
+ 	elif phase == Phase.STROKE or phase == Phase.RETURN:
+ 		light = Color("ef836b")
+-	draw_rect(Rect2(-8, -114, 16, head_top + 115.0), Color("292a2e"))
+-	draw_rect(Rect2(-5, -114, 3, head_top + 115.0), Color("776c60"))
+-	draw_rect(Rect2(left - 5.0, -122, width + 10.0, 19), Color("343034"))
+-	draw_rect(Rect2(left - 3.0, -121, width + 6.0, 3), Color("6e5b50"))
+-	for x in [left - 1.0, -left - 3.0]:
+-		draw_rect(Rect2(x, -113, 4, 3), light)
+-	draw_rect(Rect2(left + 2.0, head_top, width - 4.0, HEAD_HEIGHT), Color("5c5148"))
+-	draw_rect(Rect2(left + 2.0, head_top, width - 4.0, 2), Color("9a8370"))
+-	draw_rect(Rect2(left + 2.0, head_top + HEAD_HEIGHT - 3.0, width - 4.0, 3), Color("2a2527"))
+-	for x in range(5, int(width) - 6, 8):
+-		draw_rect(Rect2(left + x, head_top + HEAD_HEIGHT - 3.0, 4, 2), light)
++	var metal := preload("res://assets/art/environment16/atlases/masonry.png")
++	for y in range(-111,ceili(head_top),16):
++		var h := minf(16,head_top-y)
++		draw_texture_rect_region(metal,Rect2(-8,y,16,h),Rect2(0,96,16,h))
++	draw_texture(preload("res://assets/art/environment16/campaign/props/piston.png"),Vector2(-16,-130))
++	for x in range(0,int(width)-4,32):
++		var w := minf(32,width-4-x)
++		draw_texture_rect_region(preload("res://assets/art/environment16/campaign/ram.png"),Rect2(left+2+x,head_top,w,12),Rect2(0,0,w,12))
++	draw_rect(Rect2(left+2,head_top+12,width-4,2),light)
+--- a/scenes/objects/trials/rail_lift.gd
++++ b/scenes/objects/trials/rail_lift.gd
+@@ -47,6 +47,7 @@
+ 	if phase == Phase.DEPARTING or phase == Phase.TRAVELLING:
+ 		tint = Color("eac28d")
+ 	for x in [-23, 19]:
+-		draw_rect(Rect2(x + lamp_center, -4, 4, 3), tint)
++		draw_texture(preload("res://assets/art/environment16/campaign/props/trolley.png"),Vector2(x+lamp_center-6,5))
++		draw_texture_rect_region(preload("res://assets/art/environment16/devices/relay.png"),Rect2(x+lamp_center-1,-6,7,7),Rect2([51,35,19,3][phase],0,7,7),tint)
+ 		if phase == Phase.DEPARTING:
+ 			draw_rect(Rect2(x + lamp_center + 1, -7, 2, 2), tint)
+--- a/scenes/objects/trials/duct_exhaust.gd
++++ b/scenes/objects/trials/duct_exhaust.gd
+@@ -10,6 +10,5 @@
+ 	for i in 5:
+ 		var age := fposmod(vent_time / 3.0 + float(i) * 0.21, 1.0)
+ 		var point := Vector2(roundf(17.0 * age + 3.0 * sin(age * TAU)), -roundf(34.0 * age))
+-		var size := 3.0 + floorf(age * 6.0)
+-		draw_rect(Rect2(point, Vector2(size, 2.0 + floorf(age * 3.0))),
+-			Color(0.71, 0.58, 0.46, sin(age * PI) * 0.17))
++		var vapour := preload("res://assets/art/environment16/devices/burst.png")
++		draw_texture_rect_region(vapour,Rect2(point-Vector2(7,8),Vector2(14,15)),Rect2(74,0,14,15),Color(0.86,0.83,0.81,sin(age*PI)*0.45))
+--- a/tests/environment_gallery.gd
++++ b/tests/environment_gallery.gd
+@@ -16,7 +16,7 @@
+ 	for chapter in FLOW.CHAPTERS:
+ 		for path in chapter:
+ 			index += 1
+-			if index > 2: break
++			if index > 2 and OS.get_environment("GALLERY").get_file() != "campaign": break
+ 			root.get_node("Global").reset_level_data()
+ 			game.load_level(path)
+ 			var room = game.level_holder.get_child(0)
+@@ -32,7 +32,7 @@
+ 					assert(not layer.collision_enabled and layer.scale == Vector2.ONE)
+ 					counts.append(layer.get_used_cells().size())
+ 			print(path," cells ",counts)
+-			assert(counts == ([810,544] if index == 1 else [2176]))
++			if index <= 2: assert(counts == ([810,544] if index == 1 else [2176]))
+ 			var img := root.get_texture().get_image()
+ 			var file := "%02d-%s.png" % [index,path.get_file().get_basename()]
+ 			if img.save_png(OS.get_environment("GALLERY").path_join(file)) != OK:

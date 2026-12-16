@@ -1,0 +1,353 @@
+--- a/scenes/game/main_game.gd
++++ b/scenes/game/main_game.gd
+@@ -40,7 +40,7 @@
+ 			hero.tether_borrowed = level_path == CAMPAIGN.SHAFT
+ 			hero.tether_enabled = hero.tether_borrowed or "grapple" in CAMPAIGN.modules(level_path)
+ 		level_holder.add_child(level)
+-		if CAMPAIGN.chapter_of(level_path) and not level_path.contains("/house/"):
++		if not level_path in [CAMPAIGN.OFFICE, CAMPAIGN.WORKSHOP] and CAMPAIGN.chapter_of(level_path) and not level_path.contains("/house/"):
+ 			level.add_child(preload("res://scenes/levels/campaign/city_detail.gd").new())
+ 
+ func _clear_current_level() -> void:
+--- a/scenes/levels/world_1/lab_level.gd
++++ b/scenes/levels/world_1/lab_level.gd
+@@ -47,7 +47,7 @@
+ 	camera.position_smoothing_enabled = true
+ 	camera.position_smoothing_speed = 7
+ 	camera.position = Vector2(88, -60)
+-	_fit_background()
++	add_child(preload("res://scenes/levels/campaign/atelier.gd").new())
+ 	intro_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).set_parallel(true)
+ 	intro_tween.tween_property(tutorial_ui.fade, "modulate:a", 0.0, 0.9)
+ 	intro_tween.tween_property(camera, "position", Vector2(40, -60), 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+--- a/scenes/levels/world_1/trials/trial_level.gd
++++ b/scenes/levels/world_1/trials/trial_level.gd
+@@ -37,6 +37,8 @@
+ @onready var sound := AudioStreamPlayer.new()
+ 
+ func _ready() -> void:
++	if scene_file_path == preload("res://scenes/game/campaign.gd").WORKSHOP:
++		add_child(preload("res://scenes/levels/campaign/atelier.gd").new())
+ 	add_child(sound)
+ 	sound.bus = "SFX"
+ 	sound.volume_db = -6.0
+--- a/scenes/levels/campaign/atelier.gd
++++ b/scenes/levels/campaign/atelier.gd
+@@ -0,0 +1,245 @@
++extends Node2D
++## Decorative layer only. All positions are in the original gameplay coordinates.
++const WALL := preload("res://assets/art/environment16/atlases/masonry.png")
++const ART := {
++	"amber": preload("res://assets/art/environment16/architecture/amber.png"),
++	"freight": preload("res://assets/art/environment16/architecture/freight.png"),
++	"girder": preload("res://assets/art/environment16/architecture/girder.png"),
++	"glass": preload("res://assets/art/environment16/architecture/glass.png"),
++	"guild": preload("res://assets/art/environment16/architecture/guild.png"),
++	"oak": preload("res://assets/art/environment16/architecture/oak.png"),
++	"pier": preload("res://assets/art/environment16/architecture/pier.png"),
++	"twilight": preload("res://assets/art/environment16/architecture/twilight.png"),
++	"valve": preload("res://assets/art/environment16/architecture/valve.png"),
++	"barrel": preload("res://assets/art/environment16/industrial/barrel.png"),
++	"crane": preload("res://assets/art/environment16/industrial/crane.png"),
++	"engine": preload("res://assets/art/environment16/industrial/engine.png"),
++	"fan": preload("res://assets/art/environment16/industrial/fan.png"),
++	"gears": preload("res://assets/art/environment16/industrial/gears.png"),
++	"tackle": preload("res://assets/art/environment16/industrial/tackle.png"),
++	"winch": preload("res://assets/art/environment16/industrial/winch.png"),
++	"apothecary": preload("res://assets/art/environment16/laboratory/apothecary.png"),
++	"bench": preload("res://assets/art/environment16/laboratory/bench.png"),
++	"boiler": preload("res://assets/art/environment16/laboratory/boiler.png"),
++	"chair": preload("res://assets/art/environment16/laboratory/chair.png"),
++	"clock": preload("res://assets/art/environment16/laboratory/clock.png"),
++	"crate": preload("res://assets/art/environment16/laboratory/crate.png"),
++	"desk": preload("res://assets/art/environment16/laboratory/desk.png"),
++	"dynamo": preload("res://assets/art/environment16/laboratory/dynamo.png"),
++	"library": preload("res://assets/art/environment16/laboratory/library.png"),
++	"limb": preload("res://assets/art/environment16/laboratory/limb.png"),
++	"locker": preload("res://assets/art/environment16/laboratory/locker.png"),
++	"plan": preload("res://assets/art/environment16/laboratory/plan.png"),
++	"planter": preload("res://assets/art/environment16/laboratory/planter.png"),
++	"retorts": preload("res://assets/art/environment16/laboratory/retorts.png"),
++	"rig": preload("res://assets/art/environment16/laboratory/rig.png"),
++	"sconce": preload("res://assets/art/environment16/laboratory/sconce.png"),
++	"terminal": preload("res://assets/art/environment16/laboratory/terminal.png"),
++	"tools": preload("res://assets/art/environment16/laboratory/tools.png"),
++	"vesper": preload("res://assets/art/environment16/sky/vesper.png"),
++}
++
++var room
++var wall: TileMapLayer
++var halo: GradientTexture2D
++var shade: GradientTexture2D
++var key: String
++
++func _ready() -> void:
++	room = get_parent()
++	key = room.scene_file_path.get_file().get_basename()
++	name = "Environment16"
++	texture_filter = TEXTURE_FILTER_NEAREST
++	halo = _falloff(Color("ffb66388"))
++	shade = _falloff(Color("050614e8"))
++	if key == "area_1_lab":
++		_lab()
++	elif key == "area_2":
++		_workshop()
++
++func _falloff(ink: Color) -> GradientTexture2D:
++	var texture := GradientTexture2D.new()
++	texture.fill = GradientTexture2D.FILL_RADIAL
++	texture.fill_from = Vector2(0.5,0.5)
++	texture.fill_to = Vector2(1,0.5)
++	texture.gradient = Gradient.new()
++	texture.gradient.colors = PackedColorArray([ink, Color(ink,0)])
++	return texture
++
++func _walls(x0: int, y0: int, cols: int, rows: int, material: int, tint: Color, plinth := -1) -> void:
++	wall = TileMapLayer.new()
++	wall.name = "Masonry"
++	var tiles := TileSet.new()
++	tiles.tile_size = Vector2i(16,16)
++	var atlas := TileSetAtlasSource.new()
++	atlas.texture = WALL
++	atlas.texture_region_size = tiles.tile_size
++	tiles.add_source(atlas,0)
++	wall.tile_set = tiles
++	atlas.use_texture_padding = true
++	rows *= 2
++	cols *= 2
++	wall.position = Vector2(x0,y0)
++	wall.z_index = -50
++	wall.modulate = tint
++	wall.collision_enabled = false
++	add_child(wall)
++	for y in rows:
++		for x in cols:
++			var row := plinth if plinth>=0 and y>=rows-4 else material
++			var variant := ((x*37 + y*13 + x*y)%9)
++			var col := 20 if variant==1 else 21 if variant==4 else 0
++			if y==0: col=1
++			if y==rows-1: col=4
++			if not atlas.has_tile(Vector2i(col,row)):
++				atlas.create_tile(Vector2i(col,row))
++			wall.set_cell(Vector2i(x,y),0,Vector2i(col,row))
++
++func _sprite(s: Sprite2D, id: String, x: float, y: float, depth: int, tint: Color) -> Sprite2D:
++	s.region_enabled = false
++	s.texture = ART[id]
++	s.centered = true
++	s.offset = Vector2(0,-s.texture.get_height()*0.5)
++	s.global_position = Vector2(x,y).round()
++	s.scale = Vector2.ONE
++	s.modulate = tint
++	s.z_index = depth
++	s.z_as_relative = false
++	s.texture_filter = TEXTURE_FILTER_NEAREST
++	return s
++
++func _put(id: String,x: float,y: float,depth := -16,tint := Color.WHITE) -> Sprite2D:
++	var s := Sprite2D.new()
++	add_child(s)
++	return _sprite(s,id,x,y,depth,tint)
++
++func _pool(x: float,y: float,width: float,height: float,dark := false,depth := -8) -> void:
++	var s := Sprite2D.new()
++	s.texture = shade if dark else halo
++	s.position = Vector2(x,y)
++	s.z_index = depth
++	s.scale = Vector2(width,height)/64.0
++	s.texture_filter = TEXTURE_FILTER_LINEAR
++	add_child(s)
++
++func _prop(id: String,x: float,y: float) -> void:
++	var span: float = ART[id].get_width()
++	_pool(x,y-2,span*1.35,10,true,-13)
++	_put(id,x,y,-10)
++
++func _lamp(x: float,y: float) -> void:
++	_pool(x+3,y-10,104,121,false,-21)
++	_put("sconce",x,y,-18)
++
++# Draw full texels, clipping the last course to the physical deck footprint.
++func _course(row: int, at: Vector2, width: int, depth: int, tint := Color.WHITE, height := 16) -> void:
++	var band := Node2D.new()
++	band.position = at.round()
++	band.z_index = depth
++	band.modulate = tint
++	band.draw.connect(func():
++		for x in range(0,width,16):
++			var span := Vector2(mini(16,width-x),height)
++			var u := 16*20 if row == 8 and x % 160 != 64 else 0
++			band.draw_texture_rect_region(WALL,Rect2(Vector2(x,0),span),Rect2(Vector2(u,16*row),span)))
++	add_child(band)
++
++func _deck(body: Node2D) -> void:
++	body.hide()
++	var size := Vector2i(body.get("size"))
++	for y in range(0,size.y,16):
++		var row := 13 if y == 0 else 6 if y == 16 or size.x == 16 else 7
++		_course(row,body.position+Vector2(0,y),size.x,-2,Color.WHITE,mini(16,size.y-y))
++
++func _column(id: String,x: float,base: float,segments: int) -> void:
++	for i in range(segments*2):
++		var s := _put(id,x,base-i*16,-31,Color("85899e"))
++		s.region_enabled = true
++		var cell := 3 if i==0 else 0 if i==segments*2-1 else 1
++		s.region_rect = Rect2(0,cell*16,32,16)
++		s.offset.y = -8
++
++func _lab() -> void:
++	# The original tilemap remains the source of the office collisions.
++	room.get_node("Environment").hide()
++	room.get_node("Lighting").hide()
++	for child in room.get_node("Props").get_children():
++		if not child is Area2D: child.hide()
++	room.get_node("BackgroundParallax/BackgroundSprite").texture = ART.vesper
++	room._fit_background()
++	_walls(-16,320,34,6,0,Color("81859f"),5)
++	_course(10,Vector2(-16,335),1088,-29)
++	_course(14,Vector2(-16,450),1088,-39,Color("9e989d"))
++	var window_wall := wall
++	_walls(-16,512,34,4,0,Color("545577"))
++	_course(12,Vector2(-16,512),1088,-2)
++	_course(6,Vector2(-16,528),1088,-3)
++	for x in [20,193,385,571,775,945,1039]: _column("pier",x,512,5)
++	for x in [15,19,23]:
++		for y in [5,6]:
++			window_wall.erase_cell(Vector2i(x,y))
++	for x in [232,296,360,491,822,873]:
++		_put("twilight" if x<375 else "amber",x,448 if x<375 else 466,-37,Color("ccd0ea"))
++		if x>375: _pool(x,426,93,135,false,-42)
++	for x in [101,193,385,571,775,945]: _lamp(x,429)
++	for item in [["library",78,512],["chair",177,512],["clock",154,432],["apothecary",535,512],["retorts",614,512],["locker",801,512],["planter",337,512],["dynamo",876,512],["valve",918,512],["limb",721,512]]:
++		_prop(item[0],item[1],item[2])
++	_put("tools",655,448)
++	_put("guild",950,433,-22)
++	_put("gears",437,508,-33,Color("757289"))
++	_put("crate",400,512,-1)
++	_pool(168,482,78,56,false,-12)
++	_pool(678,476,80,74,false,-12)
++	for row in [["Desk","desk",146,512],["Computer","terminal",299,512],["Workbench","bench",663,512],["ProsthesisBlueprint","plan",720,466]]:
++		_sprite(room.get_node("Props/"+row[0]+"/Visual"),row[1],row[2],row[3],-9,Color.WHITE)
++	_sprite(room.get_node("ExitDoor/Visual"),"oak",990,512,-10,Color.WHITE)
++	room.get_node("ExitDoor/Status").position.y = -59
++
++func _workshop() -> void:
++	room.get_node("Surroundings").hide()
++	room.get_node("Scenery").hide()
++	for body in room.get_node("Architecture").get_children():
++		_deck(body)
++		if body.size.y > 20 and body.size.x>80:
++			for anchor in [body.position.x+22,body.position.x+body.size.x-22]:
++				_column("girder",anchor,body.position.y+143,4)
++		elif body.name in ["ServiceGallery","ClearanceHood","TestPerch"]:
++			_suspend(body.position+Vector2(body.size.x*0.5,0),-125)
++	_walls(-32,-224,34,16,1,Color("666683"),3)
++	for y in [-121,36,207]:
++		_course(6,Vector2(-32,y),1088,-29,Color("787786"))
++	for x in [15,220,421,627,831,1011]:
++		_column("girder",x,226,14)
++		_lamp(x,95)
++	for x in [60,108,322,366,480,529,735,782,930]:
++		_put("glass",x,104,-37,Color("8990b5"))
++	_course(8,Vector2(0,16),1024,-26,Color("af9b91"))
++	_put("fan",162,68,-35,Color("858498"))
++	_put("valve",33,160,-20)
++	_put("tools",166,88,-19)
++	_put("guild",246,87,-23)
++	_put("gears",611,143,-36,Color("696b8c"))
++	_put("engine",898,185,-36,Color("797c99"))
++	_prop("locker",53,160)
++	_pool(119,128,100,92,false,-14)
++	_sprite(room.get_node("Workbench/Panel"),"bench",106,160,-9,Color.WHITE)
++	room.get_node("Workbench/Status").position.y = -73
++	_prop("limb",158,146)
++	_prop("barrel",196,160)
++	_prop("rig",373,143)
++	_prop("boiler",534,143)
++	_prop("dynamo",737,143)
++	_prop("winch",797,102)
++	_prop("valve",947,133)
++	_put("crane",483,56,-17)
++	_sprite(room.get_node("ExitDoor/Visual"),"freight",970,133,-11,Color.WHITE)
++	room.get_node("ExitDoor/Status").position.y = -68
++
++func _suspend(at: Vector2, ceiling: float) -> void:
++	var y := at.y
++	while y>ceiling:
++		var s := _put("tackle",at.x,y,-22,Color("9396ad"))
++		s.region_enabled = true
++		s.region_rect = Rect2(29,22,6,26)
++		s.offset.y = -13
++		y -= 26
+--- a/tests/office_regression.gd
++++ b/tests/office_regression.gd
+@@ -86,7 +86,9 @@
+ 	assert(player.is_on_floor() and absf(player.position.y-504)<1)
+ 	assert(player.story_limited)
+ 	assert(player.z_index > level.door.z_index)
+-	assert(level.door.get_node("Visual").scale == Vector2(1.25,1.25))
++	var portal: Sprite2D = level.door.get_node("Visual")
++	assert(portal.texture.get_size() * portal.scale == Vector2(32,64))
++	assert(is_equal_approx(portal.global_position.y,512.0))
+ 	assert(level.door.get_node("CollisionShape2D").shape.size == Vector2(32,46))
+ 	var bg: Sprite2D = level.get_node("BackgroundParallax/BackgroundSprite")
+ 	assert((bg.get_global_transform_with_canvas() * bg.get_rect()).encloses(root.get_visible_rect()))
+--- a/tests/environment_gallery.gd
++++ b/tests/environment_gallery.gd
+@@ -0,0 +1,56 @@
++extends SceneTree
++const FLOW = preload("res://scenes/game/campaign.gd")
++func _initialize() -> void:
++	call_deferred("run")
++
++func run() -> void:
++	var game = load("res://main_game.tscn").instantiate()
++	root.get_node("SaveManager").save_path = "user://gallery-%d.json" % OS.get_process_id()
++	root.add_child(game)
++	current_scene = game
++	root.mode = Window.MODE_WINDOWED
++	for i in 15: await process_frame
++	root.size = Vector2i(1152,648)
++	game.start_practice(1)
++	var index := 0
++	for chapter in FLOW.CHAPTERS:
++		for path in chapter:
++			index += 1
++			if index > 2: break
++			root.get_node("Global").reset_level_data()
++			game.load_level(path)
++			var room = game.level_holder.get_child(0)
++			if room.has_method("finish_intro"): room.finish_intro()
++			for i in 65: await physics_frame
++			await RenderingServer.frame_post_draw
++			var art := room.get_node("Environment16") as Node2D
++			var counts: Array[int] = []
++			for layer in art.get_children():
++				if layer is TileMapLayer:
++					assert(layer.tile_set.tile_size == Vector2i(16,16))
++					assert(layer.tile_set.get_source(0).texture_region_size == Vector2i(16,16))
++					assert(not layer.collision_enabled and layer.scale == Vector2.ONE)
++					counts.append(layer.get_used_cells().size())
++			print(path," cells ",counts)
++			assert(counts == ([810,544] if index == 1 else [2176]))
++			var img := root.get_texture().get_image()
++			var file := "%02d-%s.png" % [index,path.get_file().get_basename()]
++			if img.save_png(OS.get_environment("GALLERY").path_join(file)) != OK:
++				quit(1)
++				return
++			if index <= 2:
++				var actor = room.get_node("Player")
++				var samples := [Vector2(534,504),Vector2(909,504)] if index==1 else [Vector2(72,151),Vector2(687,134)]
++				for point in samples:
++					actor.reset_at(point)
++					actor.get_node("Camera2D").reset_smoothing()
++					for i in 55: await physics_frame
++					await RenderingServer.frame_post_draw
++					img = root.get_texture().get_image()
++					if img.save_png(OS.get_environment("GALLERY").path_join("detail-%02d-%d.png"%[index,point.x])) != OK:
++						quit(1)
++						return
++			print(file, " nodes ", get_node_count(), " static ", OS.get_static_memory_usage())
++	game.show_menu()
++	await root.get_node("Global").audio.shutdown()
++	quit()

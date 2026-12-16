@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cgimx0ba80rjl"]
+
+[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+
+[node name="ReturnLoopDressing" type="Node2D" unique_id=1854081556]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=212324192]
+position = Vector2(0, -225)
+texture = ExtResource("relay_masonry")
+centered = false
+
+[node name="OldHoist" type="Sprite2D" parent="." unique_id=407832525]
+position = Vector2(182, -102)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("winch")
+centered = false
+
+[node name="CableTerminal" type="Sprite2D" parent="." unique_id=1666631227]
+position = Vector2(388, -134)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("relay_insulator")
+centered = false
+
+[node name="UpperFeed" type="Sprite2D" parent="." unique_id=2138025282]
+position = Vector2(651, -96)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("relay_insulator")
+centered = false

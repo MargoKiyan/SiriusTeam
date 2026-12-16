@@ -1,0 +1,580 @@
+--- a/scenes/entities/player/grapple.gd
++++ b/scenes/entities/player/grapple.gd
+@@ -100,6 +100,8 @@
+ func _port(side: float) -> Vector2:
+ 	return Vector2(3.0 * side, -3.0)
+ 
++const Pixels = preload("res://scenes/objects/trials/pixel_fx.gd")
++
+ func _draw() -> void:
+ 	if hero.story_limited or hero.cinematic_locked:
+ 		return
+@@ -107,24 +109,20 @@
+ 	if is_instance_valid(anchor) or release_flash > 0.0:
+ 		side = port_side
+ 	var port := _port(side)
+-	draw_line(port, port + Vector2(side, 5), Color("ad8663"), 2.0)
+-	draw_rect(Rect2(port - Vector2(1, 1), Vector2(2, 2)), Color("e6c287"))
++	draw_texture(Pixels.SPOOL,port-Vector2(3,2))
+ 	if is_instance_valid(anchor):
+ 		var end := to_local(anchor.global_position)
+ 		if is_physics_interpolated_and_enabled():
+ 			# The rope is drawn with the interpolated player, but its far end stays in world space.
+ 			var drawn_origin := tick_origin.lerp(global_position, Engine.get_physics_interpolation_fraction())
+ 			end = to_local(anchor.global_position + global_position - drawn_origin)
+-		draw_line(port, end, Color("131e24"), 3.0)
+-		draw_line(port, end, Color("f9edb7") if catch_flash > 0.0 and not Global.reduced_flash else Color("a8d7b8"), 1.0)
++		Pixels.strip(self,Pixels.BRAID,port,end,Color.WHITE if catch_flash>0 and not Global.reduced_flash else Color("b8e3d4"))
+ 		var thread := port.lerp(end,clampf(1.0-catch_flash/0.16,0,1))
+ 		for i in range(6,int(port.distance_to(thread)),8):
+ 			var joint := port+port.direction_to(thread)*i
+ 			draw_texture_rect_region(preload("res://assets/art/environment16/atlases/masonry.png"),Rect2(joint.round()-Vector2.ONE,Vector2(3,3)),Rect2(1,210,3,3))
+ 		draw_texture(preload("res://assets/art/environment16/campaign/props/claw.png"),thread.round()-Vector2(8,5))
+ 		if catch_flash > 0.0:
+-			draw_arc(end, 7.0 + (0.16 - catch_flash) * 31.0, 0.0, TAU, 12,
+-				Color(1.0, 0.88, 0.62, catch_flash / 0.16), 1.0)
++			draw_texture(Pixels.LOCK,end-Vector2(11,11),Color(1,1,1,catch_flash/0.16))
+ 	elif release_flash > 0.0:
+-		draw_line(port, port - hero.velocity.limit_length(220.0) * 0.038,
+-			Color(0.73, 0.94, 0.78, release_flash / 0.13), 1.5)
++		Pixels.strip(self,Pixels.BRAID,port,port-hero.velocity.limit_length(220.0)*0.038,Color(1,1,1,release_flash/0.13))
+--- a/scenes/levels/campaign/instruments.gd
++++ b/scenes/levels/campaign/instruments.gd
+@@ -10,13 +10,11 @@
+ var room
+ var office: bool
+ var district := false
+-var guards: Array[Sprite2D] = []
+ var voice: Sprite2D
+ var transcript: Label
+ var gate: Sprite2D
+ var socket: Sprite2D
+ var pad: Sprite2D
+-var drone: Sprite2D
+ var door: Sprite2D
+ var lamp: Sprite2D
+ var bench_light: Sprite2D
+@@ -138,8 +136,6 @@
+ 	coil.self_modulate.a = 0
+ 	pad = _part(coil,preload(ROOT+"spring.png"),4,Vector2(0,-10))
+ 	var enemy = room.get_node("TestDrone")
+-	enemy.set_meta("sentinel_skin",true)
+-	drone = _part(enemy,preload(ROOT+"sentinel.png"),12,Vector2(0,-3))
+ 	enemy.defeated.connect(func(): effect(BURST,enemy.global_position))
+ 	for item in room.get_node("Cells").get_children():
+ 		var icon: Sprite2D = item.get_node("Cell")
+@@ -182,9 +178,6 @@
+ 		_portrait(room.hint_label)
+ 	for node in room.get_children():
+ 		if node.is_in_group("route_drone"):
+-			node.set_meta("sentinel_skin",true)
+-			var guard := _part(node,preload(ROOT+"sentinel.png"),12,Vector2(0,-3))
+-			guards.append(guard)
+ 			node.defeated.connect(func(): effect(BURST,node.global_position))
+ 
+ func _region(tex: Texture2D, rect: Rect2) -> AtlasTexture:
+@@ -218,13 +211,6 @@
+ 		voice.frame = 2 if pulse%37==0 else pulse%2
+ 		voice.position = Vector2(44,-72 if "hint_label" in room else -43)
+ 	if district:
+-		for guard in guards:
+-			if is_instance_valid(guard):
+-				var foe = guard.get_parent()
+-				guard.flip_h = foe.heading < 0
+-				guard.frame = int(foe.state)*3+pulse%3
+-				guard.modulate = Color("a9ffdb") if foe.state == 3 else Color("ffac8a") if foe.state == 2 else Color.WHITE
+-				guard.position.y = -1 if foe.state == 3 else -3
+ 		if pad:
+ 			pad.frame = 2 if pad.get_parent().pressed_for>0 else 0
+ 			for icon in cells:
+@@ -262,8 +248,3 @@
+ 	for icon in cells:
+ 		if is_instance_valid(icon): icon.frame = pulse%4
+ 	pad.frame = clampi(1+int((0.19-pad.get_parent().pressed_for)*15),1,3) if pad.get_parent().pressed_for>0 else 0
+-	if is_instance_valid(drone):
+-		var enemy = drone.get_parent()
+-		drone.flip_h = enemy.heading < 0
+-		drone.frame = int(enemy.state)*3+pulse%3
+-		drone.position.y = -1 if enemy.state == 3 else -3
+--- a/scenes/levels/campaign/city_detail.gd
++++ b/scenes/levels/campaign/city_detail.gd
+@@ -37,8 +37,8 @@
+ 	key = room.scene_file_path.get_file().get_basename()
+ 	name = "Environment16"
+ 	texture_filter = TEXTURE_FILTER_NEAREST
+-	halo = _falloff(Color("ffb66382"))
+-	shade = _falloff(Color("050614e8"))
++	halo = preload("res://assets/art/environment16/motion/haze.png")
++	shade = preload("res://assets/art/environment16/motion/shade.png")
+ 	house = "encounter" in room
+ 	shaft = key == "area_3"
+ 	if house:
+--- a/scenes/levels/campaign/route_room.gd
++++ b/scenes/levels/campaign/route_room.gd
+@@ -158,6 +158,7 @@
+ 	_fit_skyline(city, skyline)
+ 	var rain := CPUParticles2D.new()
+ 	rain.name = "Drizzle"
++	rain.texture = preload("res://assets/art/environment16/motion/rain.png")
+ 	rain.amount = 180
+ 	rain.lifetime = 2.6
+ 	rain.preprocess = 2.6
+--- a/scenes/levels/campaign/atelier.gd
++++ b/scenes/levels/campaign/atelier.gd
+@@ -61,8 +61,8 @@
+ 
+ var room
+ var wall: TileMapLayer
+-var halo: GradientTexture2D
+-var shade: GradientTexture2D
++var halo: Texture2D
++var shade: Texture2D
+ var key: String
+ 
+ func _ready() -> void:
+@@ -70,8 +70,8 @@
+ 	key = room.scene_file_path.get_file().get_basename()
+ 	name = "Environment16"
+ 	texture_filter = TEXTURE_FILTER_NEAREST
+-	halo = _falloff(Color("ffb66388"))
+-	shade = _falloff(Color("050614e8"))
++	halo = preload("res://assets/art/environment16/motion/halo.png")
++	shade = preload("res://assets/art/environment16/motion/shade.png")
+ 	if key == "area_1_lab":
+ 		_lab()
+ 	elif key == "area_2":
+@@ -79,15 +79,6 @@
+ 	var instruments := preload("res://scenes/levels/campaign/instruments.gd").new()
+ 	instruments.name = "Instruments"
+ 	add_child(instruments)
+-
+-func _falloff(ink: Color) -> GradientTexture2D:
+-	var texture := GradientTexture2D.new()
+-	texture.fill = GradientTexture2D.FILL_RADIAL
+-	texture.fill_from = Vector2(0.5,0.5)
+-	texture.fill_to = Vector2(1,0.5)
+-	texture.gradient = Gradient.new()
+-	texture.gradient.colors = PackedColorArray([ink, Color(ink,0)])
+-	return texture
+ 
+ func _walls(x0: int, y0: int, cols: int, rows: int, material: int, tint: Color, plinth := -1) -> void:
+ 	wall = TileMapLayer.new()
+--- a/scenes/levels/house/syndicate.gd
++++ b/scenes/levels/house/syndicate.gd
+@@ -2,8 +2,12 @@
+ 
+ const FX = preload("res://scenes/objects/trials/impact.gd")
+ const NAMES := ["Collector","Lookout","Piston runner","House guard","The Director"]
+-const CHIEF_ART := preload("res://assets/art/environment16/campaign/chief.png")
+-const CREW := preload("res://assets/art/environment16/campaign/retinue.png")
++const Pixels = preload("res://scenes/objects/trials/pixel_fx.gd")
++const ROOT := "res://assets/art/environment16/motion/"
++const SHEETS := [
++	preload(ROOT+"collector.png"), preload(ROOT+"lookout.png"),
++	preload(ROOT+"runner.png"), preload(ROOT+"guard.png"), preload(ROOT+"director.png")
++]
+ const HEALTH := [3,3,4,4,9]
+ enum { CLOSE, SHOT, RAM, SHIELD, CHIEF }
+ var role: int
+@@ -37,9 +41,9 @@
+ 	box.shape = shape
+ 	add_child(box)
+ 	add_child(skin)
+-	skin.texture = CHIEF_ART if role == CHIEF else CREW
+-	skin.hframes = 3 if role == CHIEF else 4
+-	skin.vframes = 2 if role == CHIEF else 4
++	skin.texture = SHEETS[role]
++	skin.hframes = 6
++	skin.vframes = 6
+ 	skin.position.y = -16 if role == CHIEF else -8
+ 	skin.texture_filter = TEXTURE_FILTER_NEAREST
+ 	skin.show_behind_parent = true
+@@ -50,27 +54,41 @@
+ 		animation = action
+ 		reel = 0.0
+ 	skin.flip_h = face < 0
+-	var pose := 0
++	var step := clampi(int(_progress()*6),0,5)
++	var frame := int(reel*7)%6
+ 	if role == CHIEF:
+-		if hp <= 0: pose = 5
+-		elif mode == "warn": pose = 3 if pattern == "quake" else 1
+-		elif mode == "strike": pose = 4 if pattern == "quake" else 2
+-		elif mode == "open" or stagger>0: pose = 1
+ 		skin.modulate = [Color.WHITE,Color("ffcea4"),Color("ff9682")][phase-1] if armoured() else Color("a9f3ea")
+-		skin.frame = pose
+-	else:
+-		if action == "Walk": pose = int(reel*9)%2
+-		if mode == "warn": pose = 1
+-		if mode == "strike": pose = 2
+-		if action in ["Hurt","Dead"]: pose = 3
+-		skin.frame = role*4+pose
+-		if hp <= 0:
+-			var fall := clampf(reel*4,0,1)
+-			skin.rotation = -face*fall*1.48
+-			skin.position.y = -8+roundf(fall*11)
+-	skin.position.x = face*(4 if mode=="strike" else -2 if stagger>0 else 0)
+-	if hp>0 and action=="Idle" and mode=="hunt":
+-		skin.position.y = (-16 if role==CHIEF else -8) - roundf(sin(reel*4)*0.55)
++	if hp <= 0:
++		frame = 30 + mini(5,int(reel*10))
++	elif stagger > 0:
++		frame = 24 + clampi(int((1.0-stagger/0.17)*6),0,5)
++	elif mode == "warn":
++		if role != CHIEF:
++			frame = 12 + step
++		elif pattern == "quake":
++			frame = 18 + mini(3,int(_progress()*4))
++		else:
++			frame = 6 + step
++	elif mode == "strike":
++		if role != CHIEF:
++			frame = 18 + step
++		elif pattern == "quake":
++			frame = 22 if step == 0 else 23
++		else:
++			frame = 12 + step
++	elif mode == "open":
++		if role == CHIEF and pattern == "quake":
++			frame = [23,22,19,18,6,0][mini(5,int(elapsed*13))]
++		elif pattern == "rush":
++			frame = (6 if role == CHIEF else 12) + maxi(0,5-int(elapsed*16))
++		elif elapsed < 0.1:
++			frame = 23
++	elif action == "Walk":
++		frame = 6 + int(reel*12)%6
++	skin.frame = frame
++
++func _progress() -> float:
++	return clampf(elapsed/maxf(0.01,elapsed+seconds),0,1)
+ 
+ func _state(next: String, duration: float) -> void:
+ 	mode = next
+@@ -160,14 +178,18 @@
+ 		for i in phase:
+ 			draw_texture_rect_region(preload("res://assets/art/environment16/devices/relay.png"),Rect2(-10+i*7,-46,7,7),Rect2(3 if armoured() else 51,0,7,7))
+ 	if armoured():
+-		draw_arc(Vector2.ZERO,23,-1.1 if face>0 else 2.04,1.1 if face>0 else 4.24,15,Color("87d8f8"),1.5)
+-	if mode in ["warn","strike"]:
+-		var ink := Color("ffa659") if mode=="warn" else Color("fc6347")
+-		var end := Vector2(42*face,0)
+-		if pattern=="bolt": end = aim*410
+-		if pattern=="rush": end = Vector2(235*face,0)
+-		if pattern=="quake":
+-			draw_line(Vector2(-position.x,13),Vector2(420-position.x,13),ink,3 if mode=="warn" else 12)
++		draw_set_transform(Vector2.ZERO,0,Vector2(face,1))
++		draw_texture(Pixels.SHIELD,Vector2(12,-22))
++		draw_set_transform(Vector2.ZERO)
++	if mode not in ["warn","strike"]: return
++	var ink := Color("ffce81") if mode=="warn" else Color("ff7664")
++	if pattern == "quake":
++		var origin := Vector2(-position.x,16)
++		if mode == "warn":
++			Pixels.strip(self,Pixels.MARK,origin-Vector2(0,4),origin+Vector2(420,-4),ink)
+ 		else:
+-			draw_line(Vector2.ZERO,end,Color(ink,0.65),1.5 if mode=="warn" else 3)
+-		draw_arc(Vector2(0,-55 if role==CHIEF else -32),6,-PI/2,-PI/2+TAU*elapsed/maxf(0.01,elapsed+seconds),18,ink,2)
++			Pixels.band(self,Pixels.QUAKE[mini(3,int(_progress()*4))],origin,420)
++	else:
++		var end := aim*410 if pattern=="bolt" else Vector2((235 if pattern=="rush" else 42)*face,0)
++		Pixels.strip(self,Pixels.ARROWS,Vector2.ZERO,end,Color(ink,0.72))
++	Pixels.timer(self,Vector2(0,-56 if role==CHIEF else -33),_progress(),ink)
+--- a/scenes/objects/trials/grapple_anchor.gd
++++ b/scenes/objects/trials/grapple_anchor.gd
+@@ -13,4 +13,4 @@
+ 	draw_texture(preload("res://assets/art/environment16/campaign/ring.png"),Vector2(-8,-8))
+ 	draw_texture_rect_region(preload("res://assets/art/environment16/devices/relay.png"),Rect2(-3,-3,7,7),Rect2(51 if highlighted else 19,0,7,7))
+ 	if highlighted:
+-		draw_arc(Vector2.ZERO,10,0,TAU,16,Color("98fbd6"),1)
++		draw_texture(preload("res://assets/art/environment16/motion/lock.png"),Vector2(-11,-11))
+--- a/scenes/objects/trials/spring_pad.gd
++++ b/scenes/objects/trials/spring_pad.gd
+@@ -3,7 +3,6 @@
+ 
+ signal sprung
+ 
+-const ATLAS: Texture2D = preload("res://assets/trials/mechanisms.png")
+ @export var launch_speed := 460.0
+ var pressed_for := 0.0
+ 
+@@ -22,8 +21,5 @@
+ 				queue_redraw()
+ 
+ func _draw() -> void:
+-	var firing := pressed_for > 0.0
+-	draw_texture_rect_region(ATLAS, Rect2(-16, -15, 32, 16), Rect2(72 if firing else 40, 0, 32, 16))
+-	if firing:
+-		for offset in [-8.0, 0.0, 8.0]:
+-			draw_line(Vector2(offset, -17), Vector2(offset, -26), Color("91e2c1"), 1.0)
++	var frame := clampi(1+int((0.19-pressed_for)*15),1,3) if pressed_for>0 else 0
++	draw_texture_rect_region(preload("res://assets/art/environment16/devices/spring.png"),Rect2(-12,-20,24,20),Rect2(24*frame,0,24,20))
+--- a/scenes/objects/trials/impact.gd
++++ b/scenes/objects/trials/impact.gd
+@@ -37,16 +37,7 @@
+ 		queue_redraw()
+ 
+ func _draw() -> void:
+-	var color := Color(tint, tint.a * (1.0 - time / 0.22))
+-	if not heading.is_zero_approx():
+-		draw_arc(-heading * time * 54, 4 + time * 32, heading.angle()-1.45, heading.angle()+1.45, 10, color)
+-		for offset in [-5.0, 1.0, 6.0]:
+-			var start: Vector2 = -heading * (3.0 + time * 100.0) + heading.orthogonal() * offset
+-			var tail := start - heading * (16.0 + time * 20.0)
+-			draw_line(start.round(), tail.round(), Color(color, color.a * 0.7), 1.0)
+-		return
+-	for i in 3:
+-		var drift := (Vector2(4 + i * 2, -2) + Vector2(37 + i * 14, -60 + i * 13) * time * spread)
+-		drift.y += 185.0 * time * time
+-		draw_rect(Rect2(drift.round(), Vector2(2, 1 + i % 2)), color)
+-		draw_rect(Rect2(Vector2(-drift.x, drift.y).round(), Vector2(2, 1 + i % 2)), color)
++	var texture := preload("res://assets/art/environment16/devices/pickup.png") if heading.is_zero_approx() else preload("res://assets/art/environment16/devices/wake.png")
++	var size := texture.get_size()/Vector2(3,1)
++	draw_set_transform(-heading*time*54,heading.angle(),Vector2.ONE*spread)
++	draw_texture_rect_region(texture,Rect2(-size*0.5,size),Rect2(size.x*mini(2,int(time*14)),0,size.x,size.y),tint)
+--- a/scenes/objects/trials/patrol_drone.gd
++++ b/scenes/objects/trials/patrol_drone.gd
+@@ -4,7 +4,9 @@
+ signal hit_player(body: CharacterBody2D)
+ signal defeated
+ 
+-const ATLAS: Texture2D = preload("res://assets/trials/mechanisms.png")
++const Pixels = preload("res://scenes/objects/trials/pixel_fx.gd")
++const ROTOR := preload("res://assets/art/environment16/motion/rotor.png")
++var flight := 0.0
+ enum State {PATROL, WARNING, CHARGING, RECOVERING}
+ const PATROL_SPEED := 30.0
+ const CHARGE_SPEED := 138.0
+@@ -27,6 +29,7 @@
+ func _physics_process(delta: float) -> void:
+ 	if Engine.is_editor_hint() or destroyed or not is_instance_valid(player) or player.cinematic_locked:
+ 		return
++	flight += delta
+ 	remaining -= delta
+ 	shield_flash = maxf(0.0, shield_flash - delta)
+ 	match state:
+@@ -109,34 +112,23 @@
+ 	return true
+ 
+ func _draw() -> void:
+-	var frame := 1 if state == State.WARNING else (2 if state == State.CHARGING else 0)
+ 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(heading, 1))
++	var frame := int(flight*15)%6
+ 	var dip := 2 if state == State.RECOVERING else 0
+-	if not has_meta("sentinel_skin"):
+-		draw_texture_rect_region(ATLAS, Rect2(-12, -15 + dip, 24, 24), Rect2(frame * 32, 32, 32, 32))
+ 	if state == State.WARNING:
+-		var charge := clampf(1.0 - remaining / _warning_time(), 0.0, 1.0)
+-		draw_rect(Rect2(-10, -20, 20, 2), Color("523741"))
+-		draw_rect(Rect2(-10, -20, roundf(charge * 20.0), 2), AMBER)
++		var charge := clampf(1.0 - remaining / _warning_time(),0,1)
++		frame = mini(5,int(charge*6))
++		Pixels.timer(self,Vector2(0,-24),charge,AMBER)
+ 		var patrol_end := home + (patrol_range.y if heading > 0.0 else patrol_range.x)
+ 		var reach := minf(absf(patrol_end - position.x), CHARGE_SPEED * _charge_time()) + 10.0
+-		for x in range(12, int(reach) - 3, 7):
+-			draw_rect(Rect2(x, 6, 4, 2), AMBER)
+-		draw_polyline(PackedVector2Array([
+-			Vector2(reach - 4, 3), Vector2(reach, 7), Vector2(reach - 4, 11),
+-		]), AMBER, 1.0)
++		if reach > 12:
++			Pixels.strip(self,Pixels.ARROWS,Vector2(12,7),Vector2(reach,7),AMBER)
+ 	elif state == State.CHARGING:
+-		draw_rect(Rect2(-17, -5, 9, 2), Color("ff7970"))
++		frame = clampi(int((1.0-remaining/_charge_time())*6),0,5)
+ 	elif guarded and state == State.RECOVERING:
+-		draw_rect(Rect2(-6, -6, 12, 4), Color("253c3a"))
+-		draw_rect(Rect2(-4, -5, 8, 2), OPEN_CORE)
+-		var vent := clampf(remaining / _recovery_time(), 0.0, 1.0)
+-		draw_rect(Rect2(-8, -19, roundf(16.0 * vent), 2), OPEN_CORE)
+-		for i in 3:
+-			var drift := fposmod(float(i) * 0.31 + remaining, 1.0)
+-			draw_rect(Rect2(-5 + i * 2, -10 - floorf(6.0 * drift), 2, 2),
+-				Color(0.69, 0.88, 0.81, 0.50 * (1.0 - drift)))
+-	if shield_flash > 0.0 and not Global.reduced_flash:
+-		draw_polyline(PackedVector2Array([
+-			Vector2(10, -13), Vector2(16, -8), Vector2(16, 3), Vector2(10, 8),
+-		]), Color("c0d2d6"), 2.0)
++		Pixels.timer(self,Vector2(0,-23),remaining/_recovery_time(),OPEN_CORE)
++	draw_set_transform(Vector2.ZERO, 0.0, Vector2(heading, 1))
++	draw_texture_rect_region(ROTOR,Rect2(-16,-19+dip,32,32),Rect2(frame*32,int(state)*32,32,32))
++	if guarded and state != State.RECOVERING:
++		var opacity := 1.0 if shield_flash > 0 and not Global.reduced_flash else 0.55
++		draw_texture_rect(Pixels.SHIELD,Rect2(10,-15,7,24),false,Color(1,1,1,opacity))
+--- a/scenes/objects/trials/pulse_plate.gd
++++ b/scenes/objects/trials/pulse_plate.gd
+@@ -3,6 +3,7 @@
+ 
+ signal shocked(body: CharacterBody2D)
+ 
++const Pixels = preload("res://scenes/objects/trials/pixel_fx.gd")
+ enum Phase {SAFE, WARNING, LIVE}
+ 
+ const SAFE_TIME := 2.45
+@@ -36,30 +37,19 @@
+ 
+ func _draw() -> void:
+ 	var left := -width * 0.5
+-	var tint := Color("79d8c8")
++	var tint: Color = [Color("79d8c8"),Color("f7c078"),Color("ff7970")][phase]
+ 	if phase == Phase.WARNING:
+-		tint = Color("f7c078")
+-		draw_rect(Rect2(left, -23, width, 23), Color("fdc27627"))
+-		for x in [left, -left - 1]:
+-			draw_rect(Rect2(x, -23, 1, 23), Color("fdc27699"))
++		Pixels.strip(self,Pixels.MARK,Vector2(left,-19),Vector2(-left,-19),tint)
+ 	elif phase == Phase.LIVE:
+-		tint = Color("ff7970")
+-		draw_rect(Rect2(left, -23, width, 23), Color("e4445438"))
+-		draw_line(Vector2(left, -23), Vector2(-left, -23), Color("ff8d7199"), 1.0)
++		var step := int(elapsed*14)%4
++		Pixels.band(self,Pixels.LIVE[step],Vector2(left,0),width)
++		Pixels.strip(self,Pixels.SPARK,Vector2(left,-20),Vector2(-left,-20),tint)
+ 	for x in range(0,ceili(width),16):
+ 		var w := minf(16,width-x)
+ 		draw_texture_rect_region(preload("res://assets/art/environment16/atlases/masonry.png"),Rect2(left+x,-5,w,5),Rect2(0,208,w,5))
+ 	for x in [left,-left-12]:
+ 		draw_texture(preload("res://assets/art/environment16/campaign/props/isolator.png"),Vector2(x,-20),tint)
+-	for x in range(2, int(width) - 2, 8):
+-		draw_rect(Rect2(left + x, -3, 5, 2), tint)
+-		if phase == Phase.LIVE:
+-			var skew := fmod(elapsed * 34.0 + x, 5.0)
+-			draw_polyline(PackedVector2Array([
+-				Vector2(left + x, -23), Vector2(left + x + skew - 3, -15),
+-				Vector2(left + x + 3, -12), Vector2(left + x, -4)
+-			]), tint, 1.0)
+ 	# The three lamps count down the safe window and stay solid red while energized.
+ 	var lamps := ceili((SAFE_TIME - elapsed) * 3.0 / SAFE_TIME) if phase == Phase.SAFE else 3
+ 	for index in 3:
+-		draw_rect(Rect2(-8 + index * 6, -9, 4, 3), tint if index < lamps else Color("364452"))
++		draw_texture_rect_region(Pixels.LAMP,Rect2(-9+index*6,-10,6,6),Rect2(51,0,7,7),tint if index < lamps else Color("364452"))
+--- a/scenes/objects/trials/press_ram.gd
++++ b/scenes/objects/trials/press_ram.gd
+@@ -49,15 +49,17 @@
+ 		if hit.collider is PlatformerHeroController:
+ 			crushed.emit(hit.collider)
+ 
++const Pixels = preload("res://scenes/objects/trials/pixel_fx.gd")
++
+ func _draw() -> void:
+ 	var left := -width * 0.5
+ 	var light := Color("91ccb3")
+ 	if phase == Phase.WARNING:
+ 		light = Color("f2bd6b")
+ 		for x in [left + 2.0, -left - 3.0]:
+-			draw_rect(Rect2(x, -60, 1, 58), Color("f2bd6b70"))
++			Pixels.strip(self,Pixels.ARROWS,Vector2(x,-60),Vector2(x,-2),Color("f2bd6ba0"))
+ 		var countdown := clampf((elapsed - OPEN_TIME) / WARNING_TIME, 0.0, 1.0)
+-		draw_rect(Rect2(left + 4.0, -4, (width - 8.0) * countdown, 2), light)
++		Pixels.strip(self,Pixels.BRAID,Vector2(left+4,-4),Vector2(left+4+(width-8)*countdown,-4),light)
+ 	elif phase == Phase.STROKE or phase == Phase.RETURN:
+ 		light = Color("ef836b")
+ 	var metal := preload("res://assets/art/environment16/atlases/masonry.png")
+@@ -68,4 +70,4 @@
+ 	for x in range(0,int(width)-4,32):
+ 		var w := minf(32,width-4-x)
+ 		draw_texture_rect_region(preload("res://assets/art/environment16/campaign/ram.png"),Rect2(left+2+x,head_top,w,12),Rect2(0,0,w,12))
+-	draw_rect(Rect2(left+2,head_top+12,width-4,2),light)
++	Pixels.strip(self,Pixels.BRAID,Vector2(left+2,head_top+12),Vector2(-left-2,head_top+12),light)
+--- a/scenes/objects/trials/rail_lift.gd
++++ b/scenes/objects/trials/rail_lift.gd
+@@ -50,4 +50,4 @@
+ 		draw_texture(preload("res://assets/art/environment16/campaign/props/trolley.png"),Vector2(x+lamp_center-6,5))
+ 		draw_texture_rect_region(preload("res://assets/art/environment16/devices/relay.png"),Rect2(x+lamp_center-1,-6,7,7),Rect2([51,35,19,3][phase],0,7,7),tint)
+ 		if phase == Phase.DEPARTING:
+-			draw_rect(Rect2(x + lamp_center + 1, -7, 2, 2), tint)
++			draw_texture(preload("res://assets/art/environment16/motion/arrows.png"),Vector2(x+lamp_center-2,-12),tint)
+--- /dev/null
++++ b/scenes/objects/trials/pixel_fx.gd
+@@ -0,0 +1,31 @@
++@tool
++extends RefCounted
++
++const ROOT := "res://assets/art/environment16/motion/"
++const LAMP := preload("res://assets/art/environment16/devices/relay.png")
++const SHIELD := preload(ROOT+"shield.png")
++const LOCK := preload(ROOT+"lock.png")
++const ARROWS := preload(ROOT+"arrows.png")
++const MARK := preload(ROOT+"marker.png")
++const BRAID := preload(ROOT+"braid.png")
++const SPOOL := preload(ROOT+"spool.png")
++const DIAL := preload(ROOT+"dial.png")
++const SPARK := preload(ROOT+"spark.png")
++const LIVE := [preload(ROOT+"live0.png"),preload(ROOT+"live1.png"),preload(ROOT+"live2.png"),preload(ROOT+"live3.png")]
++const QUAKE := [preload(ROOT+"quake0.png"),preload(ROOT+"quake1.png"),preload(ROOT+"quake2.png"),preload(ROOT+"quake3.png")]
++
++static func timer(item: CanvasItem, at: Vector2, progress: float, tint: Color) -> void:
++	var frame := clampi(roundi(progress*16),0,16)
++	item.draw_texture_rect_region(DIAL,Rect2(at-Vector2(8,8),Vector2(16,16)),Rect2(frame*16,0,16,16),tint)
++
++# Crop the last repeat at the precise hazard boundary.
++static func band(item: CanvasItem, tex: Texture2D, foot: Vector2, width: float, tint := Color.WHITE) -> void:
++	var h := tex.get_height()
++	for x in range(0,ceili(width),tex.get_width()):
++		var w := minf(tex.get_width(),width-x)
++		item.draw_texture_rect_region(tex,Rect2(foot.x+x,foot.y-h,w,h),Rect2(0,0,w,h),tint)
++
++static func strip(item: CanvasItem, tex: Texture2D, start: Vector2, end: Vector2, tint: Color) -> void:
++	item.draw_set_transform(start,(end-start).angle())
++	band(item,tex,Vector2(0,tex.get_height()*0.5),start.distance_to(end),tint)
++	item.draw_set_transform(Vector2.ZERO)
+--- /dev/null
++++ b/tests/sprite_motion.gd
+@@ -0,0 +1,58 @@
++extends SceneTree
++
++var failures := 0
++
++func check(value: bool, label: String) -> void:
++	if not value:
++		failures += 1
++		push_error(label)
++
++func atlas(texture: Texture2D, size: int, rows: int) -> void:
++	var image := texture.get_image()
++	check(image.get_size()==Vector2i(size*6,size*rows),texture.resource_path)
++	for row in rows:
++		var poses := {}
++		for col in 6:
++			var frame := image.get_region(Rect2i(col*size,row*size,size,size))
++			check(frame.get_used_rect().has_area(),"Empty pose: "+texture.resource_path)
++			poses[hash(frame.get_data())] = true
++		check(poses.size()==6,"Repeated pose: "+texture.resource_path+" row "+str(row))
++
++func _initialize() -> void:
++	call_deferred("verify")
++
++func verify() -> void:
++	var crew = load("res://scenes/levels/house/syndicate.gd")
++	for role in 5:
++		atlas(crew.SHEETS[role],64 if role==4 else 48,6)
++		var unit = crew.new()
++		unit.role = role
++		unit.skin.texture = crew.SHEETS[role]
++		unit.skin.hframes = 6
++		unit.skin.vframes = 6
++		unit.hp = 3
++		unit.pattern = ["hook","bolt","rush","hook","rush"][role]
++		for mode in ["warn","strike"]:
++			unit.mode = mode
++			var poses := {}
++			for tick in 46:
++				unit.elapsed = tick/60.0
++				unit.seconds = 0.76-unit.elapsed
++				unit._play("Idle")
++				poses[unit.skin.frame] = true
++			check(poses.size()==6,"Missing "+mode+" pose for "+str(role))
++		if role==4:
++			unit.pattern = "quake"
++			unit._play("Attack")
++			check(unit.skin.frame==23,"Quake contact")
++		unit.hp = 0
++		unit._play("Dead")
++		check(unit.skin.frame==30,"Fall start")
++		unit.reel = 1.0
++		unit._play("Dead")
++		check(unit.skin.frame==35 and unit.skin.rotation==0.0,"Fall end")
++		unit.skin.free()
++		unit.free()
++	atlas(load("res://scenes/objects/trials/patrol_drone.gd").ROTOR,32,4)
++	print("204 atlas cells, timed attacks, quake and falls. Failures: ",failures)
++	quit(1 if failures else 0)

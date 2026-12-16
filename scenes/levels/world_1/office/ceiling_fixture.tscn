@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://byu8683fhwbbv"]
+
+[ext_resource type="Texture2D" uid="uid://blvn1uyhksbxb" path="res://assets/office/ceiling_fixture.png" id="1"]
+
+[sub_resource type="Gradient" id="Gradient_glass"]
+offsets = PackedFloat32Array(0, 0.63, 1)
+colors = PackedColorArray(1, 0.86, 0.61, 0.55, 1, 0.86, 0.61, 0.16, 1, 0.86, 0.61, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_glass"]
+gradient = SubResource("Gradient_glass")
+width = 112
+height = 104
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="CeilingFixture" type="Sprite2D" unique_id=1077361861]
+z_index = -2
+texture_filter = 1
+texture = ExtResource("1")
+offset = Vector2(0, 12)
+
+[node name="Pool" type="PointLight2D" parent="." unique_id=1604675176]
+position = Vector2(0, 52)
+energy = 0.21
+texture = SubResource("GradientTexture_glass")
+texture_scale = 1.25

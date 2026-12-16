@@ -1,0 +1,185 @@
+--- a/scenes/entities/player/player_animator.gd
++++ b/scenes/entities/player/player_animator.gd
+@@ -3,11 +3,17 @@
+ const IMPACT = preload("res://scenes/objects/trials/impact.gd")
+ const FITTED := "res://assets/game_assets/main_character/fitted/"
+ const FITTED_SHEETS := {
+-	"ggmain.png": preload(FITTED+"hero.png"),
+-	"walk-sheet.png": preload(FITTED+"walk.png"),
+-	"fight-sheet.png": preload(FITTED+"strike.png"),
++	"ggmain.png": [preload(FITTED+"hero.png"),preload(FITTED+"hero_far.png")],
++	"walk-sheet.png": [preload(FITTED+"walk.png"),preload(FITTED+"walk_far.png")],
++	"fight-sheet.png": [preload(FITTED+"strike.png"),preload(FITTED+"strike_far.png")],
+ }
+-const FITTED_MOTION := preload(FITTED+"motion.png")
++const FITTED_MOTION := [preload(FITTED+"motion.png"),preload(FITTED+"motion_far.png")]
++const DUST := preload(FITTED+"dust.png")
++var outfit_frames: Dictionary = {}
++var far_side := false
++@onready var dust := Sprite2D.new()
++var dust_time := 0.0
++const DUST_DURATION := 0.20
+ const RUN_STRIDE := 86.0
+ const RUN_FIRST_FRAME := 21
+ const RUN_FRAMES := 8
+@@ -42,7 +48,8 @@
+ 				var sheet := source.atlas.resource_path.get_file()
+ 				if not FITTED_SHEETS.has(sheet): continue
+ 				var frame := source.duplicate(false) as AtlasTexture
+-				frame.atlas = FITTED_SHEETS[sheet]
++				frame.atlas = FITTED_SHEETS[sheet][0]
++				outfit_frames[frame] = FITTED_SHEETS[sheet]
+ 				clip.track_set_key_value(track,i,frame)
+ 		result.add_animation(key,clip)
+ 	return result
+@@ -50,13 +57,30 @@
+ func _sync_outfit() -> void:
+ 	if fitted == (not player_controller.story_limited): return
+ 	fitted = not player_controller.story_limited
+-	pose.texture = FITTED_MOTION if fitted else original_motion
++	outfit_frames.clear()
++	far_side = false
++	pose.texture = FITTED_MOTION[0] if fitted else original_motion
+ 	animation_player.remove_animation_library("")
+ 	animation_player.add_animation_library("",_fitted_library() if fitted else original_library)
+ 	active_animation = &""
+ 	sprite.texture = animation_player.get_animation("idle").track_get_key_value(0,0)
+ 
++# The right shin is on the far side when facing left. Keep playback and climb time intact.
++func _update_side() -> void:
++	if not fitted or far_side == sprite.flip_h: return
++	far_side = sprite.flip_h
++	var side := int(far_side)
++	for frame in outfit_frames:
++		frame.atlas = outfit_frames[frame][side]
++	pose.texture = FITTED_MOTION[side]
++
+ func _physics_process(delta: float) -> void:
++	if dust_time > 0.0:
++		dust_time = maxf(0.0,dust_time-delta)
++		var remaining := dust_time / DUST_DURATION
++		dust.frame = mini(4,int((1.0-remaining)*5))
++		dust.modulate.a = remaining * (0.50 if hard_landing else 0.30)
++		dust.visible = dust_time > 0.0
+ 	if player_controller.is_on_floor() and not player_controller.cinematic_locked:
+ 		var speed := absf(player_controller.velocity.x)
+ 		if speed > 8.0 and not player_controller.is_dashing:
+@@ -93,6 +117,7 @@
+ 	elif player_controller.direction != 0:
+ 		sprite.flip_h = player_controller.direction < 0
+ 
++	_update_side()
+ 	# Select one state per frame so airborne/wall animations keep advancing.
+ 	var next_animation: StringName = &"idle"
+ 	if player_controller.is_dashing:
+@@ -156,6 +181,7 @@
+ 		pose.frame = 12 if player_controller.hurt_time>0.76 else 13
+ 		pose.flip_h = sprite.flip_h
+ 	if player_controller.defeated:
++		pose.flip_h = sprite.flip_h
+ 		pose.visible = true
+ 		sprite.hide()
+ 		pose.frame = 16
+@@ -208,6 +234,13 @@
+ 	return -1
+ 
+ func _ready() -> void:
++	dust.name = "LandingDust"
++	dust.texture = DUST
++	dust.hframes = 5
++	dust.texture_filter = TEXTURE_FILTER_NEAREST
++	dust.top_level = true
++	dust.hide()
++	add_child(dust)
+ 	player_controller.landed.connect(_landing_effect)
+ 	player_controller.dash_started.connect(_dash_effect)
+ 	player_controller.jumped.connect(_on_takeoff)
+@@ -231,15 +264,21 @@
+ 	_sync_outfit()
+ 
+ func _landing_effect(speed: float) -> void:
++	if dust_time > 0.0: return
+ 	hard_landing = speed > 235.0
+ 	if speed > 125.0:
+ 		Global.audio.cue("step", -6.0, 0.68)
+ 	landing_time = 0.105 if hard_landing else (0.052 if speed > 65.0 else 0.0)
+ 	step_travel = 0.0
+-	if speed < 125.0:
++	if speed < 165.0 or player_controller.cinematic_locked or player_controller.is_dashing:
+ 		return
+-	IMPACT.burst(player_controller.get_parent(), player_controller.global_position + Vector2(0, 8),
+-		Color("c9b29c"), clampf(speed / 340.0, 0.5, 1.25))
++	# A single world-space puff at the sole, never the collectible flash.
++	dust_time = DUST_DURATION
++	dust.global_position = (player_controller.global_position + Vector2(0,5)).round()
++	dust.reset_physics_interpolation()
++	dust.frame = 0
++	dust.modulate.a = 0.50 if hard_landing else 0.30
++	dust.show()
+ 
+ func _on_takeoff(from_wall: bool) -> void:
+ 	Global.audio.cue("spring", -12.0, 1.35 if from_wall else 0.88)
+--- a/scenes/entities/player/grapple.gd
++++ b/scenes/entities/player/grapple.gd
+@@ -105,11 +105,9 @@
+ func _draw() -> void:
+ 	if hero.story_limited or hero.cinematic_locked:
+ 		return
+-	var side: float = -1.0 if hero.get_node("PlayerAnimator/Sprite2D").flip_h else 1.0
+-	if is_instance_valid(anchor) or release_flash > 0.0:
+-		side = port_side
+-	var port := _port(side)
+-	draw_texture(Pixels.SPOOL,port-Vector2(3,2))
++	if not is_instance_valid(anchor) and release_flash <= 0.0:
++		return
++	var port := _port(port_side)
+ 	if is_instance_valid(anchor):
+ 		var end := to_local(anchor.global_position)
+ 		if is_physics_interpolated_and_enabled():
+--- a/scenes/levels/world_1/trials/trial_level.gd
++++ b/scenes/levels/world_1/trials/trial_level.gd
+@@ -165,7 +165,6 @@
+ 		hud.reveal_component("Dash")
+ 	if animate:
+ 		_play_cue(FIT_SOUND)
+-		IMPACT.burst(self, player.global_position, READY_COLOR, 1.4)
+ 		_show_message("Company trial live   /   [%s] Dash   /   LMB Strike" % _key_hint("dash"), 2.2)
+ 		_queue_resume_write()
+ 
+--- a/tests/gameplay_regression.gd
++++ b/tests/gameplay_regression.gd
+@@ -126,6 +126,18 @@
+ 	solo.set_physics_process(false)
+ 	var animator = solo.get_node("PlayerAnimator")
+ 	animator.set_process(false)
++	solo.landed.emit(110.0)
++	assert(not animator.dust.visible)
++	solo.landed.emit(295.0)
++	var contact = animator.dust.global_position
++	assert(animator.dust.visible and animator.dust.modulate.a <= 0.5)
++	solo.position.x += 8
++	solo.landed.emit(295.0)
++	assert(animator.dust.global_position == contact)
++	assert(animator.find_children("LandingDust*", "Sprite2D", false, false).size() == 1)
++	await ticks(15)
++	assert(not animator.dust.visible)
++	print("PASS: soft landing, single stationary dust puff, no duplicate and fade.")
+ 	for side in [-1, 1]:
+ 		var wall = StaticBody2D.new()
+ 		wall.position = Vector2(side * 16, -200)
+@@ -146,6 +158,15 @@
+ 		animator._process(0.016)
+ 		assert(solo.wall_attached and solo.velocity.y < 0)
+ 		assert(animator.sprite.flip_h == (side == -1))
++		var suffix := "_far.png" if side == -1 else ".png"
++		assert(animator.pose.texture.resource_path.ends_with("motion"+suffix))
++		assert(animator.sprite.texture.atlas.resource_path.ends_with("hero"+suffix))
++		for key in animator.animation_player.get_animation_list():
++			var clip = animator.animation_player.get_animation(key)
++			for index in clip.track_get_key_count(0):
++				var frame = clip.track_get_key_value(0,index)
++				assert(frame.atlas.resource_path.ends_with("_far.png") == (side == -1))
++		print("PASS: fitted atlas direction ",side)
+ 		animator.animation_player.seek(0.4,true)
+ 		release("move_up")
+ 		press(solo,"move_down")

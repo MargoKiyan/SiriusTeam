@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b08pgkmomhqo2"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/rolling_mill_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=328075362]
+script = ExtResource("room")
+title = "4 / ROLLING MILL"
+lesson = "Green means open. Amber marks the stroke that is about to fall."
+lesson_zones = Dictionary[Rect2, String]({
+Rect2(218, 75, 84, 84): "Wait outside the amber guides. Walk through while the shoe is fully raised.",
+Rect2(308, 78, 102, 86): "The second press is out of phase. Stop at the lamp and read it separately.",
+Rect2(572, 48, 93, 86): "The carrier takes the lower line to the last deck. A held jump clears the gap."
+})
+line = "Morgan: They stripped the safety stops off my joints. Who ordered this?"
+theme_id = 3
+bounds = Rect2(0, -140, 887, 499)
+kill_y = 246
+decks = Array[Rect2]([Rect2(0, 150, 143, 35), Rect2(177, 150, 267, 36), Rect2(592, 104, 97, 34), Rect2(741, 95, 146, 32)])
+return_shelves = Array[Rect2]([Rect2(476, 187, 63, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(199, 150), Vector2(309, 150), Vector2(628, 104)])
+presses = Array[Vector4]([Vector4(232, 150, 46, 0.28), Vector4(346, 150, 48, 1.35)])
+lifts = Array[Vector4]([Vector4(664, 103, 710, 94)])
+door_at = Vector2(836, 95)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1893193220]
+position = Vector2(40, 142)
+
+[node name="Player" parent="." unique_id=1417866923 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(40, 142)
+fall_limit_y = 440

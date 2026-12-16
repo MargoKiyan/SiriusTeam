@@ -1,0 +1,1723 @@
+--- /dev/null
++++ b/docs/audits/PROSTHESIS_Audit.md
+@@ -0,0 +1,52 @@
++# PROSTHESIS · аудит проекта Godot
++
++Проверен архив `main-project(67)(1).zip` и предыдущие обсуждения проекта. В этой версии проект в Godot называется `structure`, в главном меню отображается **STRUCTURE**. Входная сцена — `main_game.tscn`. Рабочая версия движка для проекта — Godot 4.7.2.
++
++## Что было в архиве
++
++| Часть проекта | Что реализовано |
++| --- | --- |
++| Персонаж | Ходьба A/D с приоритетом последней нажатой клавиши, бег Shift, прыжок с буфером и coyote time, удержание у стены, подъём и спуск W/S, прыжок от стены, проход вниз сквозь односторонние платформы. |
++| Рывок и атака | Двойное нажатие Shift даёт горизонтальный рывок в сторону взгляда. Перезарядка 3 секунды. ЛКМ запускает удар с активными кадрами и блокирует новое движение, прыжок и рывок на время удара. Есть отдельный импульс Ctrl к точке заряда и отладочный режим. |
++| Анимации и камера | Переключение idle, walk, run, jump, fall, dash, attack и climb. На стене анимация идёт вперёд при подъёме, назад при спуске и останавливается в покое. В офисе есть профиль с хромотой, ослабленным прыжком и отдельной работой камеры. |
++| Сюжет и обучение | Кабинет учёного с короткой заставкой, проверкой реального перемещения и прыжка через препятствие, столом, чертежом, дополнительными репликами и дверью. В исходной сцене путь назначения пустой, поэтому выход записывал прогресс и оставлял игрока в кабинете. |
++| Игровые объекты | Энергоячейки, неподвижный противник со своей зоной попадания, дверь, движущаяся платформа, точки заряда. Часть объектов лежит в отдельных заготовках. В демонстрационной сцене есть спрайты ловушек и оборудования. |
++| Меню и HUD | New game, Continue, выбор кабинета, настройки громкости, клавиш и экрана, пауза, рестарт, завершение. HUD показывает энергию, перезарядку рывка и управление. |
++| Состояние и сохранения | `MainGame` управляет загрузкой сцен, `Global` — паузой и энергией, `SaveManager` — версией сюжетного JSON, проверкой записи и резервной копией. Настройки клавиш и громкости хранятся в отдельном CFG. |
++
++В раннем чате были согласованы рывок к курсору на 360°, наземная перезарядка 0,5 секунды, один воздушный рывок до касания пола и сохранение wall jump. В присланном архиве уже используется другая схема, описанная в таблице. Геометрия новых уровней рассчитана на физику из архива. Остановку анимации на стене в покое задаёт сам аниматор. Общее зависание анимаций в новом маршруте не проявилось.
++
++## Найденные проблемы
++
++| Приоритет | Проблема | Воспроизведение или основание |
++| --- | --- | --- |
++| Высокий | Прыжок от стены с зажатой клавишей **к стене** может потерять отталкивание. | В игре у правой стены зажать D и нажать пробел. В контрольной сцене персонаж поднялся, а по X остался у стены. `player.gd:340–371` задаёт скорость от стены, затем разворот по вводу может вернуть горизонтальный импульс в стену. |
++| Средний | Старая карта и шаблон имеют битую зависимость. | `area_template.tscn:7` ссылается на отсутствующий `area_template.gd`. От шаблона наследуется `area_1.tscn`. Проверка ресурсов отметила обе сцены. Кампания запускается через `area_1_lab.tscn`. |
++| Средний | В сюжетном профиле отсутствует аварийный респавн при выходе за карту. | На тестовом экземпляре героя поместили ниже `fall_limit_y`. В кабинете он продолжил падать. В `player.gd:284–287` вызов `_story_physics()` выходит до основной проверки падения на строках 414–423. На обычном маршруте по кабинету падение за карту не встретилось. Новые карты обрабатывают падение на уровне сцены. |
++| Средний | Импульс от точки заряда и обычный рывок используют разные состояния. | Ctrl у валидной точки меняет скорость, оставляет `is_dashing = false` и не запускает перезарядку. HUD и аниматор смотрят на состояние рывка, а враг по касанию реагирует только на `is_dashing`. См. `player.gd:182–187`, `player_animator.gd:13–36`, `enemy_default.gd:12–14`. В новых картах для подъёма используется отдельная прыжковая катушка. |
++| Средний при возврате старых правил | Воздушный рывок восстанавливается без касания земли. | В тесте без пола второй рывок сработал после 3 секунд. `player.gd:137–154, 279–281` проверяет таймер, без условия приземления. Текущее описание проекта предусматривает 3 секунды. Это расхождение с ранним чатом. |
++| Низкий | Повторные назначения клавиш сохраняются без проверки. | `bind_button.gd:29–52` меняет события одной команды и не проверяет остальные. Например, при общей клавише для A/D ветка обработки левого направления получает приоритет. Совпадение Shift у бега и рывка предусмотрено текущим управлением. |
++| Низкий | Режим окна сбрасывается между запусками. | `settings.gd:90–96` меняет режим окна на текущий сеанс. В CFG пишутся громкость и клавиши, а при старте `project.godot` задаёт полноэкранный режим. |
++| Низкий | При повреждённом основном сохранении резервная копия автоматически не читается. | `SaveManager` сохраняет `.bak` перед заменой, а `read_progress()` при ошибке возвращает пустые данные. Это видно по веткам чтения и записи в `save_manager.gd:10–27, 30–65`. |
++| Тесты | Старый тест офиса ищет чертёж не в том месте. | В исходном архиве `office_regression.gd:150–152` идёт к x=784. Центр области взаимодействия компактной сцены около x=719. В новой проверке прохождение кабинета с клавиатуры подтверждено у x=719. |
++
++## Что добавлено
++
++| Уровень | Маршрут |
++| --- | --- |
++| **02 · Prototype Workshop** | На верстаке клавишей взаимодействия устанавливается протез. Открывается проход, включаются доступные способности и HUD. Затем идут разрыв в полу, чекпоинт, прыжковая катушка и верхняя галерея. Четвёртую энергоячейку даёт тренировочный дрон после удара или рывка. Выход ведёт в энергокамеру. |
++| **03 · Power Shaft** | Две электрические секции работают по циклу. Бирюзовый цвет показывает безопасную фазу, жёлтый предупреждает, красный возвращает к чекпоинту. После первой секции игрок поднимается с катушки на верхний помост, спускается на безопасную площадку и проходит вторую секцию. Четыре ячейки открывают выход к финальному экрану. |
++
++Чекпоинты держат текущий прогресс комнаты, включая подобранные ячейки. После падения до первого чекпоинта игрок возвращается ко входу. **Restart level** начинает комнату заново. Сюжетное сохранение записывается на выходах. **Continue** после мастерской открывает энергокамеру со входа, а после финала позволяет сыграть её ещё раз.
++
++Файлы исходных GDScript, `project.godot`, меню, автозагрузки, персонаж и ассеты сохранены побайтно. Из оригиналов изменена только `scenes/levels/world_1/area_1_lab.tscn`. В ней задана следующая сцена и подключён наследник `LabLevel` для запуска кабинета отдельно через F6. Остальная работа в новых сценах и скриптах. Перечень и точные изменения есть в `docs/audits/TRIALS_CHANGES.diff` внутри архива.
++
++## Запуск и проверка
++
++1. Распаковать ZIP и импортировать `project.godot` в Godot 4.7.2.
++2. Нажать **F5 → New game**. Пройти кабинет, затем мастерскую и энергокамеру. Если старый **Continue** показывает, что следующего уровня ещё нет, один раз завершить кабинет в этой сборке. Сохранение получит новый путь.
++3. Для быстрого открытия новой карты выбрать `scenes/levels/world_1/area_2.tscn` или `area_3.tscn` и нажать **F6**. Сюжетные сохранения и штатный финальный экран проверены через запуск кампании **F5**.
++
++Новый регрессионный сценарий `tests/trials_regression.gd` прошёл в Godot 4.7.2 в headless и графическом режимах. Он запускает New game, проходит кабинет вводом с клавиатуры, устанавливает протез, проходит оба уровня с паузой, проверяет падение, электроразряд, ресурсы, сохранение, Continue, рестарт и финал. Графический просмотр сделан на двух размерах окна через OpenGL Compatibility. Исходный Forward+ сохранён в настройках проекта. Кадры прохождения находятся в `docs/screenshots/trials/` внутри архива.
++
++Отдельные старые сценарии остались как в архиве. Их ожидания об окончании игры сразу после кабинета и пустом сюжетном назначении относятся к прежней сборке. Проверка всех ресурсов по-прежнему находит две старые сцены с отсутствующим скриптом. Дополнения редактора и отдельные экспортированные сборки не проходили функциональную проверку.
+--- a/scenes/levels/world_1/area_1_lab.tscn
++++ b/scenes/levels/world_1/area_1_lab.tscn
+@@ -1,6 +1,6 @@
+ [gd_scene format=4 uid="uid://cvcvog51ylrwn"]
+ 
+-[ext_resource type="Script" uid="uid://cko3qbd5wm0od" path="res://scenes/levels/world_1/lab_level.gd" id="1_x4iwn"]
++[ext_resource type="Script" path="res://scenes/levels/world_1/trials/office_entry.gd" id="1_x4iwn"]
+ [ext_resource type="Texture2D" uid="uid://coaiooxrlftox" path="res://assets/backgrounds/lab_background.jpg" id="2_40s8m"]
+ [ext_resource type="TileSet" uid="uid://ca05st0b10d3w" path="res://resources/tilesets/office_background.tres" id="3_kxa03"]
+ [ext_resource type="TileSet" uid="uid://ddwg7eanvbe7a" path="res://resources/tilesets/office_ground.tres" id="4_yha8t"]
+@@ -145,6 +145,8 @@
+ 
+ [node name="LabLevel" type="Node2D" unique_id=2122792766]
+ script = ExtResource("1_x4iwn")
++next_scene_path = "res://scenes/levels/world_1/area_2.tscn"
++next_spawn_id = "PlayerSpawn"
+ 
+ [node name="BackgroundParallax" type="Parallax2D" parent="." unique_id=1473322992]
+ z_index = -100
+--- /dev/null
++++ b/scenes/levels/world_1/area_2.tscn
+@@ -0,0 +1,515 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://scenes/levels/world_1/trials/trial_level.gd" id="trial"]
++[ext_resource type="Script" path="res://scenes/objects/trials/deck.gd" id="deck"]
++[ext_resource type="Script" path="res://scenes/objects/trials/checkpoint.gd" id="checkpoint"]
++[ext_resource type="Script" path="res://scenes/objects/trials/spring_pad.gd" id="pad"]
++[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="player"]
++[ext_resource type="PackedScene" path="res://scenes/objects/collectibles/coin.tscn" id="cell"]
++[ext_resource type="PackedScene" path="res://scenes/entities/enemies/enemy_default.tscn" id="enemy"]
++[ext_resource type="Texture2D" path="res://assets/backgrounds/lab_background.jpg" id="backdrop"]
++[ext_resource type="Texture2D" path="res://assets/office/door.svg" id="door"]
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/FREE DEMO industrial.png" id="industry"]
++[ext_resource type="SpriteFrames" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_control_panel.tres" id="panel"]
++[ext_resource type="SpriteFrames" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_barrier.tres" id="barrier"]
++
++[sub_resource type="RectangleShape2D" id="Box224x40"]
++size = Vector2(224, 40)
++
++[sub_resource type="RectangleShape2D" id="Box308x40"]
++size = Vector2(308, 40)
++
++[sub_resource type="RectangleShape2D" id="Box268x40"]
++size = Vector2(268, 40)
++
++[sub_resource type="RectangleShape2D" id="Box112x8"]
++size = Vector2(112, 8)
++
++[sub_resource type="RectangleShape2D" id="Box18x21"]
++size = Vector2(18, 21)
++
++[sub_resource type="RectangleShape2D" id="Box16x315"]
++size = Vector2(16, 315)
++
++[sub_resource type="RectangleShape2D" id="Box54x42"]
++size = Vector2(54, 42)
++
++[sub_resource type="RectangleShape2D" id="Box12x88"]
++size = Vector2(12, 88)
++
++[sub_resource type="RectangleShape2D" id="Box18x28"]
++size = Vector2(18, 28)
++
++[sub_resource type="RectangleShape2D" id="Box24x5"]
++size = Vector2(24, 5)
++
++[sub_resource type="RectangleShape2D" id="Box37x52"]
++size = Vector2(37, 52)
++
++[sub_resource type="StyleBoxFlat" id="HintPanel"]
++content_margin_left = 14.0
++content_margin_top = 4.0
++content_margin_right = 14.0
++content_margin_bottom = 4.0
++bg_color = Color(0.105, 0.073, 0.095, 0.97)
++border_width_left = 1
++border_width_top = 1
++border_width_right = 1
++border_width_bottom = 1
++border_color = Color(0.48, 0.32, 0.22, 1)
++
++[node name="PrototypeWorkshop" type="Node2D"]
++script = ExtResource("trial")
++chapter = 2
++arrival_hint = "Find the workbench and fit the prototype."
++
++[node name="Surroundings" type="Node2D" parent="."]
++z_index = -5
++
++[node name="Dark" type="Polygon2D" parent="Surroundings"]
++color = Color(0.098039, 0.10196, 0.15294, 1)
++polygon = PackedVector2Array(-500, -340, 1316, -340, 1316, 440, -500, 440)
++
++[node name="FactorySilhouette" type="Sprite2D" parent="Surroundings"]
++position = Vector2(411, 34)
++scale = Vector2(0.64, 0.64)
++texture = ExtResource("backdrop")
++modulate = Color(0.46667, 0.38431, 0.41569, 1)
++
++[node name="Beam32" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(32, -222, 37, -222, 37, 267, 32, 267)
++
++[node name="BeamEdge32" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(37, -222, 39, -222, 39, 267, 37, 267)
++
++[node name="Beam208" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(208, -222, 213, -222, 213, 267, 208, 267)
++
++[node name="BeamEdge208" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(213, -222, 215, -222, 215, 267, 213, 267)
++
++[node name="Beam384" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(384, -222, 389, -222, 389, 267, 384, 267)
++
++[node name="BeamEdge384" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(389, -222, 391, -222, 391, 267, 389, 267)
++
++[node name="Beam560" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(560, -222, 565, -222, 565, 267, 560, 267)
++
++[node name="BeamEdge560" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(565, -222, 567, -222, 567, 267, 565, 267)
++
++[node name="Beam736" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(736, -222, 741, -222, 741, 267, 736, 267)
++
++[node name="BeamEdge736" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(741, -222, 743, -222, 743, 267, 741, 267)
++
++[node name="Pipe6" type="Polygon2D" parent="Surroundings"]
++color = Color(0.12549, 0.16471, 0.20784, 1)
++polygon = PackedVector2Array(0, -34, 832, -34, 832, -29, 0, -29)
++
++[node name="PipeSeam6" type="Polygon2D" parent="Surroundings"]
++color = Color(0.27451, 0.33333, 0.38039, 1)
++polygon = PackedVector2Array(0, -34, 832, -34, 832, -33, 0, -33)
++
++[node name="Pipe73" type="Polygon2D" parent="Surroundings"]
++color = Color(0.12549, 0.16471, 0.20784, 1)
++polygon = PackedVector2Array(0, 33, 832, 33, 832, 38, 0, 38)
++
++[node name="PipeSeam73" type="Polygon2D" parent="Surroundings"]
++color = Color(0.27451, 0.33333, 0.38039, 1)
++polygon = PackedVector2Array(0, 33, 832, 33, 832, 34, 0, 34)
++
++[node name="Pipe225" type="Polygon2D" parent="Surroundings"]
++color = Color(0.12549, 0.16471, 0.20784, 1)
++polygon = PackedVector2Array(0, 185, 832, 185, 832, 190, 0, 190)
++
++[node name="PipeSeam225" type="Polygon2D" parent="Surroundings"]
++color = Color(0.27451, 0.33333, 0.38039, 1)
++polygon = PackedVector2Array(0, 185, 832, 185, 832, 186, 0, 186)
++
++[node name="Architecture" type="Node2D" parent="."]
++
++[node name="Scenery" type="Node2D" parent="."]
++z_index = -1
++
++[node name="Checkpoints" type="Node2D" parent="."]
++z_index = 1
++
++[node name="PulsePlates" type="Node2D" parent="."]
++z_index = 1
++
++[node name="Cells" type="Node2D" parent="."]
++z_index = 1
++
++[node name="EntryDeck" type="StaticBody2D" parent="Architecture"]
++position = Vector2(0, 160)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(224, 40)
++trim = Color(0.7451, 0.53333, 0.36471, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/EntryDeck"]
++position = Vector2(112, 20)
++shape = SubResource("Box224x40")
++
++[node name="CoilDeck" type="StaticBody2D" parent="Architecture"]
++position = Vector2(256, 160)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(308, 40)
++trim = Color(0.7451, 0.53333, 0.36471, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/CoilDeck"]
++position = Vector2(154, 20)
++shape = SubResource("Box308x40")
++
++[node name="TestDeck" type="StaticBody2D" parent="Architecture"]
++position = Vector2(564, 160)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(268, 40)
++trim = Color(0.7451, 0.53333, 0.36471, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/TestDeck"]
++position = Vector2(134, 20)
++shape = SubResource("Box268x40")
++
++[node name="ServiceGallery" type="StaticBody2D" parent="Architecture"]
++position = Vector2(448, 80)
++collision_layer = 512
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(112, 8)
++trim = Color(0.7451, 0.53333, 0.36471, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/ServiceGallery"]
++position = Vector2(56, 4)
++shape = SubResource("Box112x8")
++one_way_collision = true
++one_way_collision_margin = 2.0
++
++[node name="TestBaffle" type="StaticBody2D" parent="Architecture"]
++position = Vector2(610, 139)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(18, 21)
++trim = Color(0.7451, 0.53333, 0.36471, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/TestBaffle"]
++position = Vector2(9, 10.5)
++shape = SubResource("Box18x21")
++
++[node name="LeftBulkhead" type="StaticBody2D" parent="Architecture"]
++position = Vector2(-16, -115)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(16, 315)
++trim = Color(0.7451, 0.53333, 0.36471, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/LeftBulkhead"]
++position = Vector2(8, 157.5)
++shape = SubResource("Box16x315")
++
++[node name="RightBulkhead" type="StaticBody2D" parent="Architecture"]
++position = Vector2(832, -115)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(16, 315)
++trim = Color(0.7451, 0.53333, 0.36471, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/RightBulkhead"]
++position = Vector2(8, 157.5)
++shape = SubResource("Box16x315")
++
++[node name="EntryWindow" type="Sprite2D" parent="Scenery"]
++position = Vector2(53, 105)
++scale = Vector2(1.65, 1.65)
++texture = ExtResource("industry")
++modulate = Color(0.64706, 0.57647, 0.52941, 1)
++region_enabled = true
++region_rect = Rect2(160, 64, 32, 32)
++
++[node name="Crates" type="Sprite2D" parent="Scenery"]
++position = Vector2(202, 149)
++scale = Vector2(0.78, 0.78)
++texture = ExtResource("industry")
++modulate = Color(0.64314, 0.50588, 0.43922, 1)
++region_enabled = true
++region_rect = Rect2(0, 160, 32, 32)
++
++[node name="Pump" type="Sprite2D" parent="Scenery"]
++position = Vector2(310, 143)
++scale = Vector2(1, 1)
++texture = ExtResource("industry")
++modulate = Color(0.66275, 0.57647, 0.52157, 1)
++region_enabled = true
++region_rect = Rect2(224, 128, 32, 32)
++
++[node name="HangingGear" type="Sprite2D" parent="Scenery"]
++position = Vector2(393, 88)
++scale = Vector2(1.2, 1.2)
++texture = ExtResource("industry")
++modulate = Color(0.6, 0.51765, 0.44314, 1)
++region_enabled = true
++region_rect = Rect2(64, 128, 32, 32)
++
++[node name="UpperWindow" type="Sprite2D" parent="Scenery"]
++position = Vector2(515, 35)
++scale = Vector2(1.2, 1.2)
++texture = ExtResource("industry")
++modulate = Color(0.64706, 0.57647, 0.52941, 1)
++region_enabled = true
++region_rect = Rect2(160, 64, 32, 32)
++
++[node name="TestGauge" type="Sprite2D" parent="Scenery"]
++position = Vector2(640, 108)
++scale = Vector2(1, 1)
++texture = ExtResource("industry")
++modulate = Color(0.67843, 0.60784, 0.55294, 1)
++region_enabled = true
++region_rect = Rect2(128, 128, 32, 32)
++
++[node name="TestLight" type="Sprite2D" parent="Scenery"]
++position = Vector2(711, 112)
++scale = Vector2(0.75, 0.75)
++texture = ExtResource("industry")
++modulate = Color(0.96078, 0.78431, 0.54902, 1)
++region_enabled = true
++region_rect = Rect2(224, 160, 32, 32)
++
++[node name="RoomSign" type="Label" parent="Scenery"]
++offset_left = 16.5
++offset_top = 61
++offset_right = 203.5
++offset_bottom = 75
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 14
++text = "02  /  PROTOTYPE WORKSHOP"
++horizontal_alignment = 1
++
++[node name="GapSign" type="Label" parent="Scenery"]
++offset_left = 202
++offset_top = 122
++offset_right = 314
++offset_bottom = 136
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "JUMP ACROSS"
++horizontal_alignment = 1
++
++[node name="GallerySign" type="Label" parent="Scenery"]
++offset_left = 454
++offset_top = 30
++offset_right = 566
++offset_bottom = 44
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "SERVICE GALLERY"
++horizontal_alignment = 1
++
++[node name="PunchSign" type="Label" parent="Scenery"]
++offset_left = 606
++offset_top = 89
++offset_right = 744
++offset_bottom = 103
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "LMB  /  HIT THE DRONE"
++horizontal_alignment = 1
++
++[node name="Workbench" type="Area2D" parent="."]
++position = Vector2(106, 160)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Workbench"]
++position = Vector2(0, -12)
++shape = SubResource("Box54x42")
++
++[node name="Panel" type="AnimatedSprite2D" parent="Workbench"]
++position = Vector2(0, -16)
++sprite_frames = ExtResource("panel")
++animation = &"idle"
++autoplay = "idle"
++
++[node name="Status" type="Label" parent="Workbench"]
++offset_left = -55
++offset_top = -49
++offset_right = 55
++offset_bottom = -35
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "PROTOTYPE WORKBENCH"
++horizontal_alignment = 1
++
++[node name="AccessBarrier" type="StaticBody2D" parent="."]
++position = Vector2(216, 160)
++collision_layer = 256
++collision_mask = 0
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="AccessBarrier"]
++position = Vector2(0, -44)
++shape = SubResource("Box12x88")
++
++[node name="Visual" type="AnimatedSprite2D" parent="AccessBarrier"]
++position = Vector2(0, -34)
++sprite_frames = ExtResource("barrier")
++animation = &"idle"
++autoplay = "idle"
++
++[node name="Relay" type="Area2D" parent="Checkpoints"]
++position = Vector2(354, 160)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++script = ExtResource("checkpoint")
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Relay"]
++position = Vector2(0, -12)
++shape = SubResource("Box18x28")
++
++[node name="ReturnPoint" type="Marker2D" parent="Checkpoints/Relay"]
++position = Vector2(0, -10)
++
++[node name="CheckpointSign" type="Label" parent="Scenery"]
++offset_left = 319
++offset_top = 112
++offset_right = 389
++offset_bottom = 126
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 9
++text = "CHECKPOINT"
++horizontal_alignment = 1
++
++[node name="LiftCoil" type="Area2D" parent="."]
++z_index = 1
++position = Vector2(465, 160)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++script = ExtResource("pad")
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="LiftCoil"]
++position = Vector2(0, -3)
++shape = SubResource("Box24x5")
++
++[node name="LiftLabel" type="Label" parent="."]
++offset_left = 434.5
++offset_top = 171
++offset_right = 495.5
++offset_bottom = 185
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 9
++text = "LIFT COIL"
++horizontal_alignment = 1
++
++[node name="Cell1" parent="Cells" instance=ExtResource("cell")]
++position = Vector2(171, 149)
++
++[node name="Cell2" parent="Cells" instance=ExtResource("cell")]
++position = Vector2(305, 149)
++
++[node name="Cell3" parent="Cells" instance=ExtResource("cell")]
++position = Vector2(514, 69)
++
++[node name="TestDrone" parent="." instance=ExtResource("enemy")]
++position = Vector2(683, 151)
++
++[node name="ExitDoor" type="Area2D" parent="."]
++position = Vector2(774, 160)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
++position = Vector2(0, -19)
++shape = SubResource("Box37x52")
++
++[node name="Visual" type="Sprite2D" parent="ExitDoor"]
++position = Vector2(0, -25)
++scale = Vector2(1.15, 1.15)
++texture = ExtResource("door")
++
++[node name="Status" type="Label" parent="ExitDoor"]
++offset_left = -42
++offset_top = -64
++offset_right = 42
++offset_bottom = -50
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "EXIT"
++horizontal_alignment = 1
++
++[node name="PlayerSpawn" type="Marker2D" parent="."]
++position = Vector2(48, 151)
++
++[node name="Player" parent="." instance=ExtResource("player")]
++position = Vector2(48, 151)
++z_index = 3
++fall_limit_y = 700.0
++story_limited = true
++
++[node name="RoomUI" type="CanvasLayer" parent="."]
++layer = 9
++
++[node name="Bottom" type="PanelContainer" parent="RoomUI"]
++anchors_preset = 7
++anchor_left = 0.5
++anchor_top = 1.0
++anchor_right = 0.5
++anchor_bottom = 1.0
++offset_top = -177.0
++offset_bottom = -132.0
++theme_override_styles/panel = SubResource("HintPanel")
++grow_horizontal = 2
++mouse_filter = 2
++
++[node name="Hint" type="Label" parent="RoomUI/Bottom"]
++layout_mode = 2
++mouse_filter = 2
++theme_override_font_sizes/font_size = 22
++horizontal_alignment = 1
+--- /dev/null
++++ b/scenes/levels/world_1/area_3.tscn
+@@ -0,0 +1,479 @@
++[gd_scene format=3]
++
++[ext_resource type="Script" path="res://scenes/levels/world_1/trials/trial_level.gd" id="trial"]
++[ext_resource type="Script" path="res://scenes/objects/trials/deck.gd" id="deck"]
++[ext_resource type="Script" path="res://scenes/objects/trials/checkpoint.gd" id="checkpoint"]
++[ext_resource type="Script" path="res://scenes/objects/trials/spring_pad.gd" id="pad"]
++[ext_resource type="Script" path="res://scenes/objects/trials/pulse_plate.gd" id="pulse"]
++[ext_resource type="PackedScene" path="res://scenes/entities/player/player.tscn" id="player"]
++[ext_resource type="PackedScene" path="res://scenes/objects/collectibles/coin.tscn" id="cell"]
++[ext_resource type="Texture2D" path="res://assets/backgrounds/lab_background.jpg" id="backdrop"]
++[ext_resource type="Texture2D" path="res://assets/office/door.svg" id="door"]
++[ext_resource type="Texture2D" path="res://assets/game_assets/tilesets/FREE DEMO industrial.png" id="industry"]
++
++[sub_resource type="RectangleShape2D" id="Box168x40"]
++size = Vector2(168, 40)
++
++[sub_resource type="RectangleShape2D" id="Box257x40"]
++size = Vector2(257, 40)
++
++[sub_resource type="RectangleShape2D" id="Box113x8"]
++size = Vector2(113, 8)
++
++[sub_resource type="RectangleShape2D" id="Box280x52"]
++size = Vector2(280, 52)
++
++[sub_resource type="RectangleShape2D" id="Box16x315"]
++size = Vector2(16, 315)
++
++[sub_resource type="RectangleShape2D" id="Box18x28"]
++size = Vector2(18, 28)
++
++[sub_resource type="RectangleShape2D" id="Box24x5"]
++size = Vector2(24, 5)
++
++[sub_resource type="RectangleShape2D" id="Box62x23"]
++size = Vector2(62, 23)
++
++[sub_resource type="RectangleShape2D" id="Box67x23"]
++size = Vector2(67, 23)
++
++[sub_resource type="RectangleShape2D" id="Box37x52"]
++size = Vector2(37, 52)
++
++[sub_resource type="StyleBoxFlat" id="HintPanel"]
++content_margin_left = 14.0
++content_margin_top = 4.0
++content_margin_right = 14.0
++content_margin_bottom = 4.0
++bg_color = Color(0.105, 0.073, 0.095, 0.97)
++border_width_left = 1
++border_width_top = 1
++border_width_right = 1
++border_width_bottom = 1
++border_color = Color(0.48, 0.32, 0.22, 1)
++
++[node name="PowerShaft" type="Node2D"]
++script = ExtResource("trial")
++chapter = 3
++arrival_hint = "Cyan: safe. Amber: warning. Red: live."
++
++[node name="Surroundings" type="Node2D" parent="."]
++z_index = -5
++
++[node name="Dark" type="Polygon2D" parent="Surroundings"]
++color = Color(0.07451, 0.14118, 0.18824, 1)
++polygon = PackedVector2Array(-500, -340, 1316, -340, 1316, 440, -500, 440)
++
++[node name="FactorySilhouette" type="Sprite2D" parent="Surroundings"]
++position = Vector2(411, 34)
++scale = Vector2(0.64, 0.64)
++texture = ExtResource("backdrop")
++modulate = Color(0.31765, 0.49412, 0.54902, 1)
++
++[node name="Beam32" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(32, -222, 37, -222, 37, 267, 32, 267)
++
++[node name="BeamEdge32" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(37, -222, 39, -222, 39, 267, 37, 267)
++
++[node name="Beam208" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(208, -222, 213, -222, 213, 267, 208, 267)
++
++[node name="BeamEdge208" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(213, -222, 215, -222, 215, 267, 213, 267)
++
++[node name="Beam384" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(384, -222, 389, -222, 389, 267, 384, 267)
++
++[node name="BeamEdge384" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(389, -222, 391, -222, 391, 267, 389, 267)
++
++[node name="Beam560" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(560, -222, 565, -222, 565, 267, 560, 267)
++
++[node name="BeamEdge560" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(565, -222, 567, -222, 567, 267, 565, 267)
++
++[node name="Beam736" type="Polygon2D" parent="Surroundings"]
++color = Color(0.10196, 0.12941, 0.17255, 1)
++polygon = PackedVector2Array(736, -222, 741, -222, 741, 267, 736, 267)
++
++[node name="BeamEdge736" type="Polygon2D" parent="Surroundings"]
++color = Color(0.16078, 0.22353, 0.27451, 1)
++polygon = PackedVector2Array(741, -222, 743, -222, 743, 267, 741, 267)
++
++[node name="Pipe6" type="Polygon2D" parent="Surroundings"]
++color = Color(0.12549, 0.16471, 0.20784, 1)
++polygon = PackedVector2Array(0, -34, 832, -34, 832, -29, 0, -29)
++
++[node name="PipeSeam6" type="Polygon2D" parent="Surroundings"]
++color = Color(0.27451, 0.33333, 0.38039, 1)
++polygon = PackedVector2Array(0, -34, 832, -34, 832, -33, 0, -33)
++
++[node name="Pipe73" type="Polygon2D" parent="Surroundings"]
++color = Color(0.12549, 0.16471, 0.20784, 1)
++polygon = PackedVector2Array(0, 33, 832, 33, 832, 38, 0, 38)
++
++[node name="PipeSeam73" type="Polygon2D" parent="Surroundings"]
++color = Color(0.27451, 0.33333, 0.38039, 1)
++polygon = PackedVector2Array(0, 33, 832, 33, 832, 34, 0, 34)
++
++[node name="Pipe225" type="Polygon2D" parent="Surroundings"]
++color = Color(0.12549, 0.16471, 0.20784, 1)
++polygon = PackedVector2Array(0, 185, 832, 185, 832, 190, 0, 190)
++
++[node name="PipeSeam225" type="Polygon2D" parent="Surroundings"]
++color = Color(0.27451, 0.33333, 0.38039, 1)
++polygon = PackedVector2Array(0, 185, 832, 185, 832, 186, 0, 186)
++
++[node name="Architecture" type="Node2D" parent="."]
++
++[node name="Scenery" type="Node2D" parent="."]
++z_index = -1
++
++[node name="Checkpoints" type="Node2D" parent="."]
++z_index = 1
++
++[node name="PulsePlates" type="Node2D" parent="."]
++z_index = 1
++
++[node name="Cells" type="Node2D" parent="."]
++z_index = 1
++
++[node name="EntryDeck" type="StaticBody2D" parent="Architecture"]
++position = Vector2(0, 160)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(168, 40)
++trim = Color(0.32157, 0.59608, 0.61569, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/EntryDeck"]
++position = Vector2(84, 20)
++shape = SubResource("Box168x40")
++
++[node name="BreakerDeck" type="StaticBody2D" parent="Architecture"]
++position = Vector2(199, 160)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(257, 40)
++trim = Color(0.32157, 0.59608, 0.61569, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/BreakerDeck"]
++position = Vector2(128.5, 20)
++shape = SubResource("Box257x40")
++
++[node name="UpperCatwalk" type="StaticBody2D" parent="Architecture"]
++position = Vector2(439, 88)
++collision_layer = 512
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(113, 8)
++trim = Color(0.32157, 0.59608, 0.61569, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/UpperCatwalk"]
++position = Vector2(56.5, 4)
++shape = SubResource("Box113x8")
++one_way_collision = true
++one_way_collision_margin = 2.0
++
++[node name="OutputDeck" type="StaticBody2D" parent="Architecture"]
++position = Vector2(552, 128)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(280, 52)
++trim = Color(0.32157, 0.59608, 0.61569, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/OutputDeck"]
++position = Vector2(140, 26)
++shape = SubResource("Box280x52")
++
++[node name="LeftBulkhead" type="StaticBody2D" parent="Architecture"]
++position = Vector2(-16, -115)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(16, 315)
++trim = Color(0.32157, 0.59608, 0.61569, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/LeftBulkhead"]
++position = Vector2(8, 157.5)
++shape = SubResource("Box16x315")
++
++[node name="RightBulkhead" type="StaticBody2D" parent="Architecture"]
++position = Vector2(832, -115)
++collision_layer = 256
++collision_mask = 0
++script = ExtResource("deck")
++size = Vector2(16, 315)
++trim = Color(0.32157, 0.59608, 0.61569, 1)
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/RightBulkhead"]
++position = Vector2(8, 157.5)
++shape = SubResource("Box16x315")
++
++[node name="EntryDuct" type="Sprite2D" parent="Scenery"]
++position = Vector2(122, 107)
++scale = Vector2(1.45, 1.45)
++texture = ExtResource("industry")
++modulate = Color(0.52549, 0.70588, 0.67843, 1)
++region_enabled = true
++region_rect = Rect2(192, 64, 32, 32)
++
++[node name="BreakerGauge" type="Sprite2D" parent="Scenery"]
++position = Vector2(221, 126)
++scale = Vector2(0.85, 0.85)
++texture = ExtResource("industry")
++modulate = Color(0.59608, 0.69804, 0.68235, 1)
++region_enabled = true
++region_rect = Rect2(128, 128, 32, 32)
++
++[node name="MidPump" type="Sprite2D" parent="Scenery"]
++position = Vector2(393, 145)
++scale = Vector2(0.9, 0.9)
++texture = ExtResource("industry")
++modulate = Color(0.52549, 0.67843, 0.6902, 1)
++region_enabled = true
++region_rect = Rect2(224, 128, 32, 32)
++
++[node name="LadderSilhouette" type="Sprite2D" parent="Scenery"]
++position = Vector2(505, 133)
++scale = Vector2(1.45, 1.45)
++texture = ExtResource("industry")
++modulate = Color(0.50588, 0.59216, 0.59608, 1)
++region_enabled = true
++region_rect = Rect2(32, 96, 32, 32)
++
++[node name="UpperLight" type="Sprite2D" parent="Scenery"]
++position = Vector2(448, 37)
++scale = Vector2(0.84, 0.84)
++texture = ExtResource("industry")
++modulate = Color(0.74118, 0.92941, 0.79608, 1)
++region_enabled = true
++region_rect = Rect2(224, 160, 32, 32)
++
++[node name="Dynamo" type="Sprite2D" parent="Scenery"]
++position = Vector2(703, 110)
++scale = Vector2(1, 1)
++texture = ExtResource("industry")
++modulate = Color(0.52941, 0.66667, 0.65882, 1)
++region_enabled = true
++region_rect = Rect2(224, 128, 32, 32)
++
++[node name="DynamoGauge" type="Sprite2D" parent="Scenery"]
++position = Vector2(752, 74)
++scale = Vector2(0.85, 0.85)
++texture = ExtResource("industry")
++modulate = Color(0.58824, 0.69412, 0.68235, 1)
++region_enabled = true
++region_rect = Rect2(128, 128, 32, 32)
++
++[node name="RoomSign" type="Label" parent="Scenery"]
++offset_left = 18
++offset_top = 69
++offset_right = 178
++offset_bottom = 83
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 14
++text = "03  /  POWER SHAFT"
++horizontal_alignment = 1
++
++[node name="PulseSign" type="Label" parent="Scenery"]
++offset_left = 218
++offset_top = 112
++offset_right = 330
++offset_bottom = 126
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "WAIT FOR CYAN"
++horizontal_alignment = 1
++
++[node name="UpperSign" type="Label" parent="Scenery"]
++offset_left = 456
++offset_top = 33
++offset_right = 568
++offset_bottom = 47
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "UPPER CATWALK"
++horizontal_alignment = 1
++
++[node name="FinalPulseSign" type="Label" parent="Scenery"]
++offset_left = 594
++offset_top = 78
++offset_right = 706
++offset_bottom = 92
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "WAIT FOR CYAN"
++horizontal_alignment = 1
++
++[node name="Relay" type="Area2D" parent="Checkpoints"]
++position = Vector2(365, 160)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++script = ExtResource("checkpoint")
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Relay"]
++position = Vector2(0, -12)
++shape = SubResource("Box18x28")
++
++[node name="ReturnPoint" type="Marker2D" parent="Checkpoints/Relay"]
++position = Vector2(0, -10)
++
++[node name="CheckpointSign" type="Label" parent="Scenery"]
++offset_left = 330
++offset_top = 112
++offset_right = 400
++offset_bottom = 126
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 9
++text = "CHECKPOINT"
++horizontal_alignment = 1
++
++[node name="LiftCoil" type="Area2D" parent="."]
++z_index = 1
++position = Vector2(425, 160)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++script = ExtResource("pad")
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="LiftCoil"]
++position = Vector2(0, -3)
++shape = SubResource("Box24x5")
++
++[node name="LiftLabel" type="Label" parent="."]
++offset_left = 394.5
++offset_top = 171
++offset_right = 455.5
++offset_bottom = 185
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 9
++text = "LIFT COIL"
++horizontal_alignment = 1
++
++[node name="BreakerPulse" type="Area2D" parent="PulsePlates"]
++position = Vector2(273, 160)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++script = ExtResource("pulse")
++width = 62.0
++phase_offset = 0.00
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="PulsePlates/BreakerPulse"]
++position = Vector2(0, -11.5)
++shape = SubResource("Box62x23")
++
++[node name="OutputPulse" type="Area2D" parent="PulsePlates"]
++position = Vector2(648, 128)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++script = ExtResource("pulse")
++width = 67.0
++phase_offset = 1.75
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="PulsePlates/OutputPulse"]
++position = Vector2(0, -11.5)
++shape = SubResource("Box67x23")
++
++[node name="Cell1" parent="Cells" instance=ExtResource("cell")]
++position = Vector2(105, 149)
++
++[node name="Cell2" parent="Cells" instance=ExtResource("cell")]
++position = Vector2(331, 149)
++
++[node name="Cell3" parent="Cells" instance=ExtResource("cell")]
++position = Vector2(503, 77)
++
++[node name="Cell4" parent="Cells" instance=ExtResource("cell")]
++position = Vector2(698, 117)
++
++[node name="ExitDoor" type="Area2D" parent="."]
++position = Vector2(777, 128)
++collision_layer = 0
++collision_mask = 1
++monitorable = false
++
++[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
++position = Vector2(0, -19)
++shape = SubResource("Box37x52")
++
++[node name="Visual" type="Sprite2D" parent="ExitDoor"]
++position = Vector2(0, -25)
++scale = Vector2(1.15, 1.15)
++texture = ExtResource("door")
++
++[node name="Status" type="Label" parent="ExitDoor"]
++offset_left = -42
++offset_top = -64
++offset_right = 42
++offset_bottom = -50
++mouse_filter = 2
++theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
++theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.10, 0.9)
++theme_override_constants/outline_size = 2
++theme_override_font_sizes/font_size = 10
++text = "EXIT"
++horizontal_alignment = 1
++
++[node name="PlayerSpawn" type="Marker2D" parent="."]
++position = Vector2(52, 151)
++
++[node name="Player" parent="." instance=ExtResource("player")]
++position = Vector2(52, 151)
++z_index = 3
++fall_limit_y = 700.0
++
++[node name="RoomUI" type="CanvasLayer" parent="."]
++layer = 9
++
++[node name="Bottom" type="PanelContainer" parent="RoomUI"]
++anchors_preset = 7
++anchor_left = 0.5
++anchor_top = 1.0
++anchor_right = 0.5
++anchor_bottom = 1.0
++offset_top = -177.0
++offset_bottom = -132.0
++theme_override_styles/panel = SubResource("HintPanel")
++grow_horizontal = 2
++mouse_filter = 2
++
++[node name="Hint" type="Label" parent="RoomUI/Bottom"]
++layout_mode = 2
++mouse_filter = 2
++theme_override_font_sizes/font_size = 22
++horizontal_alignment = 1
+--- /dev/null
++++ b/scenes/levels/world_1/trials/office_entry.gd
+@@ -0,0 +1,9 @@
++extends LabLevel
++## Standalone playback from the editor. The campaign uses MainGame's existing methods.
++
++func validate_story_destination(data: Dictionary) -> String:
++	return SaveManager.continue_status(data)
++
++func continue_game() -> void:
++	Global.reset_level_data()
++	get_tree().change_scene_to_file(next_scene_path)
+--- /dev/null
++++ b/scenes/levels/world_1/trials/office_entry.gd.uid
+@@ -0,0 +1 @@
++uid://dkmhtbvkh71yp
+--- /dev/null
++++ b/scenes/levels/world_1/trials/trial_level.gd
+@@ -0,0 +1,191 @@
++extends Node2D
++
++const SHAFT_PATH := "res://scenes/levels/world_1/area_3.tscn"
++const MAIN_PATH := "res://main_game.tscn"
++const ABILITIES := ["run", "dash", "attack", "climb"]
++const HUD_COMPONENTS := ["Objective", "Level", "Dash", "Controls"]
++const LOCKED_COLOR := Color("e6a16d")
++const READY_COLOR := Color("9cead2")
++
++@export var chapter := 2
++@export var room_width := 832
++@export var arrival_hint := ""
++
++@onready var player: PlatformerHeroController = $Player
++@onready var door: Area2D = $ExitDoor
++@onready var bench: Area2D = get_node_or_null("Workbench")
++@onready var status: Label = $ExitDoor/Status
++@onready var hint: Label = $RoomUI/Bottom/Hint
++@onready var camera: Camera2D = $Player/Camera2D
++@onready var respawn_point: Vector2 = $PlayerSpawn.global_position
++var hud: Control
++var active_checkpoint: Area2D
++var message := ""
++var message_timer := 0.0
++var respawn_pending := false
++var finishing := false
++
++func _ready() -> void:
++	var main := get_tree().current_scene
++	hud = main.get_node_or_null("UILayer/HUD") if main else null
++	if hud == null:
++		Global.reset_level_data()
++	Global.current_level = chapter
++	camera.zoom = Vector2(3, 3)
++	_fit_camera()
++	get_viewport().size_changed.connect(_fit_camera)
++	camera.limit_left = 0
++	camera.limit_right = room_width
++	camera.limit_top = -210
++	camera.limit_bottom = 260
++	camera.reset_smoothing()
++	Global.energy_cells_changed.connect(_refresh_door)
++	Global.pause_state_changed.connect(_show_room_ui)
++	for checkpoint in $Checkpoints.get_children():
++		checkpoint.body_entered.connect(_reached_checkpoint.bind(checkpoint))
++	for plate in $PulsePlates.get_children():
++		plate.shocked.connect(_request_respawn)
++	_refresh_door(Global.energy_cells)
++	if player.story_limited and hud != null:
++		hud.configure_for_level(true, ["Objective", "Level"])
++	_show_room_ui(Global.is_paused)
++	_show_message(arrival_hint, 6.0)
++
++func _fit_camera() -> void:
++	var target_floor_offset := get_viewport_rect().size.y * 0.5 - 205.0
++	camera.offset = Vector2(22, clampf(8.0 - target_floor_offset / camera.zoom.y, -37.0, 6.0))
++
++func _physics_process(_delta: float) -> void:
++	if player.position.y > 242.0:
++		_request_respawn(player)
++
++func _process(delta: float) -> void:
++	message_timer = maxf(message_timer - delta, 0.0)
++	var interact_key := _key_hint()
++	if bench != null and player.story_limited and bench.overlaps_body(player):
++		hint.text = "[%s]  Fit the prototype" % interact_key
++	elif door.overlaps_body(player):
++		if message_timer > 0.0 and not message.is_empty():
++			hint.text = message
++		elif _exit_ready():
++			hint.text = "[%s]  %s" % [interact_key, "Enter the power shaft" if chapter == 2 else "Finish the test"]
++		elif player.story_limited:
++			hint.text = "Fit the prototype at the workbench."
++		else:
++			hint.text = "Recover the remaining energy cells."
++	else:
++		hint.text = message if message_timer > 0.0 else ""
++	$RoomUI/Bottom.visible = not hint.text.is_empty()
++
++func _unhandled_input(event: InputEvent) -> void:
++	if event.is_echo() or not event.is_action_pressed("interact") or finishing:
++		return
++	if bench != null and player.story_limited and bench.overlaps_body(player):
++		get_viewport().set_input_as_handled()
++		player.story_limited = false
++		$Workbench/Status.text = "PROTOTYPE FITTED"
++		$Workbench/Status.modulate = READY_COLOR
++		$AccessBarrier/CollisionShape2D.set_deferred("disabled", true)
++		var retract := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
++		retract.tween_property($AccessBarrier/Visual, "position:y", -100.0, 0.4)
++		retract.tween_callback($AccessBarrier/Visual.hide)
++		_refresh_door(Global.energy_cells)
++		if hud != null:
++			hud.reveal_component("Dash")
++			hud.reveal_component("Controls")
++		_show_message("Prototype fitted. Run, climb, punch and dash are available.", 4.5)
++	elif door.overlaps_body(player) and _exit_ready():
++		get_viewport().set_input_as_handled()
++		_complete_room.call_deferred()
++
++func _refresh_door(count: int) -> void:
++	var unlocked := _exit_ready()
++	status.text = "EXIT READY" if unlocked else "EXIT  %d / %d" % [count, Global.REQUIRED_ENERGY_CELLS]
++	status.modulate = READY_COLOR if unlocked else LOCKED_COLOR
++	$ExitDoor/Visual.modulate = READY_COLOR if unlocked else Color.WHITE
++
++func _exit_ready() -> bool:
++	return not player.story_limited and Global.energy_cells >= Global.REQUIRED_ENERGY_CELLS
++
++func _key_hint() -> String:
++	for event in InputMap.action_get_events("interact"):
++		if event is InputEventKey:
++			return OS.get_keycode_string(event.physical_keycode if event.physical_keycode else event.keycode)
++	return "?"
++
++func _reached_checkpoint(body: Node2D, point: Area2D) -> void:
++	if body != player or active_checkpoint == point or respawn_pending:
++		return
++	active_checkpoint = point
++	respawn_point = point.get_node("ReturnPoint").global_position
++	point.activate()
++	_show_message("Checkpoint active. Recovered cells stay with you.", 2.6)
++
++func _request_respawn(body: Node2D) -> void:
++	if body != player or respawn_pending or finishing:
++		return
++	respawn_pending = true
++	_return_to_checkpoint.call_deferred()
++
++func _return_to_checkpoint() -> void:
++	player.global_position = respawn_point
++	player.velocity = Vector2.ZERO
++	player.is_dashing = false
++	player.dash_timer = 0.0
++	player.dash_cd = 0.0
++	player.can_dash = true
++	player.last_dash_tap_msec = -10000
++	player.is_attacking = false
++	player.attack_timer = 0.0
++	player.wall_attached = false
++	player.wall_climb = false
++	player.wall_jumping = false
++	player.check_head_bump = false
++	player.normal_vertical = 0.0
++	player.jump_buffer = 0.0
++	player.coyote = 0.0
++	player.wall_coyote = 0.0
++	player.fall_time = 0.0
++	camera.reset_smoothing()
++	_show_message("Returned to checkpoint." if active_checkpoint else "Returned to the entrance.", 1.6)
++	respawn_pending = false
++
++func _complete_room() -> void:
++	if finishing or respawn_pending or not _exit_ready() or not door.overlaps_body(player):
++		return
++	finishing = true
++	var main := get_tree().current_scene
++	if main != self and main.has_method("next_level"):
++		if not _save_progress():
++			finishing = false
++			_show_message("Save failed. Press [%s] to retry." % _key_hint(), 4.0)
++			return
++		main.next_level()
++	else:
++		get_tree().change_scene_to_file(SHAFT_PATH if chapter == 2 else MAIN_PATH)
++
++func _save_progress() -> bool:
++	var data := SaveManager.read_progress()
++	var tasks: Array = data.get("completed_tasks", [])
++	var story: Dictionary = data.get("story_progress", {})
++	story["prototype_planned"] = true
++	story["prosthesis_built"] = true
++	if chapter == 3:
++		story["power_shaft_cleared"] = true
++	return SaveManager.write_progress({
++		"current_level": "prototype_workshop" if chapter == 2 else "power_shaft",
++		"next_scene": SHAFT_PATH,
++		"spawn_id": "PlayerSpawn",
++		"tutorial_complete": true,
++		"completed_tasks": tasks,
++		"story_progress": story,
++		"unlocked_abilities": ABILITIES,
++		"available_hud": HUD_COMPONENTS,
++	})
++
++func _show_room_ui(paused: bool) -> void:
++	$RoomUI.visible = not paused
++
++func _show_message(text: String, duration: float) -> void:
++	message = text
++	message_timer = duration
+--- /dev/null
++++ b/scenes/levels/world_1/trials/trial_level.gd.uid
+@@ -0,0 +1 @@
++uid://dnuq5kwg72djj
+--- /dev/null
++++ b/scenes/objects/trials/checkpoint.gd
+@@ -0,0 +1,16 @@
++@tool
++extends Area2D
++
++var active := false
++
++func activate() -> void:
++	active = true
++	queue_redraw()
++
++func _draw() -> void:
++	var light := Color("91efce") if active else Color("d8a762")
++	draw_rect(Rect2(-6, -4, 12, 4), Color("262530"))
++	draw_rect(Rect2(-2, -20, 4, 16), Color("384d59"))
++	draw_rect(Rect2(-5, -29, 10, 10), Color("263347"))
++	draw_rect(Rect2(-3, -27, 6, 6), light)
++	draw_rect(Rect2(-1, -26, 2, 2), Color("fff0bc"))
+--- /dev/null
++++ b/scenes/objects/trials/checkpoint.gd.uid
+@@ -0,0 +1 @@
++uid://dttku6mhbm3rf
+--- /dev/null
++++ b/scenes/objects/trials/deck.gd
+@@ -0,0 +1,18 @@
++@tool
++extends StaticBody2D
++
++@export var size := Vector2(96, 32)
++@export var trim := Color("bd8355")
++
++func _draw() -> void:
++	var h := int(size.y)
++	draw_rect(Rect2(Vector2.ZERO, size), Color("18212e"))
++	draw_rect(Rect2(0, 3, size.x, 5), Color("293848"))
++	draw_rect(Rect2(0, 0, size.x, 2), trim)
++	draw_line(Vector2(0, 8), Vector2(size.x, 8), Color("0e1721"), 1.0)
++	for x in range(0, int(size.x), 16):
++		var end := minf(x + 16, size.x)
++		if h > 13:
++			draw_line(Vector2(x + 2, 10), Vector2(end - 2, mini(h - 2, 24)), Color("2e3c48"), 1.0)
++			draw_rect(Rect2(x + 2, 11, 2, 2), trim.darkened(0.3))
++		draw_line(Vector2(x, 3), Vector2(x, h - 1), Color("0f1924"), 1.0)
+--- /dev/null
++++ b/scenes/objects/trials/deck.gd.uid
+@@ -0,0 +1 @@
++uid://bofwhh1t5c506
+--- /dev/null
++++ b/scenes/objects/trials/pulse_plate.gd
+@@ -0,0 +1,53 @@
++@tool
++extends Area2D
++
++signal shocked(body: CharacterBody2D)
++
++const SAFE_TIME := 2.35
++const WARNING_TIME := 0.65
++const LIVE_TIME := 1.05
++const PERIOD := SAFE_TIME + WARNING_TIME + LIVE_TIME
++
++@export var width := 56.0
++@export_range(0.0, 4.0, 0.05) var phase_offset := 0.0
++var elapsed := 0.0
++var phase := 0
++
++func _ready() -> void:
++	elapsed = phase_offset
++
++func _physics_process(delta: float) -> void:
++	if Engine.is_editor_hint():
++		return
++	elapsed = fposmod(elapsed + delta, PERIOD)
++	var next_phase := 0
++	if elapsed >= SAFE_TIME + WARNING_TIME:
++		next_phase = 2
++	elif elapsed >= SAFE_TIME:
++		next_phase = 1
++	if phase != next_phase:
++		phase = next_phase
++		queue_redraw()
++	if phase == 2:
++		for body in get_overlapping_bodies():
++			if body is PlatformerHeroController:
++				shocked.emit(body)
++
++func _draw() -> void:
++	var left := -width * 0.5
++	var color := Color("75d5d1")
++	if phase == 1:
++		color = Color("f4c06a")
++	elif phase == 2:
++		color = Color("ff806f")
++		draw_rect(Rect2(left, -24, width, 24), Color("d8504c3a"))
++		draw_line(Vector2(left, -24), Vector2(-left, -24), Color("ff805c99"), 1.0)
++	draw_rect(Rect2(left, -3, width, 3), Color("1b2532"))
++	draw_line(Vector2(left, -2), Vector2(-left, -2), color, 2.0)
++	for x in range(4, int(width) - 2, 8):
++		draw_rect(Rect2(left + x, -5, 3, 2), color)
++		if phase == 2:
++			draw_polyline(PackedVector2Array([
++				Vector2(left + x, -23), Vector2(left + x - 2, -14),
++				Vector2(left + x + 3, -14), Vector2(left + x, -5)
++			]), color, 1.0)
+--- /dev/null
++++ b/scenes/objects/trials/pulse_plate.gd.uid
+@@ -0,0 +1 @@
++uid://dvafmos2khn4f
+--- /dev/null
++++ b/scenes/objects/trials/spring_pad.gd
+@@ -0,0 +1,27 @@
++@tool
++extends Area2D
++
++@export var launch_speed := 460.0
++var launched := false
++
++func _physics_process(_delta: float) -> void:
++	if Engine.is_editor_hint():
++		return
++	var bodies := get_overlapping_bodies()
++	if bodies.is_empty():
++		launched = false
++	for body in bodies:
++		if body is PlatformerHeroController and body.is_on_floor() and not launched:
++			launched = true
++			body.velocity.y = -launch_speed
++			body.coyote = 0.0
++			body.jump_buffer = 0.0
++			body.normal_vertical = 0.0
++
++func _draw() -> void:
++	draw_rect(Rect2(-14, -4, 28, 4), Color("233947"))
++	draw_rect(Rect2(-12, -5, 24, 2), Color("8dedcf"))
++	for offset in [-7.0, 0.0, 7.0]:
++		draw_polyline(PackedVector2Array([
++			Vector2(offset - 2, -8), Vector2(offset, -10), Vector2(offset + 2, -8)
++		]), Color("8dedcf"), 1.0)
+--- /dev/null
++++ b/scenes/objects/trials/spring_pad.gd.uid
+@@ -0,0 +1 @@
++uid://37qtfcmimrk2
+--- /dev/null
++++ b/tests/trials_regression.gd
+@@ -0,0 +1,286 @@
++extends SceneTree
++
++const WORKSHOP := "res://scenes/levels/world_1/area_2.tscn"
++const SHAFT := "res://scenes/levels/world_1/area_3.tscn"
++
++var game: Node
++var level: Node
++var player: CharacterBody2D
++var global: Node
++var saves: Node
++var shots := OS.get_environment("PROSTHESIS_SHOT_DIR")
++var completed := false
++var failed := false
++
++func _initialize() -> void:
++	call_deferred("verify")
++
++func verify() -> void:
++	global = root.get_node("Global")
++	saves = root.get_node("SaveManager")
++	saves.save_path = "user://trials_regression_%d.json" % OS.get_process_id()
++	create_timer(130).timeout.connect(func():
++		if not completed:
++			printerr("Timed out before completing the trials regression.")
++			quit(1))
++
++	if not shots.is_empty():
++		root.mode = Window.MODE_WINDOWED
++		root.size = Vector2i(1100, 760)
++		if OS.get_environment("PROSTHESIS_SMALL_VIEW") == "1":
++			root.size = Vector2i(800, 600)
++	game = load("res://main_game.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	await frames(4)
++	check(game.main_menu.visible)
++	game.main_menu.play_button.pressed.emit()
++	await frames(6)
++	bind_level()
++	await verify_office()
++	await verify_workshop()
++	await verify_shaft()
++
++	for suffix in ["", ".tmp", ".bak"]:
++		if FileAccess.file_exists(saves.save_path + suffix):
++			DirAccess.remove_absolute(saves.save_path + suffix)
++	if failed:
++		quit(1)
++		return
++	completed = true
++	print("PASS: a real-input route from New game through all three rooms, restart, save / Continue and the campaign ending.")
++	quit()
++
++func verify_office() -> void:
++	tap_key(KEY_ENTER)
++	await frames(20)
++	check(player.story_limited and not level.intro_active and player.is_on_floor())
++	await walk_to(151)
++	tap_key(KEY_E)
++	await frames(40)
++	check("desk" in level.tutorial.completed, "Desk did not accept E.")
++	await walk_to(360)
++	await jump_right_to(459)
++	check("obstacle" in level.tutorial.completed, "Office obstacle did not complete.")
++	await walk_to(719)
++	tap_key(KEY_E)
++	await frames(38)
++	check(level.tutorial.can_exit(), "Required office tasks are incomplete.")
++	await walk_to(1092, 500)
++	await frames(70)
++	bind_level()
++	check(level.scene_file_path == WORKSHOP and global.current_level == 2)
++	var data: Dictionary = saves.read_progress()
++	check(data.next_scene == WORKSHOP and not data.story_progress.prosthesis_built)
++	print("PASS: office movement, obstacle, desk and blueprint, write and automatic transition.")
++
++func verify_workshop() -> void:
++	check(player.story_limited and global.energy_cells == 0)
++	check(player.position.distance_to(level.get_node("PlayerSpawn").position) < 4)
++	await screenshot("workshop-entry")
++	await walk_to(106)
++	check(not level.get_node("AccessBarrier/CollisionShape2D").disabled)
++	tap_key(KEY_E)
++	await frames(8)
++	check(not player.story_limited and level.get_node("AccessBarrier/CollisionShape2D").disabled)
++	await walk_to(201)
++	check(global.energy_cells == 1)
++	await jump_right_to(286, true)
++	await walk_to(354)
++	check(global.energy_cells == 2 and level.active_checkpoint != null)
++	var before_fall: Vector2 = level.respawn_point
++	player.position = Vector2(240, 227)
++	player.velocity = Vector2(0, 140)
++	await frames(42)
++	check(player.position.distance_to(before_fall) < 5 and global.energy_cells == 2)
++	check(not level.has_node("Cells/Cell1") and not player.story_limited)
++
++	await walk_to(437)
++	await ride_coil_to(514, 80)
++	check(global.energy_cells == 3)
++	await screenshot("workshop-gallery")
++	await walk_to(582)
++	await frames(35)
++	await walk_to(593)
++	await jump_right_to(659)
++	await walk_to(665)
++	mouse_attack()
++	await frames(38)
++	check(global.energy_cells == 4 and not level.has_node("TestDrone"), "The drone should yield the fourth cell.")
++	await walk_to(774)
++	tap_key(KEY_E)
++	await frames(12)
++	bind_level()
++	check(level.scene_file_path == SHAFT and global.energy_cells == 0 and global.current_level == 3)
++	var data: Dictionary = saves.read_progress()
++	check(data.next_scene == SHAFT and data.story_progress.prosthesis_built and "blueprint" in data.completed_tasks)
++	print("PASS: fitting the prototype, checkpoint and fall recovery, coil launch, gallery, punch, gate and workshop save.")
++
++func verify_shaft() -> void:
++	game.show_menu()
++	await frames(4)
++	check(not game.main_menu.continue_button.disabled)
++	game.main_menu.continue_button.pressed.emit()
++	await frames(7)
++	bind_level()
++	check(level.scene_file_path == SHAFT and global.current_level == 3 and not player.story_limited)
++	await walk_to(149)
++	check(global.energy_cells == 1)
++	await jump_right_to(224, true)
++
++	var plate: Area2D = level.get_node("PulsePlates/BreakerPulse")
++	await wait_for_safe(plate)
++	await walk_to(273)
++	if plate.phase != 0:
++		await wait_for_safe(plate)
++	plate.elapsed = plate.SAFE_TIME + 0.1
++	await frames(4)
++	check(plate.phase == 1 and plate.overlaps_body(player))
++	await screenshot("shaft-warning")
++	await frames(53)
++	check(absf(player.position.x - level.get_node("PlayerSpawn").position.x) < 5)
++	check(global.energy_cells == 1, "Shock before first checkpoint keeps the first cell.")
++
++	await walk_to(149)
++	await jump_right_to(224, true)
++	await wait_for_safe(plate)
++	await walk_to(365)
++	check(global.energy_cells == 2 and level.active_checkpoint != null, "Did not reach the shaft relay.")
++	tap_key(KEY_ESCAPE)
++	await frames(3)
++	var elapsed: float = plate.elapsed
++	check(paused and game.get_node("UILayer/Pause").visible and not level.get_node("RoomUI").visible)
++	await frames(10)
++	check(is_equal_approx(plate.elapsed, elapsed))
++	tap_key(KEY_ESCAPE)
++	await frames(5)
++	check(not paused)
++
++	await walk_to(398)
++	await ride_coil_to(503, 88)
++	check(global.energy_cells == 3)
++	await screenshot("shaft-catwalk")
++	var output: Area2D = level.get_node("PulsePlates/OutputPulse")
++	await walk_to(586)
++	await wait_for_safe(output)
++	await walk_to(676)
++	await walk_to(703)
++	check(global.energy_cells == 4)
++	await walk_to(777)
++	tap_key(KEY_E)
++	await frames(10)
++	check(game.get_node_or_null("UILayer/EndScreen") != null and not global.is_game_started)
++	check(saves.read_progress().story_progress.power_shaft_cleared)
++	await screenshot("ending")
++	print("PASS: safe/warning/live phases, an actual shock, pause/resume, second coil and both exit conditions.")
++
++	# Use the real pause menu to restart the completed room from its entrance.
++	game.show_menu()
++	check(game.continue_game())
++	await frames(5)
++	bind_level()
++	await walk_to(110)
++	check(global.energy_cells == 1)
++	tap_key(KEY_ESCAPE)
++	await frames(3)
++	game.get_node("UILayer/Pause")._on_restart_button_pressed()
++	await frames(6)
++	bind_level()
++	check(not paused and level.scene_file_path == SHAFT and global.energy_cells == 0)
++	check(player.position.distance_to(level.get_node("PlayerSpawn").position) < 5)
++
++func bind_level() -> void:
++	level = game.get_node("LevelHolder").get_child(0)
++	check(level != null)
++	player = level.get_node("Player")
++
++func frames(count: int) -> void:
++	for i in count:
++		await physics_frame
++		await process_frame
++
++func tap_key(code: Key) -> void:
++	send_key(code, true)
++	send_key(code, false)
++
++func send_key(code: Key, down: bool) -> void:
++	var event := InputEventKey.new()
++	event.keycode = code
++	event.physical_keycode = code
++	event.pressed = down
++	Input.parse_input_event(event)
++
++func mouse_attack() -> void:
++	var event := InputEventMouseButton.new()
++	event.button_index = MOUSE_BUTTON_LEFT
++	event.pressed = true
++	Input.parse_input_event(event)
++	event = event.duplicate()
++	event.pressed = false
++	Input.parse_input_event(event)
++
++func walk_to(x: float, limit := 360) -> void:
++	var direction := signf(x - player.position.x)
++	var key := KEY_D if direction > 0 else KEY_A
++	send_key(key, true)
++	for i in limit:
++		if not is_instance_valid(player) or (player.position.x - x) * direction >= -1:
++			break
++		await frames(1)
++	send_key(key, false)
++	await frames(14)
++	if not is_instance_valid(player):
++		return
++	check(absf(player.position.x - x) < 13, "Could not reach x=%s, actual position %s" % [x, player.position])
++
++func jump_right_to(x: float, run := false) -> void:
++	check(player.is_on_floor(), "Expected floor before jump; position %s" % player.position)
++	if run:
++		send_key(KEY_SHIFT, true)
++	send_key(KEY_D, true)
++	await frames(7)
++	send_key(KEY_SPACE, true)
++	await frames(4)
++	send_key(KEY_SPACE, false)
++	for i in 82:
++		if player.position.x >= x - (20.0 if run else 5.0):
++			break
++		await frames(1)
++	send_key(KEY_D, false)
++	if run:
++		send_key(KEY_SHIFT, false)
++	await frames(27)
++	check(player.is_on_floor() and absf(player.position.x - x) < 24, "Gap jump missed: %s" % player.position)
++
++func ride_coil_to(x: float, floor_y: float) -> void:
++	send_key(KEY_D, true)
++	var peak := INF
++	for i in 100:
++		peak = minf(peak, player.position.y)
++		if player.position.x >= x:
++			break
++		await frames(1)
++	send_key(KEY_D, false)
++	await frames(40)
++	check(peak < floor_y - 7 and player.is_on_floor() and player.position.y < floor_y, "Coil route missed at %s, peak y %s" % [player.position, peak])
++
++func wait_for_safe(plate: Area2D) -> void:
++	for i in 270:
++		if plate.phase == 0 and plate.elapsed < 0.20:
++			return
++		await frames(1)
++	check(false, "Pulse plate never returned to its safe phase.")
++
++func screenshot(name: String) -> void:
++	if shots.is_empty():
++		return
++	await RenderingServer.frame_post_draw
++	check(root.get_texture().get_image().save_png(shots.path_join(name + ".png")) == OK)
++
++func check(condition: bool, reason := "Unexpected test state.") -> void:
++	if condition:
++		return
++	failed = true
++	push_error(reason)
++	quit(1)
++	assert(condition, reason)
+--- /dev/null
++++ b/tests/trials_regression.gd.uid
+@@ -0,0 +1 @@
++uid://bwvelfusard6o

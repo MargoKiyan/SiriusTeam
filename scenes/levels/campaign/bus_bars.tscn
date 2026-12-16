@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://baiw1w3wnacix"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/bus_bars_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=180403359]
+script = ExtResource("room")
+title = "2 / BUS BARS"
+lesson = "Jump, hold {charge} to swing, release for speed."
+lesson_zones = Dictionary[Rect2, String]({
+Rect2(379, -110, 201, 262): "Release on the rise. Keep your speed as you catch the second ring.",
+Rect2(705, -55, 126, 185): "Release early for the lower landing, or hold through the rise and dash [{dash}] onto the upper deck.",
+Rect2(899, 110, 145, 82): "The inspection step leads back to the upper dock."
+})
+line = "Two live buses are feeding the old surface beacon."
+theme_id = 1
+bounds = Rect2(0, -207, 1167, 511)
+kill_y = 242
+decks = Array[Rect2]([Rect2(0, 146, 163, 30), Rect2(342, 128, 110, 36), Rect2(664, 108, 126, 34), Rect2(950, 52, 75, 14), Rect2(1041, 88, 126, 34)])
+ledges = Array[Rect2]([Rect2(903, 151, 109, 9), Rect2(997, 108, 42, 8)])
+return_shelves = Array[Rect2]([Rect2(237, 182, 56, 8), Rect2(504, 173, 62, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(365, 128), Vector2(739, 108)])
+anchors = Array[Vector2]([Vector2(211, 14), Vector2(515, -3), Vector2(594, -35), Vector2(849, -18)])
+chargers = Array[Vector2]([Vector2(578, 39)])
+pulses = Array[Vector3]([Vector3(401, 128, 30)])
+door_at = Vector2(1117, 88)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=58242966]
+position = Vector2(42, 137)
+
+[node name="Player" parent="." unique_id=1428584029 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(42, 137)
+fall_limit_y = 392

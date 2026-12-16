@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cxsckblo0ojmm"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/lift_well_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=898570444]
+script = ExtResource("room")
+title = "2 / LIFT WELL"
+lesson = "Step aboard on green. Pause on the dry lip, then clear the live landing before the next lift."
+lesson_zones = Dictionary[Rect2, String]({
+Rect2(257, 65, 149, 56): "The narrow dry lip is before the live strip. Stop there or jump across while it is green.",
+Rect2(479, -32, 84, 79): "Board the high carrier when both lamps turn green."
+})
+line = "Morgan: I fitted my own reel. Now I can reach the upper bus."
+theme_id = 1
+bounds = Rect2(0, -259, 835, 625)
+kill_y = 286
+decks = Array[Rect2]([Rect2(0, 205, 132, 36), Rect2(241, 110, 87, 30), Rect2(378, 89, 54, 27), Rect2(449, 56, 38, 25), Rect2(516, 27, 68, 35), Rect2(665, -76, 170, 37)])
+return_shelves = Array[Rect2]([Rect2(169, 212, 57, 8), Rect2(399, 162, 71, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(276, 110), Vector2(547, 27)])
+pulses = Array[Vector3]([Vector3(401, 89, 27)])
+lifts = Array[Vector4]([Vector4(120, 204, 188, 109), Vector4(559, 26, 613, -77)])
+door_at = Vector2(769, -76)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=171800466]
+position = Vector2(44, 196)
+
+[node name="Player" parent="." unique_id=88445389 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(44, 196)
+fall_limit_y = 436

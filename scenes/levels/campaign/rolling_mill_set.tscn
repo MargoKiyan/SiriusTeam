@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dersxk21gdyd7"]
+
+[ext_resource type="Script" uid="uid://ctk2kdx0lo5qh" path="res://scenes/objects/trials/duct_exhaust.gd" id="exhaust"]
+[ext_resource type="Texture2D" uid="uid://dcijawj3a2j28" path="res://assets/campaign/architecture/foundry_oven.png" id="foundry_oven"]
+[ext_resource type="Texture2D" uid="uid://djncqljgiv2kd" path="res://assets/campaign/architecture/foundry_panels.png" id="foundry_panels"]
+[ext_resource type="Texture2D" uid="uid://4pcl1squinmp" path="res://assets/campaign/architecture/sorting_chute.png" id="sorting_chute"]
+[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+
+[node name="RollingMillDressing" type="Node2D" unique_id=155160250]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=1165119722]
+position = Vector2(0, -149)
+texture = ExtResource("foundry_panels")
+centered = false
+
+[node name="RollingOven" type="Sprite2D" parent="." unique_id=2057671166]
+position = Vector2(174, -37)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("foundry_oven")
+centered = false
+
+[node name="HotFeedHopper" type="Sprite2D" parent="." unique_id=1499514768]
+position = Vector2(309, -13)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("sorting_chute")
+centered = false
+
+[node name="CoolerWinch" type="Sprite2D" parent="." unique_id=1245288784]
+position = Vector2(574, -28)
+scale = Vector2(0.76, 0.76)
+texture = ExtResource("winch")
+centered = false
+
+[node name="IntakeExhaust" type="Node2D" parent="." unique_id=2030469376]
+position = Vector2(235, -31)
+script = ExtResource("exhaust")
+
+[node name="LineExhaust" type="Node2D" parent="." unique_id=1719027155]
+position = Vector2(357, 0)
+script = ExtResource("exhaust")

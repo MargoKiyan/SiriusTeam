@@ -1,0 +1,1799 @@
+--- /dev/null
++++ b/assets/audio/alert.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://b61lapgc1wlgj"
++path="res://.godot/imported/alert.wav-fb62dc472b15c790b1647b45dcb4c793.sample"
++
++[deps]
++
++source_file="res://assets/audio/alert.wav"
++dest_files=["res://.godot/imported/alert.wav-fb62dc472b15c790b1647b45dcb4c793.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/audio/contact.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://l8uomx03y6kf"
++path="res://.godot/imported/contact.wav-c911248ae5499c64e354a565af9ec951.sample"
++
++[deps]
++
++source_file="res://assets/audio/contact.wav"
++dest_files=["res://.godot/imported/contact.wav-c911248ae5499c64e354a565af9ec951.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/audio/flywheel.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://d113i7ccijnq"
++path="res://.godot/imported/flywheel.wav-5fb8f423dbf7331ad8f5707bf81f0acf.sample"
++
++[deps]
++
++source_file="res://assets/audio/flywheel.wav"
++dest_files=["res://.godot/imported/flywheel.wav-5fb8f423dbf7331ad8f5707bf81f0acf.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/audio/night_shift.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://ddskqhrx2uvc0"
++path="res://.godot/imported/night_shift.wav-d3910daf6a8798e750f1c0ad5157b0bb.sample"
++
++[deps]
++
++source_file="res://assets/audio/night_shift.wav"
++dest_files=["res://.godot/imported/night_shift.wav-d3910daf6a8798e750f1c0ad5157b0bb.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/audio/ratchet.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://dn8qgiqkmd10h"
++path="res://.godot/imported/ratchet.wav-28200258f598b30764fa2311e3fe8920.sample"
++
++[deps]
++
++source_file="res://assets/audio/ratchet.wav"
++dest_files=["res://.godot/imported/ratchet.wav-28200258f598b30764fa2311e3fe8920.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/audio/spring.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://cuky7csna2uhn"
++path="res://.godot/imported/spring.wav-d737c48a0978ad7f4244085601f06b28.sample"
++
++[deps]
++
++source_file="res://assets/audio/spring.wav"
++dest_files=["res://.godot/imported/spring.wav-d737c48a0978ad7f4244085601f06b28.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/audio/step.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://dy08xxvqm7loi"
++path="res://.godot/imported/step.wav-7c1afa4d3561f9fd67ecf320728c68cf.sample"
++
++[deps]
++
++source_file="res://assets/audio/step.wav"
++dest_files=["res://.godot/imported/step.wav-7c1afa4d3561f9fd67ecf320728c68cf.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/audio/switch.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://uorpjrm2m2cp"
++path="res://.godot/imported/switch.wav-07ea2fe3a03d6c5abe64ad25d70092f8.sample"
++
++[deps]
++
++source_file="res://assets/audio/switch.wav"
++dest_files=["res://.godot/imported/switch.wav-07ea2fe3a03d6c5abe64ad25d70092f8.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/audio/thrust.wav.import
+@@ -0,0 +1,24 @@
++[remap]
++
++importer="wav"
++type="AudioStreamWAV"
++uid="uid://cdesgggeiints"
++path="res://.godot/imported/thrust.wav-d480acbfd8780176f5eb94f5744f3ed3.sample"
++
++[deps]
++
++source_file="res://assets/audio/thrust.wav"
++dest_files=["res://.godot/imported/thrust.wav-d480acbfd8780176f5eb94f5744f3ed3.sample"]
++
++[params]
++
++force/8_bit=false
++force/mono=false
++force/max_rate=false
++force/max_rate_hz=44100
++edit/trim=false
++edit/normalize=false
++edit/loop_mode=0
++edit/loop_begin=0
++edit/loop_end=-1
++compress/mode=2
+--- /dev/null
++++ b/assets/campaign/city_dusk.png.import
+@@ -0,0 +1,43 @@
++[remap]
++
++importer="texture"
++type="CompressedTexture2D"
++uid="uid://dagej7nv4oyye"
++path="res://.godot/imported/city_dusk.png-3562de78cd671f543b672e7934ef03a8.ctex"
++metadata={
++"vram_texture": false
++}
++
++[deps]
++
++source_file="res://assets/campaign/city_dusk.png"
++dest_files=["res://.godot/imported/city_dusk.png-3562de78cd671f543b672e7934ef03a8.ctex"]
++
++[params]
++
++compress/mode=0
++compress/high_quality=false
++compress/high_quality_mode=0
++compress/lossy_quality=0.7
++compress/uastc_level=0
++compress/rdo_quality_loss=0.0
++compress/hdr_compression=1
++compress/normal_map=0
++compress/channel_pack=0
++mipmaps/generate=false
++mipmaps/limit=-1
++mipmaps/preserve_alpha_test_coverage=false
++mipmaps/alpha_test_threshold=0.5
++roughness/mode=0
++roughness/src_normal=""
++process/channel_remap/red=0
++process/channel_remap/green=1
++process/channel_remap/blue=2
++process/channel_remap/alpha=3
++process/fix_alpha_border=true
++process/premult_alpha=false
++process/normal_map_invert_y=false
++process/hdr_as_srgb=false
++process/hdr_clamp_exposure=false
++process/size_limit=0
++detect_3d/compress_to=1
+--- a/autoload/global.gd
++++ b/autoload/global.gd
+@@ -13,7 +13,10 @@
+ var able_charge: bool = false
+ var charge_point: Node2D = null
+ 
++var audio := preload("res://scenes/game/soundscape.gd").new()
++
+ func _ready() -> void:
++	add_child(audio)
+ 	process_mode = Node.PROCESS_MODE_ALWAYS
+ 
+ func _unhandled_input(event: InputEvent) -> void:
+@@ -48,5 +51,11 @@
+ func toggle_pause() -> void:
+ 	set_pause(!is_paused)
+ 
++var closing := false
++
+ func exit_game() -> void:
++	if closing:
++		return
++	closing = true
++	await audio.shutdown()
+ 	get_tree().quit()
+--- a/autoload/save_manager.gd
++++ b/autoload/save_manager.gd
+@@ -66,8 +66,14 @@
+ 	var existing := _read_slot(path)
+ 	last_error = existing.error
+ 	if not last_error.is_empty():
+-		if last_error != DAMAGED or _read_slot(path + ".bak").data.is_empty():
++		if last_error != DAMAGED:
+ 			return false
++		# Preserve a damaged primary even when no usable backup exists.
++		if _read_slot(path + ".bak").data.is_empty():
++			var source := ProjectSettings.globalize_path(path)
++			var quarantine := source + ".damaged-" + str(Time.get_ticks_usec())
++			if DirAccess.copy_absolute(source, quarantine) != OK:
++				return false
+ 	var payload := data.duplicate(true)
+ 	payload["format_version"] = FORMAT_VERSION
+ 	var temporary := path + ".tmp"
+--- a/resources/themes/game_theme.tres
++++ b/resources/themes/game_theme.tres
+@@ -29,14 +29,14 @@
+ border_width_top = 1
+ border_width_right = 1
+ border_width_bottom = 1
+-border_color = Color(0.87, 0.72, 0.47, 1)
++border_color = Color(0.96, 0.68, 0.39, 1)
+ 
+ [sub_resource type="StyleBoxFlat" id="Hover"]
+ content_margin_left = 12.0
+ content_margin_top = 5.0
+ content_margin_right = 12.0
+ content_margin_bottom = 5.0
+-bg_color = Color(0.198, 0.277, 0.274, 1)
++bg_color = Color(0.15, 0.25, 0.31, 1)
+ border_width_left = 3
+ border_width_top = 1
+ border_width_right = 1
+@@ -48,12 +48,12 @@
+ content_margin_top = 5.0
+ content_margin_right = 12.0
+ content_margin_bottom = 5.0
+-bg_color = Color(0.105, 0.151, 0.165, 1)
++bg_color = Color(0.072, 0.116, 0.17, 0.96)
+ border_width_left = 2
+ border_width_top = 1
+ border_width_right = 1
+ border_width_bottom = 1
+-border_color = Color(0.25, 0.33, 0.32, 1)
++border_color = Color(0.34, 0.32, 0.31, 1)
+ 
+ [sub_resource type="StyleBoxFlat" id="Pressed"]
+ content_margin_left = 12.0
+@@ -68,7 +68,7 @@
+ border_color = Color(0.63, 0.55, 0.38, 1)
+ 
+ [sub_resource type="StyleBoxFlat" id="Fill"]
+-bg_color = Color(0.56, 0.7, 0.58, 1)
++bg_color = Color(0.23, 0.64, 0.72, 1)
+ border_width_top = 2
+ border_color = Color(0.74, 0.81, 0.64, 1)
+ 
+--- a/scenes/entities/player/follow_camera.gd
++++ b/scenes/entities/player/follow_camera.gd
+@@ -24,7 +24,20 @@
+ 	reset_tracking()
+ 
+ 
++var recoil: Tween
++
++func impact() -> void:
++	if recoil:
++		recoil.kill()
++	offset = Vector2(-1, 1)
++	recoil = create_tween()
++	recoil.tween_property(self, "offset", Vector2(1, 0), 0.035)
++	recoil.tween_property(self, "offset", Vector2.ZERO, 0.065)
++
+ func reset_tracking() -> void:
++	if recoil:
++		recoil.kill()
++	offset = Vector2.ZERO
+ 	if is_physics_processing():
+ 		position = _target_offset()
+ 	reset_physics_interpolation()
+--- a/scenes/entities/player/grapple.gd
++++ b/scenes/entities/player/grapple.gd
+@@ -1,4 +1,6 @@
+ extends Node2D
++
++signal swing_released
+ 
+ const REACH := 184.0
+ const MIN_LENGTH := 37.0
+@@ -85,6 +87,7 @@
+ 	if keep_momentum and is_instance_valid(anchor):
+ 		carry = 0.30
+ 		release_flash = 0.13
++		swing_released.emit()
+ 	else:
+ 		carry = 0.0
+ 	anchor = null
+--- a/scenes/entities/player/player.gd
++++ b/scenes/entities/player/player.gd
+@@ -16,12 +16,12 @@
+ @export var wall_slide_speed := 58.0
+ @export var wall_climb_speed := 135.0
+ @export var dash_power := 430.0
++@export_range(0.0, 0.2, 0.005) var coyote_seconds := 0.11
++@export_range(0.01, 0.25, 0.005) var jump_buffer_seconds := 0.13
+ @export var fall_limit_y := 150.0
+ @export var story_limited := false
+ 
+-const COYOTE_TIME := 0.11
+ const WALL_COYOTE_TIME := 0.085
+-const JUMP_BUFFER_TIME := 0.13
+ const DASH_BUFFER_TIME := 0.085
+ const DASH_TAPER_TIME := 0.058
+ const DASH_END_RATIO := 0.60
+@@ -65,7 +65,11 @@
+ var grapple_buffer := 0.0
+ var is_attacking := false
+ var attack_timer := 0.0
+-var attack_duration := 0.48
++@export_range(0.3, 0.8, 0.01) var attack_duration := 0.48
++var struck := {}
++var tether_enabled := true
++var tether_borrowed := false
++var strike_box := RectangleShape2D.new()
+ var attack_direction := 1.0
+ var attack_animation: StringName = &"attack_left"
+ var godmode := false
+@@ -78,6 +82,7 @@
+ 
+ 
+ func _ready() -> void:
++	strike_box.size = Vector2(20, 26)
+ 	Global.pause_state_changed.connect(_clear_buffered_input)
+ 	get_window().focus_exited.connect(_clear_buffered_input.bind(true))
+ 
+@@ -166,7 +171,7 @@
+ 		last_horizontal_pressed = 1
+ 	if is_attacking: return
+ 	if event.is_action_pressed("jump") and not event.is_echo():
+-		jump_buffer = JUMP_BUFFER_TIME
++		jump_buffer = jump_buffer_seconds
+ 
+ 	if story_limited: return
+ 	if event.is_action_pressed("dash") and not event.is_echo() and not is_dashing:
+@@ -178,11 +183,11 @@
+ 	if event.is_action_pressed("attack_left"):
+ 		start_attack(&"attack_left")
+ 
+-	if event.is_action_pressed("charge") and not event.is_echo():
++	if tether_enabled and event.is_action_pressed("charge") and not event.is_echo():
+ 		grapple_buffer = GRAPPLE_BUFFER_TIME
+ 
+ 	# Режим Бога для тестирования
+-	if event.is_action_pressed("god_mode"):
++	if OS.is_debug_build() and OS.get_environment("PROSTHESIS_DEBUG") == "1" and event.is_action_pressed("god_mode"):
+ 		if not godmode:
+ 			speed = 150.0
+ 			jump_power = 360.0
+@@ -232,6 +237,9 @@
+ 	if story_limited or cinematic_locked: return
+ 	if is_attacking or is_dashing:
+ 		return
++	struck.clear()
++	dash_buffer = 0.0
++	grapple_buffer = 0.0
+ 	attack_direction = get_horizontal_facing()
+ 	current_direction = int(attack_direction)
+ 	direction = 0
+@@ -242,6 +250,7 @@
+ 	grapple.release(false)
+ 	wall_climb = false
+ 	attack_animation = hand_animation
++	Global.audio.cue("thrust", -11.0, 1.4)
+ 	is_attacking = true
+ 	attack_timer = 0.0
+ 
+@@ -254,18 +263,24 @@
+ 	# The extended arm frames are active; check throughout the strike.
+ 	var hit_start = 0.06 if attack_animation == &"attack_left" else 0.24
+ 	var hit_end = 0.24 if attack_animation == &"attack_left" else 0.42
+-	if attack_timer >= hit_start and previous_time < hit_end:
+-		var shape = RectangleShape2D.new()
+-		shape.size = Vector2(20, 26)
++	var duration_scale := attack_duration / 0.48
++	if attack_timer >= hit_start * duration_scale and previous_time < hit_end * duration_scale:
++		var origin := global_position + Vector2(0, -8)
+ 		var query = PhysicsShapeQueryParameters2D.new()
+-		query.shape = shape
++		query.shape = strike_box
+ 		query.transform = Transform2D(0, global_position + Vector2(17 * attack_direction, -8))
+ 		query.collision_mask = 1
+ 		query.collide_with_areas = true
+ 		query.collide_with_bodies = false
+ 		for hit in get_world_2d().direct_space_state.intersect_shape(query):
+-			if hit.collider.has_method("take_hit"):
+-				hit.collider.take_hit()
++			var target := hit.collider as Area2D
++			if not target.has_method("take_hit") or struck.has(target.get_instance_id()):
++				continue
++			var ray := PhysicsRayQueryParameters2D.create(origin, target.global_position, 256)
++			if not get_world_2d().direct_space_state.intersect_ray(ray).is_empty():
++				continue
++			struck[target.get_instance_id()] = true
++			target.take_hit()
+ 	if attack_timer >= attack_duration:
+ 		is_attacking = false
+ 
+@@ -294,11 +309,13 @@
+ 		dash_buffer = maxf(dash_buffer - delta, 0.0)
+ 	grapple.carry = maxf(0.0, grapple.carry - delta)
+ 	var aim := Vector2(direction, Input.get_axis("move_up", "move_down")).normalized()
+-	grapple.scan(get_horizontal_facing(), aim, delta)
++	if tether_enabled:
++		grapple.scan(get_horizontal_facing(), aim, delta)
+ 	if not Input.is_action_pressed("charge"):
+ 		grapple_buffer = 0.0
+ 	if grapple_buffer > 0.0 and not is_dashing and not is_attacking and not is_instance_valid(grapple.anchor):
+ 		if grapple.attach():
++			Global.audio.cue("ratchet", -5.0)
+ 			wall_attached = false
+ 			wall_climb = false
+ 			jump_can_cut = false
+@@ -326,7 +343,7 @@
+ 	var dropping := not is_attacking and not wall_attached and Input.is_action_pressed("move_down")
+ 	set_collision_mask_value(10, not dropping)
+ 	if grounded:
+-		coyote = COYOTE_TIME
++		coyote = coyote_seconds
+ 	else:
+ 		coyote = maxf(0.0, coyote - delta)
+ 	if wall_normal != Vector2.ZERO and not grounded:
+@@ -497,6 +514,7 @@
+ 	reset_physics_interpolation()
+ 	velocity = Vector2.ZERO
+ 	respawning = false
++	struck.clear()
+ 	is_dashing = false
+ 	air_dash_used = false
+ 	dash_timer = 0.0
+@@ -548,7 +566,7 @@
+ 	wall_climb = false
+ 	is_dashing = false
+ 	is_attacking = false
+-	coyote = COYOTE_TIME if grounded else maxf(0.0, coyote - delta)
++	coyote = coyote_seconds if grounded else maxf(0.0, coyote - delta)
+ 	direction = 0.0 if cinematic_locked or interaction_hold > 0.0 else get_horizontal_input()
+ 	gait_phase = fmod(gait_phase + delta, 0.92) if direction != 0.0 and grounded else 0.0
+ 	# A brief hesitation on the affected leg, with the same responsive controls.
+@@ -562,6 +580,7 @@
+ 		jump_buffer = 0.0
+ 		coyote = 0.0
+ 		did_jump = true
++		jumped.emit(false)
+ 	_apply_jump_cut()
+ 	jump_buffer = 0.0 if cinematic_locked else maxf(0.0, jump_buffer - delta)
+ 	var impact := velocity.y
+--- a/scenes/entities/player/player_animator.gd
++++ b/scenes/entities/player/player_animator.gd
+@@ -13,6 +13,7 @@
+ var climb_position = 0.0
+ var landing_time := 0.0
+ var hard_landing := false
++var foot_distance := 0.0
+ var step_travel := 0.0
+ @onready var base_sprite_position = sprite.position
+ @onready var pose: Sprite2D = $MotionPose
+@@ -20,6 +21,14 @@
+ func _physics_process(delta: float) -> void:
+ 	if player_controller.is_on_floor() and not player_controller.cinematic_locked:
+ 		var speed := absf(player_controller.velocity.x)
++		if speed > 8.0 and not player_controller.is_dashing:
++			foot_distance += speed * delta
++			var stride := 39.0 if speed > 120 else 28.0
++			if foot_distance >= stride:
++				foot_distance -= stride
++				Global.audio.cue("step", -13.0, 0.86 if player_controller.story_limited else 1.0)
++		else:
++			foot_distance = 0.0
+ 		if speed > player_controller.speed * 1.1:
+ 			step_travel = fposmod(step_travel + speed * delta, RUN_STRIDE)
+ 		elif speed < 12.0:
+@@ -69,6 +78,8 @@
+ 	# Reverse the same timeline on descent; pause in place when W/S are released.
+ 	if next_animation == &"wall_climb":
+ 		animation_player.speed_scale = -signf(player_controller.velocity.y) if absf(player_controller.velocity.y) > 0.1 else 0.0
++	elif player_controller.is_attacking:
++		animation_player.speed_scale = animation_player.get_animation(next_animation).length / player_controller.attack_duration
+ 	elif next_animation == &"dash":
+ 		animation_player.speed_scale = animation_player.get_animation(&"dash").length / player_controller.dash_duration
+ 	else:
+@@ -158,6 +169,8 @@
+ 
+ func _landing_effect(speed: float) -> void:
+ 	hard_landing = speed > 235.0
++	if speed > 125.0:
++		Global.audio.cue("step", -6.0, 0.68)
+ 	landing_time = 0.105 if hard_landing else (0.052 if speed > 65.0 else 0.0)
+ 	step_travel = 0.0
+ 	if speed < 125.0:
+@@ -165,8 +178,10 @@
+ 	IMPACT.burst(player_controller.get_parent(), player_controller.global_position + Vector2(0, 8),
+ 		Color("c9b29c"), clampf(speed / 340.0, 0.5, 1.25))
+ 
+-func _on_takeoff(_from_wall: bool) -> void:
++func _on_takeoff(from_wall: bool) -> void:
++	Global.audio.cue("spring", -12.0, 1.35 if from_wall else 0.88)
+ 	landing_time = 0.0
+ 
+ func _dash_effect(heading: Vector2) -> void:
++	Global.audio.cue("thrust", -6.0)
+ 	IMPACT.dash_wake(player_controller.get_parent(), player_controller.global_position - Vector2(0, 9), heading)
+--- a/scenes/game/campaign.gd
++++ b/scenes/game/campaign.gd
+@@ -12,6 +12,15 @@
+ 	[ROUTES + "sorting_floor.tscn", ROUTES + "switchyard.tscn", ROUTES + "press_line.tscn", ROUTES + "rolling_mill.tscn"],
+ 	[ROUTES + "signal_vault.tscn", ROUTES + "watch_room.tscn", ROUTES + "return_loop.tscn", ROUTES + "crown_channel.tscn", ROUTES + "uplink.tscn"],
+ ]
++
++# The shaft lends a tether. The next room starts with Morgan's fitted reel.
++static func modules(path: String) -> Array:
++	if path == OFFICE or chapter_of(path) == 0:
++		return []
++	var result := ["run", "jump", "dash", "climb", "attack", "dash_strike"]
++	if chapter_of(path) >= 2 and path != SHAFT:
++		result.append("grapple")
++	return result
+ 
+ static func chapter_of(path: String) -> int:
+ 	for index in CHAPTERS.size():
+--- a/scenes/game/main_game.gd
++++ b/scenes/game/main_game.gd
+@@ -26,6 +26,7 @@
+ 		push_error("Could not load level: " + level_path)
+ 		return
+ 
++	Global.audio.set_intensity(level_path != LEVEL_PATH and level_path != END_SCREEN_PATH and not level_path.ends_with("watch_room.tscn"))
+ 	_clear_current_level()
+ 	$UILayer/HUD.configure_for_level(level_path != LEVEL_PATH)
+ 	var level = level_scene.instantiate()
+@@ -34,6 +35,10 @@
+ 	else:
+ 		current_level_path = level_path
+ 		Global.current_level = maxi(1, CAMPAIGN.chapter_of(level_path))
++		var hero := level.get_node_or_null("Player") as PlatformerHeroController
++		if hero:
++			hero.tether_borrowed = level_path == CAMPAIGN.SHAFT
++			hero.tether_enabled = hero.tether_borrowed or "grapple" in CAMPAIGN.modules(level_path)
+ 		level_holder.add_child(level)
+ 
+ func _clear_current_level() -> void:
+@@ -95,11 +100,12 @@
+ 			"tutorial_complete": true,
+ 			"completed_tasks": data.get("completed_tasks", []),
+ 			"story_progress": story,
+-			"unlocked_abilities": ["run", "jump", "dash", "climb", "grapple", "attack"],
++			"unlocked_abilities": CAMPAIGN.modules(destination if not destination.is_empty() else current_level_path),
+ 			"available_hud": ["Level", "Dash"],
+ 		}):
+ 			transitioning = false
+ 			return false
++	Global.audio.cue("ratchet", -5.0, 0.72)
+ 	var actor := level_holder.find_child("Player", true, false) as PlatformerHeroController
+ 	if actor:
+ 		actor.cinematic_locked = true
+@@ -116,14 +122,15 @@
+ func chapter_title() -> String:
+ 	return CAMPAIGN.TITLES[clampi(Global.current_level - 1, 0, CAMPAIGN.TITLES.size() - 1)]
+ 
+-func save_return_lamp(index: int) -> void:
+-	if practice_run:
++func save_return_lamp(index: int, room: Node) -> void:
++	if practice_run or transitioning or not is_instance_valid(room) or room.get_parent() != level_holder:
+ 		return
+ 	var data := SaveManager.read_progress()
+ 	if data.get("next_scene") != current_level_path or data.story_progress.get("campaign_complete", false):
+ 		return
+ 	data["return_lamp"] = index
+-	SaveManager.write_progress(data)
++	if not SaveManager.write_progress(data):
++		room._show("Lamp active for this run only. Save failed.", 4.0)
+ 
+ func save_trial_resume(room: Node, state: Dictionary) -> bool:
+ 	if practice_run or transitioning or room.get_parent() != level_holder:
+@@ -132,6 +139,11 @@
+ 	if data.get("next_scene") != current_level_path:
+ 		return false
+ 	data["trial_resume"] = state
++	if state.get("fitted", false):
++		data.unlocked_abilities = CAMPAIGN.modules(current_level_path)
++		data.available_hud = ["Level", "Objective", "Dash"]
++		if current_level_path == CAMPAIGN.SHAFT and state.get("reel_calibrated", false):
++			data.unlocked_abilities.append("grapple")
+ 	data.story_progress["prosthesis_built"] = state.get("fitted", false)
+ 	return SaveManager.write_progress(data)
+ 
+@@ -142,6 +154,7 @@
+ 	load_level(current_level_path)
+ 
+ func show_menu() -> void:
++	Global.audio.set_intensity(false)
+ 	_clear_room_fade()
+ 	practice_run = false
+ 	Global.set_pause(false)
+@@ -163,6 +176,8 @@
+ func validate_story_destination(data: Dictionary) -> String:
+ 	var reason := SaveManager.continue_status(data)
+ 	if not reason.is_empty(): return reason
++	if CAMPAIGN.chapter_of(data.next_scene) == 0 or data.spawn_id != "PlayerSpawn":
++		return "Unknown campaign room or return point."
+ 	var packed := load(str(data.next_scene)) as PackedScene
+ 	if packed == null: return "The next scene is not a playable level."
+ 	var instance := packed.instantiate()
+--- /dev/null
++++ b/scenes/game/soundscape.gd
+@@ -0,0 +1,82 @@
++extends Node
++
++const CUES := {
++	"step": preload("res://assets/audio/step.wav"),
++	"switch": preload("res://assets/audio/switch.wav"),
++	"thrust": preload("res://assets/audio/thrust.wav"),
++	"spring": preload("res://assets/audio/spring.wav"),
++	"contact": preload("res://assets/audio/contact.wav"),
++	"ratchet": preload("res://assets/audio/ratchet.wav"),
++	"alert": preload("res://assets/audio/alert.wav"),
++}
++const MIX := {"Music": 0.65, "Ambience": 0.7, "SFX": 0.85, "UI": 0.7}
++var voices: Array[AudioStreamPlayer] = []
++var rhythm: AudioStreamPlayer
++var rhythm_tween: Tween
++
++func _ready() -> void:
++	var settings := ConfigFile.new()
++	settings.load("user://menu_settings.cfg")
++	for channel in MIX:
++		if AudioServer.get_bus_index(channel) < 0:
++			AudioServer.add_bus()
++			AudioServer.set_bus_name(AudioServer.bus_count - 1, channel)
++		AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(channel), settings.get_value("sound", channel, MIX[channel]))
++	if DisplayServer.get_name() == "headless":
++		return
++	for i in 8:
++		var voice := AudioStreamPlayer.new()
++		add_child(voice)
++		voices.append(voice)
++	_loop(preload("res://assets/audio/night_shift.wav"), -7)
++	rhythm = _loop(preload("res://assets/audio/flywheel.wav"), -60)
++
++func shutdown() -> void:
++	if rhythm_tween:
++		rhythm_tween.kill()
++	voices.clear()
++	var fade := create_tween().set_parallel(true)
++	for track in get_children():
++		fade.tween_property(track, "volume_db", -70.0, 0.12)
++	await fade.finished
++	_stop_tracks()
++	# Allow the audio server to release the two streaming playbacks before teardown.
++	await get_tree().create_timer(0.10).timeout
++
++func _exit_tree() -> void:
++	_stop_tracks()
++
++func _stop_tracks() -> void:
++	for track in get_children():
++		track.stop()
++		track.stream = null
++
++func _loop(source: AudioStreamWAV, gain: float) -> AudioStreamPlayer:
++	var track := AudioStreamPlayer.new()
++	var clip := source.duplicate() as AudioStreamWAV
++	clip.loop_mode = AudioStreamWAV.LOOP_FORWARD
++	clip.loop_end = roundi(clip.get_length() * clip.mix_rate)
++	track.bus = "Music"
++	track.stream = clip
++	track.volume_db = gain
++	add_child(track)
++	track.play()
++	return track
++
++func set_intensity(active: bool) -> void:
++	if rhythm == null or voices.is_empty():
++		return
++	if rhythm_tween:
++		rhythm_tween.kill()
++	rhythm_tween = create_tween()
++	rhythm_tween.tween_property(rhythm, "volume_db", -9.0 if active else -60.0, 1.2)
++
++func cue(id: String, gain := -8.0, pitch := 1.0) -> void:
++	for voice in voices:
++		if not voice.playing:
++			voice.bus = "UI" if id == "switch" else "SFX"
++			voice.stream = CUES[id]
++			voice.volume_db = gain
++			voice.pitch_scale = pitch
++			voice.play()
++			return
+--- /dev/null
++++ b/scenes/game/soundscape.gd.uid
+@@ -0,0 +1 @@
++uid://iuwvhcx06h84
+--- a/scenes/levels/campaign/lift_well.tscn
++++ b/scenes/levels/campaign/lift_well.tscn
+@@ -12,7 +12,7 @@
+ Rect2(257, 65, 149, 56): "The narrow dry lip is before the live strip. Stop there or jump across while it is green.",
+ Rect2(479, -32, 84, 79): "Board the high carrier when both lamps turn green."
+ })
+-line = "The emergency feed is below the cistern. Get to the upper bus."
++line = "Morgan: I fitted my own reel. Now I can reach the upper bus."
+ theme_id = 1
+ bounds = Rect2(0, -259, 835, 625)
+ kill_y = 286
+--- a/scenes/levels/campaign/route_room.gd
++++ b/scenes/levels/campaign/route_room.gd
+@@ -83,12 +83,16 @@
+ var notice_time := 0.0
+ 
+ func _ready() -> void:
++	camera.zoom = Vector2(2.65, 2.65)
+ 	scenery = ART.new()
+ 	scenery.room = self
+ 	scenery.z_index = -6 if set_dressing == null else -4
+ 	add_child(scenery)
+ 	if set_dressing:
+-		add_child(set_dressing.instantiate())
++		var dressing := set_dressing.instantiate()
++		add_child(dressing)
++		if theme_id == 2:
++			_add_skyline(dressing)
+ 	for rect in decks:
+ 		_make_deck(rect, false)
+ 	for rect in ledges:
+@@ -133,7 +137,6 @@
+ 	_refresh_gate()
+ 	_build_ui()
+ 	_build_audio()
+-	camera.zoom = Vector2(2.65, 2.65)
+ 	camera.limit_left = int(bounds.position.x)
+ 	camera.limit_right = int(bounds.end.x)
+ 	camera.limit_top = int(bounds.position.y)
+@@ -146,13 +149,54 @@
+ 	if not line.is_empty():
+ 		_show(line, 3.4)
+ 
++func _add_skyline(dressing: Node) -> void:
++	for layer in dressing.get_children():
++		if layer is Parallax2D:
++			layer.modulate = Color(0.65, 0.76, 0.88, 0.58)
++	var skyline := Parallax2D.new()
++	skyline.name = "DistantDistrict"
++	skyline.scroll_scale = Vector2(0.18, 0.12)
++	dressing.add_child(skyline)
++	dressing.move_child(skyline, dressing.get_node("Dusk").get_index() + 1)
++	var city := Sprite2D.new()
++	city.texture = preload("res://assets/campaign/city_dusk.png")
++	city.modulate = Color(0.77, 0.78, 0.88, 0.88)
++	skyline.add_child(city)
++	get_viewport().size_changed.connect(_fit_skyline.bind(city, skyline))
++	_fit_skyline(city, skyline)
++	var rain := CPUParticles2D.new()
++	rain.name = "Drizzle"
++	rain.amount = 180
++	rain.lifetime = 2.6
++	rain.preprocess = 2.6
++	rain.position = Vector2(bounds.get_center().x + 45, bounds.position.y)
++	rain.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
++	rain.emission_rect_extents = Vector2(bounds.size.x * 0.6, 8)
++	rain.direction = Vector2(-0.2, 1)
++	rain.spread = 3
++	rain.gravity = Vector2.ZERO
++	rain.initial_velocity_min = 220
++	rain.initial_velocity_max = 260
++	rain.color = Color(0.81, 0.9, 1.0, 0.29)
++	rain.z_index = -1
++	add_child(rain)
++
++func _fit_skyline(city: Sprite2D, skyline: Parallax2D) -> void:
++	var screen := get_viewport_rect().size
++	var view := screen / camera.zoom
++	var travel := (bounds.size - view).max(Vector2.ZERO)
++	var cover := view + travel * skyline.scroll_scale + Vector2(36, 36)
++	var ratio := cover / city.texture.get_size()
++	city.scale = Vector2.ONE * maxf(ratio.x, ratio.y)
++	city.position = screen * 0.5 * (Vector2.ONE - skyline.scroll_scale) + bounds.get_center() * skyline.scroll_scale
++
+ func _physics_process(_delta: float) -> void:
+ 	if player.position.y > kill_y or player.position.x < bounds.position.x - 12 or player.position.x > bounds.end.x + 12:
+ 		_fail(player, "Back to the return lamp")
+ 
+ func _process(delta: float) -> void:
+ 	notice_time = maxf(0.0, notice_time - delta)
+-	if returning:
++	if returning or (notice_time > 0.0 and (notice.contains("Save failed") or notice.contains("could not be saved"))):
+ 		hint_label.text = notice
+ 	elif isolator != null and not isolated and isolator.overlaps_body(player):
+ 		hint_label.text = "[%s]  Isolate the floor circuit" % _key("interact")
+@@ -164,7 +208,7 @@
+ 		else:
+ 			hint_label.text = "Close the relay contact first." if relay_console != null else "Disable the test drones to open the gate."
+ 	else:
+-		var instructions := _local_lesson()
++		var instructions := notice if notice_time > 0.0 and notice == line else _local_lesson()
+ 		if instructions.is_empty():
+ 			instructions = notice if notice_time > 0.0 else lesson
+ 		hint_label.text = instructions.format({"dash": _key("dash"), "charge": _key("charge"), "jump": _key("jump"),
+@@ -271,7 +315,7 @@
+ 		_cue(MARK)
+ 		var main := get_tree().current_scene
+ 		if main.has_method("save_return_lamp") and drones.is_empty():
+-			main.save_return_lamp.call_deferred(index))
++			main.save_return_lamp.call_deferred(index, self))
+ 
+ func _set_return_lamp(lamp: Area2D) -> void:
+ 	if is_instance_valid(active_checkpoint):
+@@ -388,7 +432,7 @@
+ 	returning = false
+ 
+ func _leave() -> void:
+-	if changing_room:
++	if changing_room or returning or not _is_gate_open() or not door.overlaps_body(player):
+ 		return
+ 	changing_room = true
+ 	var main := get_tree().current_scene
+@@ -448,11 +492,13 @@
+ 	if DisplayServer.get_name() == "headless":
+ 		return
+ 	ambience = AudioStreamPlayer.new()
++	ambience.bus = "Ambience"
+ 	ambience.stream = WIND if theme_id == 2 else (RADIO if theme_id == 4 else MACHINES)
+ 	ambience.volume_db = -14.0
+ 	add_child(ambience)
+ 	ambience.play()
+ 	sound = AudioStreamPlayer.new()
++	sound.bus = "SFX"
+ 	sound.volume_db = -7.0
+ 	add_child(sound)
+ 
+--- a/scenes/levels/campaign/sorting_floor.tscn
++++ b/scenes/levels/campaign/sorting_floor.tscn
+@@ -8,7 +8,7 @@
+ script = ExtResource("room")
+ title = "4 / SORTING FLOOR"
+ lesson = "Lower line: isolate the circuit and board the carrier. Upper line: take the shelves and keep your dash."
+-line = "Morgan: The line has been running without an operator for days."
++line = "Morgan: These serial numbers match the missing hospital shipments."
+ theme_id = 3
+ bounds = Rect2(0, -165, 819, 486)
+ kill_y = 242
+--- a/scenes/levels/campaign/test_bay.tscn
++++ b/scenes/levels/campaign/test_bay.tscn
+@@ -11,7 +11,7 @@
+ lesson_zones = Dictionary[Rect2, String]({
+ Rect2(378, 60, 182, 74): "The second drone turns for another pass. Wait on an upper ledge for the open core."
+ })
+-line = "The defense units still read the night shift as a breach."
++line = "Assistant: The company reassigned our clinic units to security."
+ bounds = Rect2(0, -129, 744, 450)
+ kill_y = 230
+ decks = Array[Rect2]([Rect2(0, 146, 137, 37), Rect2(174, 146, 159, 37), Rect2(373, 128, 187, 42), Rect2(592, 140, 152, 33)])
+--- a/scenes/levels/campaign/watch_room.tscn
++++ b/scenes/levels/campaign/watch_room.tscn
+@@ -8,7 +8,7 @@
+ script = ExtResource("room")
+ title = "5 / WATCH ROOM"
+ lesson = "The return lamp overlooks the cable line to the relay."
+-line = "The old watch log: Keep the signal alive. Someone will come."
++line = "Assistant: The syndicate owns the company. Warn the district. I’ll guide the convoy."
+ theme_id = 4
+ bounds = Rect2(0, -139, 502, 440)
+ kill_y = 235
+--- a/scenes/levels/world_1/area_1_lab.tscn
++++ b/scenes/levels/world_1/area_1_lab.tscn
+@@ -1,7 +1,7 @@
+ [gd_scene format=4 uid="uid://cvcvog51ylrwn"]
+ 
+ [ext_resource type="Script" uid="uid://dkmhtbvkh71yp" path="res://scenes/levels/world_1/trials/office_entry.gd" id="1_x4iwn"]
+-[ext_resource type="Texture2D" uid="uid://c3130owkbuxcw" path="res://assets/office/night_works.png" id="2_40s8m"]
++[ext_resource type="Texture2D" path="res://assets/campaign/city_dusk.png" id="2_40s8m"]
+ [ext_resource type="TileSet" uid="uid://ca05st0b10d3w" path="res://resources/tilesets/office_background.tres" id="3_kxa03"]
+ [ext_resource type="TileSet" uid="uid://ddwg7eanvbe7a" path="res://resources/tilesets/office_ground.tres" id="4_yha8t"]
+ [ext_resource type="TileSet" uid="uid://c711y1paxa6se" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_decor_tileset.tres" id="5_unojk"]
+@@ -46,10 +46,10 @@
+ scroll_scale = Vector2(0.2, 0.1)
+ 
+ [node name="BackgroundSprite" type="Sprite2D" parent="BackgroundParallax" unique_id=845589392]
+-modulate = Color(0.87, 0.93, 0.94, 1)
+-texture_filter = 1
+-position = Vector2(576, 336)
+-scale = Vector2(0.3431111, 0.3431111)
++modulate = Color(0.74, 0.77, 0.85, 1)
++texture_filter = 1
++position = Vector2(566.4, 336)
++scale = Vector2(1.267797, 1.267797)
+ texture = ExtResource("2_40s8m")
+ 
+ [node name="Environment" type="Node2D" parent="." unique_id=546283279]
+--- a/scenes/levels/world_1/area_2.tscn
++++ b/scenes/levels/world_1/area_2.tscn
+@@ -285,9 +285,9 @@
+ 
+ [node name="RoomSign" type="Label" parent="Scenery" unique_id=1940144030]
+ texture_filter = 1
+-offset_left = 42.0
++offset_left = 72.0
+ offset_top = 11.0
+-offset_right = 304.0
++offset_right = 334.0
+ offset_bottom = 47.0
+ scale = Vector2(0.5, 0.5)
+ theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
+--- a/scenes/levels/world_1/area_3.tscn
++++ b/scenes/levels/world_1/area_3.tscn
+@@ -90,7 +90,7 @@
+ script = ExtResource("trial")
+ chapter = 3
+ room_width = 1056
+-arrival_hint = "Try the green anchor over the entrance deck. Hold {charge}, then release to carry speed."
++arrival_hint = "Assistant: Borrow my reel. Hold {charge} at the green ring. Release to swing free."
+ 
+ [node name="Surroundings" type="Node2D" parent="." unique_id=473007241]
+ z_index = -5
+@@ -297,10 +297,10 @@
+ 
+ [node name="RoomSign" type="Label" parent="Scenery" unique_id=1820085200]
+ texture_filter = 1
+-offset_left = 29.0
+-offset_top = 4.0
+-offset_right = 295.0
+-offset_bottom = 42.0
++offset_left = 73.0
++offset_top = 9.0
++offset_right = 339.0
++offset_bottom = 47.0
+ scale = Vector2(0.5, 0.5)
+ theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
+ theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+--- a/scenes/levels/world_1/lab_level.gd
++++ b/scenes/levels/world_1/lab_level.gd
+@@ -65,7 +65,7 @@
+ 	var factor := maxf(needed.x / texture_size.x, needed.y / texture_size.y)
+ 	sprite.scale = Vector2.ONE * factor
+ 	# Center the non-repeating image over the complete camera sweep.
+-	sprite.position = view * (Vector2(1.5, 1.5) - background.scroll_scale) + Vector2(travel.x * 0.5, 336) * background.scroll_scale
++	sprite.position = get_viewport_rect().size * 0.5 * (Vector2.ONE - background.scroll_scale) + Vector2(OFFICE_RIGHT * 0.5, 444) * background.scroll_scale
+ 
+ func finish_intro() -> void:
+ 	if not intro_active: return
+@@ -118,12 +118,13 @@
+ 
+ func _interact(id: String) -> void:
+ 	player.interaction_hold = 0.23
++	Global.audio.cue("ratchet")
+ 	tutorial.interacted(id)
+ 	match id:
+-		"desk": tutorial_ui.say("Thirty-six, and every step hurts. I need another approach.")
+-		"computer": tutorial_ui.say("Research log: conventional treatment has reached its limits.")
++		"desk": tutorial_ui.say("Thirty, and every step hurts. Time to try my own design.")
++		"computer": tutorial_ui.say("Company order: reserve the new joints for employees. Why?")
+ 		"blueprint":
+-			tutorial_ui.say("If medicine cannot solve this, I will. Start with a prototype.", 5)
++			tutorial_ui.say("Assistant: I left the actuator on the fitting bench. Try it tonight.", 5)
+ 			$Props/ProsthesisBlueprint/Visual.modulate = Color("afece3")
+ 		"workbench": tutorial_ui.say("The joint and actuator are ready. I can assemble them in the workshop.")
+ 
+@@ -131,6 +132,7 @@
+ 	if id == "obstacle": tutorial_ui.say("Even a small step takes effort. The design has to change that.")
+ 
+ func _unlock_door() -> void:
++	Global.audio.cue("spring")
+ 	$ExitDoor/Visual.modulate = Color("8ee4c7")
+ 	$ExitDoor/Status.text = "ACCESS GRANTED"
+ 	$ExitDoor/Status.modulate = Color("8ee4c7")
+--- a/scenes/levels/world_1/office/tutorial_ui.gd
++++ b/scenes/levels/world_1/office/tutorial_ui.gd
+@@ -118,7 +118,7 @@
+ 		"right": return "Walk right  [%s]" % key("move_right")
+ 		"jump": return "Make a small jump  [%s]" % key("jump")
+ 		"obstacle": return "Cross the marked equipment case"
+-		"desk": return "Review the desk by the bed  [%s]" % key("interact")
++		"desk": return "Read the notes on the desk  [%s]" % key("interact")
+ 		"blueprint": return "Study the prosthesis blueprint  [%s]" % key("interact")
+ 		_: return "Leave through the laboratory door"
+ 
+--- a/scenes/levels/world_1/trials/trial_level.gd
++++ b/scenes/levels/world_1/trials/trial_level.gd
+@@ -32,11 +32,13 @@
+ var last_energy := 0
+ var recovered_cells: Array[String] = []
+ var drone_defeated := false
++var reel_calibrated := false
+ var resume_write_pending := false
+ @onready var sound := AudioStreamPlayer.new()
+ 
+ func _ready() -> void:
+ 	add_child(sound)
++	sound.bus = "SFX"
+ 	sound.volume_db = -6.0
+ 	var main := get_tree().current_scene
+ 	hud = main.get_node_or_null("UILayer/HUD") if main else null
+@@ -77,8 +79,20 @@
+ 	_refresh_door(Global.energy_cells)
+ 	if hud != null:
+ 		hud.configure_trial(not player.story_limited)
++	if player.tether_borrowed:
++		player.grapple.swing_released.connect(_calibrate_reel)
+ 	_show_room_ui(Global.is_paused)
+ 	_show_message(arrival_hint.format({"charge": _key_hint("charge"), "dash": _key_hint("dash")}), 4.0)
++
++func _calibrate_reel() -> void:
++	if reel_calibrated or finishing or respawn_pending:
++		return
++	reel_calibrated = true
++	player.tether_borrowed = false
++	_play_cue(FIT_SOUND)
++	IMPACT.burst(self, player.global_position, READY_COLOR)
++	_show_message("Morgan: I have the tension setting. My reel is online.", 2.8)
++	_queue_resume_write()
+ 
+ func _physics_process(_delta: float) -> void:
+ 	if player.position.y > 251.0:
+@@ -145,7 +159,8 @@
+ 		hud.reveal_component("Dash")
+ 	if animate:
+ 		_play_cue(FIT_SOUND)
+-		_show_message("Prototype fitted. [%s]  Dash" % _key_hint("dash"), 2.2)
++		IMPACT.burst(self, player.global_position, READY_COLOR, 1.4)
++		_show_message("Actuator online   /   [%s] Dash   /   LMB Strike" % _key_hint("dash"), 2.2)
+ 		_queue_resume_write()
+ 
+ func _hide_barrier(barrier: AnimatableBody2D) -> void:
+@@ -208,6 +223,7 @@
+ 			"fitted": not player.story_limited,
+ 			"cells": recovered_cells.duplicate(),
+ 			"drone": drone_defeated,
++			"reel_calibrated": reel_calibrated,
+ 		}
+ 		if not game.save_trial_resume(self, state):
+ 			_show_message("Checkpoint set for this attempt. The save slot could not be updated.", 3.0)
+@@ -218,6 +234,9 @@
+ 			player.reset_at(respawn_point)
+ 			return
+ 		_fit_prototype(false)
++	if player.tether_borrowed and state.get("reel_calibrated", false) == true:
++		reel_calibrated = true
++		player.tether_borrowed = false
+ 	var saved_cells = state.get("cells", [])
+ 	if saved_cells is Array:
+ 		for cell in $Cells.get_children():
+--- a/scenes/objects/trials/patrol_drone.gd
++++ b/scenes/objects/trials/patrol_drone.gd
+@@ -25,7 +25,7 @@
+ @onready var player := get_node("../Player") as PlatformerHeroController
+ 
+ func _physics_process(delta: float) -> void:
+-	if Engine.is_editor_hint() or destroyed or not is_instance_valid(player):
++	if Engine.is_editor_hint() or destroyed or not is_instance_valid(player) or player.cinematic_locked:
+ 		return
+ 	remaining -= delta
+ 	shield_flash = maxf(0.0, shield_flash - delta)
+@@ -34,9 +34,10 @@
+ 			_move(PATROL_SPEED * delta)
+ 			var distance := player.global_position - global_position
+ 			var sight_range := 92.0 if guarded else 66.0
+-			if absf(distance.x) < sight_range and absf(distance.y) < 22 and not player.cinematic_locked:
++			if absf(distance.x) < sight_range and absf(distance.y) < 22 and _clear_path(player.global_position):
+ 				heading = signf(distance.x) if absf(distance.x) > 0.1 else heading
+ 				second_pass = false
++				Global.audio.cue("alert", -8.0)
+ 				state = State.WARNING
+ 				remaining = WARNING_TIME
+ 		State.WARNING:
+@@ -56,7 +57,7 @@
+ 		State.RECOVERING:
+ 			if remaining <= 0:
+ 				state = State.PATROL
+-	if overlaps_body(player):
++	if overlaps_body(player) and _clear_path(player.global_position):
+ 		if player.is_dashing and take_hit():
+ 			return
+ 		if state == State.CHARGING:
+@@ -77,17 +78,29 @@
+ func _recovery_time() -> float:
+ 	return 1.6 if double_pass else (1.30 if guarded else 0.85)
+ 
++func _clear_path(point: Vector2) -> bool:
++	var ray := PhysicsRayQueryParameters2D.create(global_position, point, 256)
++	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
++
+ func _move(distance: float) -> void:
++	if not _clear_path(global_position + Vector2(heading * (distance + 10.0), 0)):
++		if state == State.CHARGING:
++			_recover()
++		else:
++			heading *= -1
++		return
+ 	position.x = clampf(position.x + distance * heading, home + patrol_range.x, home + patrol_range.y)
+ 	if state == State.PATROL and (is_equal_approx(position.x, home + patrol_range.x) or is_equal_approx(position.x, home + patrol_range.y)):
+ 		heading *= -1
+ 
+ func take_hit() -> bool:
+-	if destroyed:
++	if destroyed or player.cinematic_locked:
+ 		return false
+ 	if guarded and state != State.RECOVERING:
+ 		shield_flash = 0.13
+ 		return false
++	Global.audio.cue("contact", -3.0)
++	player.get_node("Camera2D").impact()
+ 	destroyed = true
+ 	hide()
+ 	Global.add_energy_cell()
+--- a/scenes/ui/hud/hud.gd
++++ b/scenes/ui/hud/hud.gd
+@@ -17,6 +17,7 @@
+ var gems: Array[TextureRect] = []
+ var player: PlatformerHeroController
+ var pause_button: Button
++var last_chapter := -1
+ var hint_elapsed = 1.0
+ var level_hud_enabled := true
+ var component_tweens: Array[Tween] = []
+@@ -167,11 +168,18 @@
+ 		return
+ 	if not is_instance_valid(player) or player.is_queued_for_deletion() or not player.is_inside_tree():
+ 		player = get_tree().get_first_node_in_group("main_player") as PlatformerHeroController
+-	level_label.text = "LEVEL %02d" % Global.current_level
+-	level_label.add_theme_color_override("font_color", CHAPTER_INK[clampi(Global.current_level - 1, 0, CHAPTER_INK.size() - 1)])
++	if last_chapter != Global.current_level:
++		last_chapter = Global.current_level
++		var current := get_tree().current_scene
++		var caption: String = current.chapter_title() if current != null and current.has_method("chapter_title") else "Level"
++		level_label.text = "%02d   /   %s" % [Global.current_level, str(caption).to_upper()]
++		level_label.add_theme_color_override("font_color", CHAPTER_INK[clampi(Global.current_level - 1, 0, CHAPTER_INK.size() - 1)])
+ 	if not is_instance_valid(player):
+ 		return
+-	if player.can_dash:
++	if player.is_dashing:
++		dash_label.text = "DASH STRIKE"
++		dash_bar.value = player.dash_timer / player.dash_duration
++	elif player.can_dash:
+ 		dash_label.text = "DASH  [%s]" % _key("dash")
+ 		dash_bar.value = 1.0
+ 	else:
+@@ -181,9 +189,9 @@
+ 	movement_label.text = "%s / %s - climb up / down" % [_key("move_up"), _key("move_down")] if player.wall_attached else "[%s] Dash" % _key("dash")
+ 	var attached := is_instance_valid(player.grapple.anchor)
+ 	var target := is_instance_valid(player.grapple.candidate)
+-	tether_label.visible = attached or target
++	tether_label.visible = player.tether_enabled and (attached or target or player.tether_borrowed)
+ 	if tether_label.visible:
+-		tether_label.text = "RELEASE [%s]" % _key("charge") if attached else "ANCHOR  [%s]" % _key("charge")
++		tether_label.text = "RELEASE [%s]" % _key("charge") if attached else ("LOAN REEL  [%s]" if player.tether_borrowed else "ANCHOR  [%s]") % _key("charge")
+ 		tether_label.add_theme_color_override("font_color", READY)
+ 	hint_elapsed += delta
+ 	if hint_elapsed >= 0.25:
+@@ -217,7 +225,7 @@
+ 	objective_label.visible = not enabled
+ 	movement_label.visible = not enabled
+ 	energy_label.add_theme_font_size_override("font_size", 25 if enabled else 30)
+-	level_label.add_theme_font_size_override("font_size", 24 if enabled else 30)
++	level_label.add_theme_font_size_override("font_size", 20 if enabled else 30)
+ 	pause_button.custom_minimum_size = Vector2(112, 31) if enabled else Vector2(160, 40)
+ 	var bottom := get_node("BottomBar") as HBoxContainer
+ 	bottom.offset_top = -80 if enabled else -126
+--- a/scenes/ui/menus/end_screen.gd
++++ b/scenes/ui/menus/end_screen.gd
+@@ -4,9 +4,11 @@
+ 
+ func _ready() -> void:
+ 	var box := UI.screen(self)
++	UI.label(box, "S I R I U S    T E A M", 20).modulate = Color("e7a05f")
+ 	UI.heading(box, "Signal received")
+ 	UI.label(box, "The evacuation lights are on.", 24)
+ 	UI.label(box, "Morgan sends the prosthesis plans with the first convoy.", 20)
++	UI.label(box, "END OF THE RELAY   /   22 ROOMS", 19).modulate = Color("9bcec2")
+ 	var replay := UI.button(box, "Play again", _on_replay_pressed)
+ 	UI.button(box, "Main menu", _on_menu_pressed)
+ 	replay.grab_focus.call_deferred()
+--- a/scenes/ui/menus/main_screen.gd
++++ b/scenes/ui/menus/main_screen.gd
+@@ -2,6 +2,7 @@
+ 
+ const UI = preload("res://scenes/ui/shared/menu_layout.gd")
+ const SETTINGS = preload("res://scenes/ui/settings/settings.tscn")
++var credits: Control
+ var options: Control
+ var levels: Control
+ var content: VBoxContainer
+@@ -10,21 +11,34 @@
+ var continue_message: Label
+ 
+ func _ready() -> void:
+-	content = UI.screen(self)
+-	UI.heading(content, "PROSTHESIS", "res://assets/interface/limb.png", 58)
+-	UI.label(content, "Every invention begins with a need.", 22)
++	content = UI.screen(self, false, true)
++	content.add_theme_constant_override("separation", 7)
++	UI.label(content, "S I R I U S    T E A M", 19).modulate = Color("e7a05f")
++	UI.heading(content, "PROSTHESIS", "", 66)
++	UI.label(content, "Technology.   Power.   Control.", 22).modulate = Color("e8c699")
+ 	play_button = UI.button(content, "New game", _on_new_game_pressed)
+ 	continue_button = UI.button(content, "Continue", func(): get_tree().current_scene.continue_game())
+ 	continue_message = UI.label(content, "", 18)
+ 	continue_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+-	continue_message.custom_minimum_size.x = 360
++	continue_message.custom_minimum_size.x = 342
+ 	SaveManager.progress_saved.connect(_refresh_continue)
+ 	visibility_changed.connect(_refresh_continue)
+ 	_refresh_continue()
+ 	UI.button(content, "Level select", _on_levsel_pressed)
+-	UI.button(content, "Settings", _on_options_pressed)
++	UI.button(content, "Settings & controls", _on_options_pressed)
++	UI.button(content, "Credits", _open_credits)
+ 	UI.button(content, "Quit game", _on_exit_pressed)
+ 	UI.label(content, "ARROWS / ENTER   Navigate & select", 18)
++	credits = Control.new()
++	credits.name = "Credits"
++	add_child(credits)
++	var roll := UI.screen(credits)
++	UI.heading(roll, "SIRIUS TEAM", "res://assets/interface/limb.png")
++	for entry in [["Game design & production", "Maksym Stetyi"], ["Creative direction", "Vladyslav Kolchanov"], ["Art direction & story", "Artemii Vyhovskyi"], ["Sound, pixel art & macOS testing", "Marharyta Kyian"]]:
++		UI.label(roll, entry[0], 19).modulate = Color("e7a05f")
++		UI.label(roll, entry[1], 28)
++	UI.focus_when_shown(credits, UI.button(roll, "Back", close_windows))
++	credits.hide()
+ 	levels = Control.new()
+ 	levels.name = "LevelSelect"
+ 	add_child(levels)
+@@ -47,6 +61,10 @@
+ 	UI.focus_when_shown(self, play_button)
+ 	play_button.grab_focus.call_deferred()
+ 
++func _open_credits() -> void:
++	content.hide()
++	credits.show()
++
+ func _on_new_game_pressed() -> void:
+ 	get_tree().current_scene.call("start_new_game")
+ 
+@@ -62,9 +80,10 @@
+ 	options.show()
+ 
+ func _on_exit_pressed() -> void:
+-	get_tree().quit()
++	Global.exit_game()
+ 
+ func close_windows() -> void:
++	credits.hide()
+ 	levels.hide()
+ 	options.hide()
+ 	content.show()
+--- a/scenes/ui/settings/settings.gd
++++ b/scenes/ui/settings/settings.gd
+@@ -7,6 +7,7 @@
+ var tabs: Array[Button] = []
+ var volume: HSlider
+ var percent: Label
++var channels := {}
+ var fullscreen_button: Button
+ var bindings: Array[Button] = []
+ static var window_preference_loaded := false
+@@ -25,7 +26,7 @@
+ 		categories.append(page)
+ 		box.add_child(page)
+ 	UI.label(categories[0], "MASTER VOLUME", 28)
+-	UI.icon(categories[0], "icon_sound_24", 64)
++	
+ 	volume = HSlider.new()
+ 	volume.min_value = 0
+ 	volume.max_value = 1
+@@ -34,6 +35,20 @@
+ 	categories[0].add_child(volume)
+ 	percent = UI.label(categories[0], "")
+ 	volume.value_changed.connect(_set_volume)
++	for channel in Global.audio.MIX:
++		var strip := HBoxContainer.new()
++		categories[0].add_child(strip)
++		UI.label(strip, channel, 22).custom_minimum_size.x = 106
++		var slider := HSlider.new()
++		slider.max_value = 1.0
++		slider.step = 0.01
++		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++		slider.custom_minimum_size.y = 30
++		strip.add_child(slider)
++		var value := UI.label(strip, "", 20)
++		value.custom_minimum_size.x = 56
++		channels[channel] = [slider, value]
++		slider.value_changed.connect(_mix.bind(channel))
+ 	UI.label(categories[0], "Changes are saved automatically.", 20)
+ 	var grid := GridContainer.new()
+ 	grid.columns = 4
+@@ -76,6 +91,10 @@
+ 	var amount := float(config.get_value("sound", "volume", 0.6))
+ 	volume.set_value_no_signal(amount)
+ 	_apply_volume(amount)
++	for channel in channels:
++		var gain := AudioServer.get_bus_volume_linear(AudioServer.get_bus_index(channel))
++		channels[channel][0].set_value_no_signal(gain)
++		channels[channel][1].text = "%d%%" % roundi(gain * 100)
+ 	_update_window_text()
+ 	for key in bindings:
+ 		key.call("_update_text")
+@@ -89,6 +108,14 @@
+ func _apply_volume(amount: float) -> void:
+ 	AudioServer.set_bus_volume_linear(0, amount)
+ 	percent.text = "%d%%" % roundi(amount * 100)
++
++func _mix(amount: float, channel: String) -> void:
++	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(channel), amount)
++	channels[channel][1].text = "%d%%" % roundi(amount * 100)
++	var config := ConfigFile.new()
++	config.load("user://menu_settings.cfg")
++	config.set_value("sound", channel, amount)
++	config.save("user://menu_settings.cfg")
+ 
+ func _set_volume(amount: float) -> void:
+ 	_apply_volume(amount)
+--- a/scenes/ui/shared/menu_layout.gd
++++ b/scenes/ui/shared/menu_layout.gd
+@@ -1,7 +1,7 @@
+ extends RefCounted
+ 
+ const KIT = "res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/"
+-const BENCH = preload("res://assets/campaign/bench_at_night.png")
++const DUSK = preload("res://assets/campaign/city_dusk.png")
+ 
+ static func label(parent: Node, text: String, size: int = 24) -> Label:
+ 	var item := Label.new()
+@@ -27,28 +27,30 @@
+ 	item.custom_minimum_size.y = 48
+ 	item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+ 	parent.add_child(item)
++	item.pressed.connect(func(): Global.audio.cue("switch", -9.0))
+ 	item.pressed.connect(callback)
+ 	return item
+ 
+-static func screen(root: Control, translucent: bool = false) -> VBoxContainer:
++static func screen(root: Control, translucent: bool = false, title_screen := false) -> VBoxContainer:
+ 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+ 	root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+ 	if not translucent:
+ 		var wall := TextureRect.new()
+-		wall.texture = BENCH
++		wall.texture = DUSK
+ 		wall.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+ 		wall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+ 		wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 		root.add_child(wall)
+ 		wall.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+ 	var shade := ColorRect.new()
+-	shade.color = Color(0.035, 0.085, 0.097, 0.78 if translucent else 0.34)
++	shade.color = Color(0.035, 0.085, 0.097, 0.78 if translucent else (0.13 if title_screen else 0.45))
+ 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+ 	root.add_child(shade)
+ 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+ 	var scroll := ScrollContainer.new()
+ 	root.add_child(scroll)
+ 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
++	scroll.follow_focus = true
+ 	scroll.offset_left = 24
+ 	scroll.offset_right = -24
+ 	scroll.offset_top = 24
+@@ -61,6 +63,16 @@
+ 	var panel := PanelContainer.new()
+ 	panel.custom_minimum_size.x = 440
+ 	center.add_child(panel)
++	if title_screen:
++		center.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
++		scroll.offset_left = 64
++		panel.custom_minimum_size.x = 390
++		var frame := StyleBoxFlat.new()
++		frame.bg_color = Color("0b1722ed")
++		frame.border_color = Color("a07b68")
++		frame.set_border_width_all(1)
++		frame.set_content_margin_all(24)
++		panel.add_theme_stylebox_override("panel", frame)
+ 	var box := VBoxContainer.new()
+ 	box.add_theme_constant_override("separation", 10)
+ 	panel.add_child(box)
+--- a/tests/menu_regression.gd
++++ b/tests/menu_regression.gd
+@@ -37,6 +37,11 @@
+ 	var menu = game.get_node("UILayer/MainMenu")
+ 	assert(menu.visible and not menu.options.visible)
+ 	await shot("main")
++	menu._open_credits()
++	await process_frame
++	assert(menu.credits.visible and not menu.content.visible)
++	await key_escape()
++	assert(not menu.credits.visible and menu.content.visible)
+ 	menu._on_levsel_pressed()
+ 	assert(menu.levels.visible)
+ 	assert(menu.levels.find_children("*", "Button", true, false).size() == 6)
+@@ -49,6 +54,14 @@
+ 	assert(is_zero_approx(AudioServer.get_bus_volume_linear(0)))
+ 	menu.options._refresh()
+ 	await shot("audio")
++	for channel in global.audio.MIX:
++		var bus := AudioServer.get_bus_index(channel)
++		var gain := AudioServer.get_bus_volume_linear(bus)
++		menu.options._mix(0.25, channel)
++		var cfg := ConfigFile.new()
++		assert(cfg.load("user://menu_settings.cfg") == OK and is_equal_approx(cfg.get_value("sound", channel), 0.25))
++		assert(is_equal_approx(AudioServer.get_bus_volume_linear(bus), 0.25))
++		menu.options._mix(gain, channel)
+ 	menu.options._show_category(1)
+ 	await shot("controls")
+ 	var left: Button = menu.options.bindings[0]
+@@ -106,4 +119,6 @@
+ 	print("PASS: main menu, level select, all settings tabs, Escape navigation, pause/resume and completion.")
+ 	if not shots.is_empty() and DisplayServer.get_name() != "headless":
+ 		print("PASS: menu screenshots captured, including the controls at 800x600.")
++	if DisplayServer.get_name() != "headless":
++		await root.get_node("Global").audio.shutdown()
+ 	quit()
+--- a/tests/office_visual.gd
++++ b/tests/office_visual.gd
+@@ -21,11 +21,12 @@
+ 		assert(root.get_texture().get_image().save_png(shots.path_join("office-" + label + ".png")) == OK)
+ func run() -> void:
+ 	root.get_node("SaveManager").save_path = save_path
+-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+-	root.size = Vector2i(1152,648)
+ 	game = load("res://main_game.tscn").instantiate()
+ 	root.add_child(game)
+ 	current_scene = game
++	root.mode = Window.MODE_WINDOWED
++	for i in 12: await process_frame
++	root.size = Vector2i(1152,648)
+ 	game.start_new_game()
+ 	await process_frame
+ 	level = game.get_node("LevelHolder").get_child(0)
+@@ -49,4 +50,6 @@
+ 	for suffix in ["", ".tmp", ".bak"]:
+ 		if FileAccess.file_exists(save_path + suffix):
+ 			DirAccess.remove_absolute(save_path + suffix)
++	if DisplayServer.get_name() != "headless":
++		await root.get_node("Global").audio.shutdown()
+ 	quit()
+--- /dev/null
++++ b/tests/release_regression.gd
+@@ -0,0 +1,120 @@
++extends SceneTree
++
++class Target extends Area2D:
++	var hits := 0
++	func take_hit() -> void:
++		hits += 1
++
++var failed := false
++
++func check(ok: bool, reason: String) -> void:
++	if not ok:
++		failed = true
++		push_error(reason)
++
++func _initialize() -> void:
++	call_deferred("run")
++
++func frames(count: int) -> void:
++	for i in count:
++		await physics_frame
++
++func collider(body: CollisionObject2D, span: Vector2) -> void:
++	var shape := CollisionShape2D.new()
++	shape.shape = RectangleShape2D.new()
++	shape.shape.size = span
++	body.add_child(shape)
++
++func run() -> void:
++	var saves := root.get_node("SaveManager")
++	var global := root.get_node("Global")
++	var slot := "user://release-%d.json" % OS.get_process_id()
++	saves.save_path = slot
++	var game = load("res://main_game.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	game.start_practice(1)
++	var office = game.level_holder.get_child(0)
++	office._entered_door(office.player)
++	check(not office.exit_started, "Intro triggered the exit")
++	game.restart_level()
++	await frames(4)
++	game.next_level()
++	var room = game.level_holder.get_child(0)
++	var hero = room.player
++	room._fit_prototype()
++	await frames(28)
++	var dummy := Target.new()
++	collider(dummy, Vector2(9, 15))
++	dummy.position = hero.position + Vector2(19, -8)
++	room.add_child(dummy)
++	var wall := StaticBody2D.new()
++	wall.collision_layer = 256
++	collider(wall, Vector2(2, 42))
++	wall.position = hero.position + Vector2(11, -9)
++	room.add_child(wall)
++	await frames(3)
++	hero.start_attack()
++	await frames(32)
++	check(dummy.hits == 0, "Strike crossed a wall")
++	wall.queue_free()
++	await frames(2)
++	hero.start_attack()
++	await frames(6)
++	global.set_pause(true)
++	var frozen: float = hero.attack_timer
++	await frames(8)
++	check(hero.attack_timer == frozen, "Attack advanced while paused")
++	global.set_pause(false)
++	await frames(27)
++	check(dummy.hits == 1, "One swing must hit once")
++	for dash in [false, true]:
++		if dash:
++			hero.charge_dash(Vector2.RIGHT)
++		else:
++			hero.start_attack()
++		room._request_respawn(hero, "Test")
++		room._request_respawn(hero, "Duplicate")
++		await frames(22)
++		check(not hero.is_attacking and not hero.is_dashing and not hero.cinematic_locked and hero.can_dash, "Return retained a combat lock")
++	room.finishing = true
++	room._request_respawn(hero, "Late hit")
++	check(not room.respawn_pending, "Damage interrupted exit")
++	hero.jump_buffer = 0.1
++	hero.dash_buffer = 0.1
++	root.focus_exited.emit()
++	check(hero.jump_buffer == 0 and hero.dash_buffer == 0, "Input survived focus loss")
++	game.start_practice(2)
++	room = game.level_holder.get_child(0)
++	hero = room.player
++	await frames(5)
++	check(hero.tether_borrowed and hero.grapple.attach(), "No practice reel at shaft entrance")
++	hero.grapple.release()
++	check(room.reel_calibrated and not hero.tether_borrowed, "Reel did not calibrate on release")
++	await frames(2)
++	var data := {"current_level":"scientist_office", "next_scene":game.CAMPAIGN.WORKSHOP, "spawn_id":"PlayerSpawn", "tutorial_complete":true, "completed_tasks":[], "story_progress":{}, "unlocked_abilities":[], "available_hud":[]}
++	var bad := FileAccess.open(slot, FileAccess.WRITE)
++	bad.store_string("incomplete")
++	bad.close()
++	check(saves.write_progress(data) and saves.read_progress().next_scene == game.CAMPAIGN.WORKSHOP, "Cannot recover a single broken save")
++	data.next_scene = game.CAMPAIGN.SHAFT
++	check(saves.write_progress(data) and game.continue_game(), "Shaft load failed")
++	room = game.level_holder.get_child(0)
++	await frames(5)
++	check(room.player.grapple.attach(), "Loan unavailable after Continue")
++	room.player.grapple.release()
++	await frames(3)
++	check("grapple" in saves.read_progress().unlocked_abilities and game.continue_game(), "Reel progress missing")
++	room = game.level_holder.get_child(0)
++	check(room.reel_calibrated and not room.player.tether_borrowed, "Continue forgot the calibrated reel")
++	DirAccess.remove_absolute(ProjectSettings.globalize_path(slot + ".bak"))
++	var quarantined := false
++	for name in DirAccess.get_files_at("user://"):
++		if name.begins_with(slot.get_file() + ".damaged-"):
++			quarantined = FileAccess.get_file_as_string("user://" + name) == "incomplete"
++			DirAccess.remove_absolute(ProjectSettings.globalize_path("user://" + name))
++	check(quarantined, "Original damaged save was not preserved")
++	DirAccess.remove_absolute(ProjectSettings.globalize_path(slot))
++	if not failed:
++		print("PASS: blocked strike, single hit, pause, attack/dash returns, duplicate and late triggers, focus, damaged slot quarantine, reel calibration and Continue")
++	quit(int(failed))
+--- /dev/null
++++ b/tests/release_regression.gd.uid
+@@ -0,0 +1 @@
++uid://cfuv2300pmfnt
+--- /dev/null
++++ b/tests/release_visual.gd
+@@ -0,0 +1,82 @@
++extends SceneTree
++
++var shots := OS.get_environment("PROSTHESIS_SHOT_DIR")
++var game: Node
++
++func _initialize() -> void:
++	call_deferred("run")
++
++func capture(label: String) -> void:
++	await RenderingServer.frame_post_draw
++	if not shots.is_empty():
++		var result := root.get_texture().get_image().save_png(shots.path_join(label + ".png"))
++		if result != OK:
++			push_error("Screenshot failed: " + label)
++			quit(1)
++
++func run() -> void:
++	var saves := root.get_node("SaveManager")
++	saves.save_path = "user://visual-%d.json" % OS.get_process_id()
++	game = load("res://main_game.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	root.mode = Window.MODE_FULLSCREEN if OS.get_environment("PROSTHESIS_FULLSCREEN") == "1" else Window.MODE_WINDOWED
++	for i in 10: await process_frame
++	if root.mode == Window.MODE_WINDOWED:
++		root.size = Vector2i(1280, 720)
++	for i in 12: await process_frame
++	await capture("title")
++	game.main_menu._open_credits()
++	for i in 5: await process_frame
++	await capture("credits")
++	game.start_practice(1)
++	for i in 5: await process_frame
++	game.level_holder.get_child(0).finish_intro()
++	for i in 75: await physics_frame
++	await capture("office")
++	game.next_level()
++	var room = game.level_holder.get_child(0)
++	room._fit_prototype()
++	for i in 27: await physics_frame
++	await capture("fit")
++	room.player.charge_dash(Vector2.RIGHT)
++	for i in 5: await physics_frame
++	await capture("dash")
++	room._request_respawn(room.player,"Back to the entrance")
++	for i in 4: await physics_frame
++	await capture("return")
++	game.load_level(game.CAMPAIGN.CHAPTERS[0][-1])
++	for i in 12: await physics_frame
++	var drone := get_first_node_in_group("route_drone") as Area2D
++	room = game.level_holder.get_child(0)
++	room.player.reset_at(drone.position + Vector2(-23, 4))
++	for i in 6: await physics_frame
++	await capture("warning")
++	room.player.start_attack()
++	for i in 7: await physics_frame
++	await capture("strike")
++	for chapter in [2, 3, 4, 5]:
++		game.start_practice(chapter)
++		for i in 20: await process_frame
++		await capture("chapter-%d" % chapter)
++		if chapter == 3:
++			var samples := PackedFloat64Array()
++			var last := Time.get_ticks_usec()
++			for i in 180:
++				await process_frame
++				var now := Time.get_ticks_usec()
++				samples.append((now - last) / 1000.0)
++				last = now
++			samples.sort()
++			print("Windbreak 180 frames mode ", root.mode, " size ", root.size, " drawable ", root.get_texture().get_size(), " FPS ", Engine.get_frames_per_second(), " ms p50/p95 ", samples[90], "/", samples[171], " nodes ", get_node_count(), " memory ", OS.get_static_memory_usage(), " physics ms ", Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000.0, " lights ", root.find_children("*","Light2D",true,false).size(), " CPU particles ", root.find_children("*","CPUParticles2D",true,false).size(), " GPU particles ", root.find_children("*","GPUParticles2D",true,false).size())
++	game.load_level(game.END_SCREEN_PATH)
++	root.get_node("Global").is_game_started = false
++	for i in 8: await process_frame
++	await capture("ending")
++	game.show_menu()
++	for i in 4: await process_frame
++	game.queue_free()
++	for i in 8: await process_frame
++	if DisplayServer.get_name() != "headless":
++		await root.get_node("Global").audio.shutdown()
++	quit()
+--- /dev/null
++++ b/tests/release_visual.gd.uid
+@@ -0,0 +1 @@
++uid://b2a168v0qmae8
+--- a/tests/trials_regression.gd
++++ b/tests/trials_regression.gd
+@@ -111,6 +111,7 @@
+ 	tap_key(KEY_E)
+ 	await frames(24)
+ 	check(not player.story_limited and level.get_node("AccessBarrier/CollisionShape2D").disabled)
++	check(not player.tether_enabled and "dash" in saves.read_progress().unlocked_abilities)
+ 	tap_key(KEY_X)
+ 	await frames(2)
+ 	check(player.is_dashing, "A single press should dash on the fitting deck.")
+@@ -179,6 +180,7 @@
+ 	print("PASS: fitting the prototype, checkpoint recovery, coil, maintenance ledge, drone and workshop save.")
+ 
+ func verify_shaft() -> void:
++	check(player.tether_enabled and player.tether_borrowed and "grapple" not in saves.read_progress().unlocked_abilities)
+ 	check(level.scene_file_path == SHAFT and global.current_level == 2 and not player.story_limited)
+ 	await walk_to(149)
+ 	check(global.energy_cells == 1)
+@@ -256,6 +258,7 @@
+ 	await frames(12)
+ 	bind_level()
+ 	check(level.scene_file_path.ends_with("lift_well.tscn"))
++	check(player.tether_enabled and not player.tether_borrowed and "grapple" in saves.read_progress().unlocked_abilities)
+ 	rooms_cleared += 1
+ 	print("PASS: rebuilt Power Shaft, shock recovery, pause, high catwalk and transfer lift.")
+ 

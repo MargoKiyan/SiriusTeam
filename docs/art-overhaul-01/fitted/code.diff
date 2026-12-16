@@ -1,0 +1,131 @@
+--- a/scenes/entities/player/player_animator.gd
++++ b/scenes/entities/player/player_animator.gd
+@@ -1,6 +1,13 @@
+ extends Node2D
+ 
+ const IMPACT = preload("res://scenes/objects/trials/impact.gd")
++const FITTED := "res://assets/game_assets/main_character/fitted/"
++const FITTED_SHEETS := {
++	"ggmain.png": preload(FITTED+"hero.png"),
++	"walk-sheet.png": preload(FITTED+"walk.png"),
++	"fight-sheet.png": preload(FITTED+"strike.png"),
++}
++const FITTED_MOTION := preload(FITTED+"motion.png")
+ const RUN_STRIDE := 86.0
+ const RUN_FIRST_FRAME := 21
+ const RUN_FRAMES := 8
+@@ -17,6 +24,37 @@
+ var step_travel := 0.0
+ @onready var base_sprite_position = sprite.position
+ @onready var pose: Sprite2D = $MotionPose
++
++@onready var original_motion := pose.texture
++@onready var original_library := animation_player.get_animation_library("")
++var fitted := false
++
++# Only clone animation tracks and atlas windows. Textures stay shared across rooms.
++func _fitted_library() -> AnimationLibrary:
++	var result := AnimationLibrary.new()
++	for key in original_library.get_animation_list():
++		var clip := original_library.get_animation(key).duplicate(false) as Animation
++		var track := clip.find_track(^"PlayerAnimator/Sprite2D:texture",Animation.TYPE_VALUE)
++		if track >= 0:
++			for i in clip.track_get_key_count(track):
++				var source := clip.track_get_key_value(track,i) as AtlasTexture
++				if source == null: continue
++				var sheet := source.atlas.resource_path.get_file()
++				if not FITTED_SHEETS.has(sheet): continue
++				var frame := source.duplicate(false) as AtlasTexture
++				frame.atlas = FITTED_SHEETS[sheet]
++				clip.track_set_key_value(track,i,frame)
++		result.add_animation(key,clip)
++	return result
++
++func _sync_outfit() -> void:
++	if fitted == (not player_controller.story_limited): return
++	fitted = not player_controller.story_limited
++	pose.texture = FITTED_MOTION if fitted else original_motion
++	animation_player.remove_animation_library("")
++	animation_player.add_animation_library("",_fitted_library() if fitted else original_library)
++	active_animation = &""
++	sprite.texture = animation_player.get_animation("idle").track_get_key_value(0,0)
+ 
+ func _physics_process(delta: float) -> void:
+ 	if player_controller.is_on_floor() and not player_controller.cinematic_locked:
+@@ -35,6 +73,7 @@
+ 			step_travel = 0.0
+ 
+ func _process(delta: float) -> void:
++	_sync_outfit()
+ 	var velocity := player_controller.velocity
+ 	var wall_normal := player_controller.wall_normal
+ 	var touching_wall = player_controller.wall_attached
+@@ -188,6 +227,8 @@
+ 		for i in mini(times.size(), frames.size()):
+ 			limp.track_insert_key(0, times[i], frames[i])
+ 		library.add_animation("limp", limp)
++		original_library = library
++	_sync_outfit()
+ 
+ func _landing_effect(speed: float) -> void:
+ 	hard_landing = speed > 235.0
+--- a/tests/trials_regression.gd
++++ b/tests/trials_regression.gd
+@@ -82,6 +82,7 @@
+ func verify_office() -> void:
+ 	tap_key(KEY_ENTER)
+ 	await frames(20)
++	check_outfit(false)
+ 	check(player.story_limited and not level.intro_active and player.is_on_floor())
+ 	await screenshot("office-orientation")
+ 	await walk_to(151)
+@@ -105,15 +106,32 @@
+ 	check(data.next_scene == WORKSHOP and not data.story_progress.prosthesis_built)
+ 	print("PASS: office movement, obstacle, desk and blueprint, write and automatic transition.")
+ 
++func check_outfit(fitted: bool) -> void:
++	var animator := player.get_node("PlayerAnimator")
++	var timeline: AnimationPlayer = animator.get_node("AnimationPlayer")
++	var prefix := "res://assets/game_assets/main_character/fitted/"
++	var pose: Sprite2D = animator.get_node("MotionPose")
++	check(pose.texture.resource_path.begins_with(prefix)==fitted,"Unexpected motion sheet")
++	var sprite: Sprite2D = animator.get_node("Sprite2D")
++	check(sprite.texture.atlas.resource_path.begins_with(prefix)==fitted,"Unexpected active hero texture")
++	for key in timeline.get_animation_list():
++		var clip := timeline.get_animation(key)
++		for index in clip.track_get_key_count(0):
++			var frame := clip.track_get_key_value(0,index) as AtlasTexture
++			check(frame != null and frame.atlas.resource_path.begins_with(prefix)==fitted,"Unexpected outfit in "+key)
++
+ func verify_workshop() -> void:
+ 	check(player.story_limited and global.energy_cells == 0)
+ 	check(player.position.distance_to(level.get_node("PlayerSpawn").position) < 4)
++	check_outfit(false)
+ 	await screenshot("workshop-entry")
+ 	await walk_to(106)
+ 	check(not level.get_node("AccessBarrier/CollisionShape2D").disabled)
+ 	tap_key(KEY_E)
+ 	await frames(24)
+ 	check(not player.story_limited and level.get_node("AccessBarrier/CollisionShape2D").disabled)
++	check_outfit(true)
++	await screenshot("workshop-fitted")
+ 	check(not player.tether_enabled and "dash" in saves.read_progress().unlocked_abilities)
+ 	tap_key(KEY_X)
+ 	await frames(2)
+@@ -141,6 +159,8 @@
+ 	check(global.energy_cells == 2 and level.active_checkpoint != null)
+ 	check(not level.has_node("Cells/Cell1") and not player.story_limited)
+ 	await resume_from_menu()
++	check_outfit(true)
++	await screenshot("workshop-resumed")
+ 	check(level.active_checkpoint.name == &"Relay" and not player.story_limited
+ 		and global.energy_cells == 2 and not level.has_node("Cells/Cell1") and not level.has_node("Cells/Cell2"))
+ 	check(absf(player.position.x - level.respawn_point.x) < 3.0)
+@@ -463,6 +483,7 @@
+ 		await frames(32)
+ 		if chapter == 2:
+ 			await resume_from_menu()
++			check_outfit(true)
+ 			check(level.encounter==2 and level.life==5 and level.foe.hp==9)
+ 			# Let the Director win once. Check that the entire fight resets.
+ 			for i in 1800:

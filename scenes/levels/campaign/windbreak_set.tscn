@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bbwttmukpk4f"]
+
+[ext_resource type="Texture2D" uid="uid://s35dbiofm4ih" path="res://assets/campaign/architecture/outer_city.png" id="city"]
+[ext_resource type="Texture2D" uid="uid://brvonc6go172s" path="res://assets/campaign/architecture/wind_pier.png" id="pier"]
+[ext_resource type="Texture2D" uid="uid://dmwg0l5t6d3a7" path="res://assets/campaign/architecture/wind_rig.png" id="rig"]
+[ext_resource type="Texture2D" uid="uid://da0hnw8j3h7ow" path="res://assets/campaign/architecture/outer_sky.png" id="sky"]
+
+[node name="WindbreakDressing" type="Node2D" unique_id=956176180]
+z_index = -5
+texture_filter = 1
+
+[node name="Dusk" type="Sprite2D" parent="." unique_id=351232372]
+position = Vector2(-285, -260)
+texture = ExtResource("sky")
+centered = false
+
+[node name="FarDistrict" type="Parallax2D" parent="." unique_id=694564514]
+scroll_scale = Vector2(0.48, 0.85)
+
+[node name="CityAndBridges" type="Sprite2D" parent="FarDistrict" unique_id=78253194]
+position = Vector2(-260, -247)
+texture = ExtResource("city")
+centered = false
+
+[node name="SwingBeam" type="Sprite2D" parent="." unique_id=1918771430]
+position = Vector2(101, -60)
+texture = ExtResource("rig")
+centered = false
+
+[node name="LeftPier" type="Sprite2D" parent="." unique_id=495483533]
+position = Vector2(8, 180)
+texture = ExtResource("pier")
+centered = false
+
+[node name="MooringPier" type="Sprite2D" parent="." unique_id=1396104053]
+position = Vector2(330, 154)
+texture = ExtResource("pier")
+centered = false
+
+[node name="ExitPier" type="Sprite2D" parent="." unique_id=2058250470]
+position = Vector2(669, 184)
+texture = ExtResource("pier")
+centered = false
+
+[node name="BeamMast" type="Line2D" parent="." unique_id=757366946]
+points = PackedVector2Array(728, -152, 728, 201)
+width = 11.0
+default_color = Color(0.2, 0.29, 0.36, 1)
+
+[node name="BeamBrace" type="Line2D" parent="." unique_id=705418561]
+points = PackedVector2Array(669, -22, 726, -102)
+width = 5.0
+default_color = Color(0.25, 0.35, 0.4, 1)

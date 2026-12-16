@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dsst2207bqbej"]
+
+[ext_resource type="Texture2D" uid="uid://s35dbiofm4ih" path="res://assets/campaign/architecture/outer_city.png" id="outer_city"]
+[ext_resource type="Texture2D" uid="uid://da0hnw8j3h7ow" path="res://assets/campaign/architecture/outer_sky.png" id="outer_sky"]
+[ext_resource type="Texture2D" uid="uid://brvonc6go172s" path="res://assets/campaign/architecture/wind_pier.png" id="wind_pier"]
+[ext_resource type="Texture2D" uid="uid://dmwg0l5t6d3a7" path="res://assets/campaign/architecture/wind_rig.png" id="wind_rig"]
+
+[node name="GaleDeckDressing" type="Node2D" unique_id=648364083]
+z_index = -7
+texture_filter = 1
+
+[node name="Dusk" type="Sprite2D" parent="." unique_id=2088530758]
+position = Vector2(-285, -269)
+texture = ExtResource("outer_sky")
+centered = false
+
+[node name="FarCity" type="Parallax2D" parent="." unique_id=1239008010]
+scroll_scale = Vector2(0.47, 0.83)
+
+[node name="FarBridges" type="Sprite2D" parent="FarCity" unique_id=991010308]
+position = Vector2(-260, -253)
+texture = ExtResource("outer_city")
+centered = false
+
+[node name="GaleTrussWest" type="Sprite2D" parent="." unique_id=50829909]
+position = Vector2(74, -102)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("wind_rig")
+centered = false
+
+[node name="CantileverWest" type="Sprite2D" parent="." unique_id=1460520160]
+position = Vector2(426, 137)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("wind_pier")
+centered = false
+
+[node name="GaleTrussEast" type="Sprite2D" parent="." unique_id=2037488790]
+position = Vector2(505, -121)
+scale = Vector2(0.91, 0.91)
+texture = ExtResource("wind_rig")
+centered = false
+
+[node name="CantileverEast" type="Sprite2D" parent="." unique_id=141319521]
+position = Vector2(821, 145)
+scale = Vector2(0.87, 0.87)
+texture = ExtResource("wind_pier")
+centered = false

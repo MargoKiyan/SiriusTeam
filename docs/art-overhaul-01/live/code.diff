@@ -1,0 +1,497 @@
+--- a/scenes/levels/campaign/atelier.gd
++++ b/scenes/levels/campaign/atelier.gd
+@@ -34,7 +34,10 @@
+ 	"retorts": preload("res://assets/art/environment16/laboratory/retorts.png"),
+ 	"rig": preload("res://assets/art/environment16/laboratory/rig.png"),
+ 	"sconce": preload("res://assets/art/environment16/laboratory/sconce.png"),
+-	"terminal": preload("res://assets/art/environment16/laboratory/terminal.png"),
++	"terminal": preload("res://assets/art/environment16/devices/console.png"),
++	"dial": preload("res://assets/art/environment16/devices/dial.png"),
++	"arch": preload("res://assets/art/environment16/architecture/arch.png"),
++	"tank": preload("res://assets/art/environment16/industrial/tank.png"),
+ 	"tools": preload("res://assets/art/environment16/laboratory/tools.png"),
+ 	"vesper": preload("res://assets/art/environment16/sky/vesper.png"),
+ }
+@@ -56,6 +59,9 @@
+ 		_lab()
+ 	elif key == "area_2":
+ 		_workshop()
++	var instruments := preload("res://scenes/levels/campaign/instruments.gd").new()
++	instruments.name = "Instruments"
++	add_child(instruments)
+ 
+ func _falloff(ink: Color) -> GradientTexture2D:
+ 	var texture := GradientTexture2D.new()
+@@ -87,6 +93,12 @@
+ 	for y in rows:
+ 		for x in cols:
+ 			var row := plinth if plinth>=0 and y>=rows-4 else material
++			if key == "area_1_lab" and y0 == 320:
++				if x < 13: row = 5 if y >= 3 else 14
++				elif x >= 37 and x < 49: row = 3 if y < 8 else 14
++				elif x >= 49 and y >= 8: row = 3
++			if key == "area_2" and y > 16 and (x in range(17,21) or x in range(39,44) or x>57):
++				row = 3 if y%4 else 7
+ 			var variant := ((x*37 + y*13 + x*y)%9)
+ 			var col := 20 if variant==1 else 21 if variant==4 else 0
+ 			if y==0: col=1
+@@ -149,6 +161,11 @@
+ 	var size := Vector2i(body.get("size"))
+ 	for y in range(0,size.y,16):
+ 		var row := 13 if y == 0 else 6 if y == 16 or size.x == 16 else 7
++		match body.name:
++			&"EntryDeck": row = 12 if y == 0 else 3
++			&"CoilDeck": row = 13 if y == 0 else 7 if y == 16 else 8
++			&"ReceivingDeck": row = 14 if y == 0 else 6
++			&"ServiceGallery", &"TestPerch": row = 12
+ 		_course(row,body.position+Vector2(0,y),size.x,-2,Color.WHITE,mini(16,size.y-y))
+ 
+ func _column(id: String,x: float,base: float,segments: int) -> void:
+@@ -173,20 +190,29 @@
+ 	var window_wall := wall
+ 	_walls(-16,512,34,4,0,Color("545577"))
+ 	_course(12,Vector2(-16,512),1088,-2)
+-	_course(6,Vector2(-16,528),1088,-3)
+-	for x in [20,193,385,571,775,945,1039]: _column("pier",x,512,5)
+-	for x in [15,19,23]:
++	_course(14,Vector2(0,512),384,-1)
++	_course(5,Vector2(0,528),384,-3)
++	_course(10,Vector2(384,528),384,-3,Color("898598"))
++	_course(13,Vector2(768,512),256,-1)
++	_course(6,Vector2(768,528),256,-3)
++	for x in [193,385,775]: _column("pier",x,512,5)
++	for x in [17,19,21]:
+ 		for y in [5,6]:
+ 			window_wall.erase_cell(Vector2i(x,y))
+-	for x in [232,296,360,491,822,873]:
++	for x in [264,296,328,491,822,873]:
+ 		_put("twilight" if x<375 else "amber",x,448 if x<375 else 466,-37,Color("ccd0ea"))
+ 		if x>375: _pool(x,426,93,135,false,-42)
+-	for x in [101,193,385,571,775,945]: _lamp(x,429)
+-	for item in [["library",78,512],["chair",177,512],["clock",154,432],["apothecary",535,512],["retorts",614,512],["locker",801,512],["planter",337,512],["dynamo",876,512],["valve",918,512],["limb",721,512]]:
++	_course(10,Vector2(248,448),96,-36,Color("ad9b89"),6)
++	_put("arch",296,449,-38)
++	for x in [109,385,571,777,945]: _lamp(x,429)
++	for item in [["library",75,512],["chair",178,512],["clock",154,432],["apothecary",535,512],["locker",601,512],["tank",815,512],["planter",337,512],["dynamo",876,512],["valve",913,512],["limb",721,512]]:
+ 		_prop(item[0],item[1],item[2])
+ 	_put("tools",655,448)
+-	_put("guild",950,433,-22)
+-	_put("gears",437,508,-33,Color("757289"))
++	_put("dial",604,412,-20)
++	_put("valve",761,443,-28)
++	_put("dial",862,399,-22)
++	_put("library",29,512,-15,Color("b8adac"))
++	_prop("retorts",445,512)
+ 	_put("crate",400,512,-1)
+ 	_pool(168,482,78,56,false,-12)
+ 	_pool(678,476,80,74,false,-12)
+@@ -218,20 +244,22 @@
+ 	_put("valve",33,160,-20)
+ 	_put("tools",166,88,-19)
+ 	_put("guild",246,87,-23)
+-	_put("gears",611,143,-36,Color("696b8c"))
++	_put("gears",616,155,-36,Color("696b8c"))
+ 	_put("engine",898,185,-36,Color("797c99"))
+ 	_prop("locker",53,160)
+ 	_pool(119,128,100,92,false,-14)
+ 	_sprite(room.get_node("Workbench/Panel"),"bench",106,160,-9,Color.WHITE)
+ 	room.get_node("Workbench/Status").position.y = -73
+-	_prop("limb",158,146)
+-	_prop("barrel",196,160)
+-	_prop("rig",373,143)
++	_prop("limb",138,160)
++	_put("dial",294,92,-20)
++	_prop("rig",383,143)
+ 	_prop("boiler",534,143)
+ 	_prop("dynamo",737,143)
+-	_prop("winch",797,102)
+-	_prop("valve",947,133)
+-	_put("crane",483,56,-17)
++	_prop("winch",798,102)
++	_prop("barrel",1006,133)
++	_prop("valve",930,133)
++	_put("crane",477,56,-17)
++	_put("tank",679,82,-34,Color("858599"))
+ 	_sprite(room.get_node("ExitDoor/Visual"),"freight",970,133,-11,Color.WHITE)
+ 	room.get_node("ExitDoor/Status").position.y = -68
+ 
+--- a/scenes/levels/campaign/instruments.gd
++++ b/scenes/levels/campaign/instruments.gd
+@@ -0,0 +1,202 @@
++extends Node2D
++## Presentation only. All state, timing and contact tests belong to the original room.
++const ROOT := "res://assets/art/environment16/devices/"
++const PANEL := preload(ROOT+"panel.png")
++const WAKE := preload(ROOT+"wake.png")
++const BURST := preload(ROOT+"burst.png")
++const PICKUP := preload(ROOT+"pickup.png")
++const SIGNAL := preload(ROOT+"signal.png")
++const RELAY := preload(ROOT+"relay.png")
++var room
++var office: bool
++var gate: Sprite2D
++var socket: Sprite2D
++var pad: Sprite2D
++var drone: Sprite2D
++var door: Sprite2D
++var lamp: Sprite2D
++var bench_light: Sprite2D
++var unlocked := false
++var elapsed := 0.0
++var dash_icon: TextureRect
++var restored: Array[Callable] = []
++var relays: Array[Sprite2D] = []
++var cells: Array[Sprite2D] = []
++var tags := {}
++
++func _part(parent: Node, tex: Texture2D, frames: int, pos: Vector2) -> Sprite2D:
++	var part := Sprite2D.new()
++	part.name = tex.resource_path.get_file().get_basename().capitalize().replace(" ","")
++	part.texture = tex
++	part.hframes = frames
++	part.position = pos
++	part.texture_filter = TEXTURE_FILTER_NEAREST
++	parent.add_child(part,true)
++	return part
++
++func _frame(panel: Control, margin: int, slot := "panel") -> void:
++	var old := panel.get_theme_stylebox(slot)
++	var local := panel.has_theme_stylebox_override(slot)
++	var style := StyleBoxTexture.new()
++	style.texture = PANEL
++	for side in 4: style.set_texture_margin(side,10)
++	style.set_content_margin_all(margin)
++	panel.add_theme_stylebox_override(slot,style)
++	restored.append(func():
++		if is_instance_valid(panel):
++			if local: panel.add_theme_stylebox_override(slot,old)
++			else: panel.remove_theme_stylebox_override(slot))
++
++func _exit_tree() -> void:
++	for undo in restored: undo.call()
++	restored.clear()
++
++func _ready() -> void:
++	room = get_parent().get_parent()
++	office = room.has_node("TutorialController")
++	door = room.get_node("ExitDoor/Visual")
++	door.texture = preload(ROOT+"oak_open.png") if office else preload(ROOT+"freight_open.png")
++	door.hframes = 4
++	door.offset.y = -32
++	room.get_node("ExitDoor/Status").hide()
++	lamp = _part(room.get_node("ExitDoor"),SIGNAL,1,Vector2.ZERO)
++	lamp.global_position = door.global_position + Vector2(-20,-48)
++	lamp.z_index = -4
++	var main := get_tree().current_scene
++	if main and main.has_node("UILayer/Pause"):
++		for panel in main.get_node("UILayer/Pause").find_children("*","PanelContainer",true,false):
++			_frame(panel,18)
++	if office:
++		_frame(room.tutorial_ui.panel,12)
++		for target in room.interaction_targets:
++			var visual: Sprite2D = target.get_node("Visual")
++			var pin := _part(visual,RELAY,1,Vector2(11,-27))
++			pin.region_enabled = true
++			pin.region_rect = Rect2(3,0,7,7)
++			pin.offset = Vector2.ZERO
++			tags[target] = pin
++			target.used.connect(func(_id): pin.set_meta("used",true); effect(PICKUP,pin.global_position))
++		return
++	room.get_node("Workbench/Status").hide()
++	room.get_node("LiftLabel").hide()
++	_frame(room.get_node("RoomUI/Bottom"),10)
++	bench_light = _part(room.get_node("Workbench/Panel"),RELAY,1,Vector2(12,-25))
++	bench_light.region_enabled = true
++	room.get_node("AccessBarrier/Visual").hide()
++	gate = _part(room.get_node("AccessBarrier"),preload(ROOT+"gate.png"),8,Vector2(0,-32))
++	socket = _part(self,gate.texture,1,Vector2(216,155))
++	socket.region_enabled = true
++	socket.region_rect = Rect2(7*32,54,32,10)
++	socket.z_index = -1
++	socket.hide()
++	for point in room.get_node("Checkpoints").get_children():
++		point.self_modulate.a = 0
++		relays.append(_part(point,RELAY,4,Vector2(-6 if point.name == &"GapApproach" else 0,-16)))
++	var coil = room.get_node("LiftCoil")
++	coil.self_modulate.a = 0
++	pad = _part(coil,preload(ROOT+"spring.png"),4,Vector2(0,-10))
++	var enemy = room.get_node("TestDrone")
++	enemy.set_meta("sentinel_skin",true)
++	drone = _part(enemy,preload(ROOT+"sentinel.png"),12,Vector2(0,-3))
++	enemy.defeated.connect(func(): effect(BURST,enemy.global_position))
++	for item in room.get_node("Cells").get_children():
++		var icon: Sprite2D = item.get_node("Cell")
++		icon.region_enabled = false
++		icon.texture = preload(ROOT+"cell.png")
++		icon.hframes = 4
++		icon.texture_filter = TEXTURE_FILTER_NEAREST
++		cells.append(icon)
++		item.tree_exiting.connect(_collected.bind(item))
++	if main and main.has_node("UILayer/HUD"):
++		var hud = main.get_node("UILayer/HUD")
++		for path in ["TopBar/Objective","TopBar/Level","BottomBar/Dash"]:
++			_frame(hud.get_node(path),10)
++		var count: TextureRect = hud.energy_label.get_parent().get_child(0)
++		var old := count.texture
++		count.texture = preload(ROOT+"capsule.png")
++		var wake := TextureRect.new()
++		dash_icon = wake
++		wake.texture = _region(WAKE,Rect2(0,0,48,16))
++		wake.mouse_filter = Control.MOUSE_FILTER_IGNORE
++		hud.dash_label.add_child(wake)
++		wake.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
++		wake.offset_left = -48
++		wake.offset_right = 0
++		wake.offset_top = -8
++		wake.offset_bottom = 8
++		var old_fill: StyleBox = hud.dash_bar.get_theme_stylebox("fill")
++		var had_fill: bool = hud.dash_bar.has_theme_stylebox_override("fill")
++		var fill := StyleBoxTexture.new()
++		fill.texture = _region(WAKE,Rect2(0,0,48,16))
++		fill.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
++		hud.dash_bar.add_theme_stylebox_override("fill",fill)
++		restored.append(func():
++			if is_instance_valid(count):
++				count.texture = old
++				if had_fill: hud.dash_bar.add_theme_stylebox_override("fill",old_fill)
++				else: hud.dash_bar.remove_theme_stylebox_override("fill")
++			if is_instance_valid(wake): wake.queue_free())
++
++func _region(tex: Texture2D, rect: Rect2) -> AtlasTexture:
++	var slice := AtlasTexture.new()
++	slice.atlas = tex
++	slice.region = rect
++	return slice
++
++func _collected(item: Area2D) -> void:
++	if item.get("collected") and is_inside_tree():
++		effect(PICKUP,item.global_position)
++
++func effect(tex: Texture2D, at: Vector2, direction := Vector2.ZERO) -> void:
++	if not is_inside_tree(): return
++	var spark := _part(self,tex,3,Vector2.ZERO)
++	spark.global_position = at.round()
++	spark.z_index = 5
++	spark.flip_h = direction.x < 0
++	if Global.reduced_flash: spark.modulate.a = 0.35
++	var anim := spark.create_tween()
++	anim.tween_property(spark,"frame",2,0.17)
++	anim.parallel().tween_property(spark,"position",spark.position-direction*14+Vector2.UP*4,0.17)
++	anim.tween_property(spark,"modulate:a",0.0,0.06)
++	anim.tween_callback(spark.queue_free)
++
++func _process(delta: float) -> void:
++	elapsed += delta
++	var pulse := int(elapsed*12)
++	var ready_now: bool = room.tutorial.can_exit() if office else room._exit_ready()
++	if ready_now != unlocked:
++		unlocked = ready_now
++		door.modulate = Color.WHITE
++		door.create_tween().tween_property(door,"frame",3 if unlocked else 0,0.18)
++		lamp.texture = RELAY if unlocked else SIGNAL
++		lamp.region_enabled = unlocked
++		lamp.region_rect = Rect2(51,0,7,7)
++	if unlocked: door.modulate = Color.WHITE
++	if office:
++		for target in tags:
++			var pin: Sprite2D = tags[target]
++			var state: int = 3 if pin.has_meta("used") else 2 if target == room.selected_target else 1
++			pin.region_rect = Rect2(3+16*state,0,7,7)
++		return
++	var fitted: bool = not room.player.story_limited
++	if is_instance_valid(dash_icon): dash_icon.visible = room.player.can_dash and not room.player.is_dashing
++	var near: bool = room.bench.overlaps_body(room.player)
++	bench_light.region_rect = Rect2(3+16*(3 if fitted else 2 if near else 1),0,7,7)
++	socket.visible = not gate.get_parent().visible
++	if fitted:
++		gate.frame = 7 if gate.get_parent().position.y < 117 else 6
++	else:
++		gate.frame = 1 if pulse < 2 else 2+pulse%4
++	for pin in relays:
++		if pin.get_parent().active:
++			pin.frame = 2 if pin.frame == 1 else 3
++		else:
++			pin.frame = 1
++	for icon in cells:
++		if is_instance_valid(icon): icon.frame = pulse%4
++	pad.frame = clampi(1+int((0.19-pad.get_parent().pressed_for)*15),1,3) if pad.get_parent().pressed_for>0 else 0
++	if is_instance_valid(drone):
++		var enemy = drone.get_parent()
++		drone.flip_h = enemy.heading < 0
++		drone.frame = int(enemy.state)*3+pulse%3
++		drone.position.y = -1 if enemy.state == 3 else -3
+--- a/scenes/objects/trials/impact.gd
++++ b/scenes/objects/trials/impact.gd
+@@ -13,6 +13,12 @@
+ 
+ static func _spawn(parent: Node, point: Vector2, color: Color, strength: float, aim: Vector2) -> void:
+ 	if DisplayServer.get_name() == "headless":
++		return
++	var art := parent.get_node_or_null("Environment16/Instruments")
++	if art:
++		var tex: Texture2D = art.WAKE if not aim.is_zero_approx() else art.PICKUP
++		if parent.get("respawn_pending") == true: tex = art.BURST
++		art.effect(tex,point,aim)
+ 		return
+ 	var effect := new()
+ 	effect.tint = Color(color, color.a * (0.32 if Global.reduced_flash else 1.0))
+--- a/scenes/objects/trials/patrol_drone.gd
++++ b/scenes/objects/trials/patrol_drone.gd
+@@ -112,7 +112,8 @@
+ 	var frame := 1 if state == State.WARNING else (2 if state == State.CHARGING else 0)
+ 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(heading, 1))
+ 	var dip := 2 if state == State.RECOVERING else 0
+-	draw_texture_rect_region(ATLAS, Rect2(-12, -15 + dip, 24, 24), Rect2(frame * 32, 32, 32, 32))
++	if not has_meta("sentinel_skin"):
++		draw_texture_rect_region(ATLAS, Rect2(-12, -15 + dip, 24, 24), Rect2(frame * 32, 32, 32, 32))
+ 	if state == State.WARNING:
+ 		var charge := clampf(1.0 - remaining / _warning_time(), 0.0, 1.0)
+ 		draw_rect(Rect2(-10, -20, 20, 2), Color("523741"))
+--- a/tests/office_regression.gd
++++ b/tests/office_regression.gd
+@@ -87,7 +87,8 @@
+ 	assert(player.story_limited)
+ 	assert(player.z_index > level.door.z_index)
+ 	var portal: Sprite2D = level.door.get_node("Visual")
+-	assert(portal.texture.get_size() * portal.scale == Vector2(32,64))
++	assert(portal.hframes == 4 and portal.texture.get_size() == Vector2(128,64))
++	assert(portal.get_rect().size * portal.scale == Vector2(32,64))
+ 	assert(is_equal_approx(portal.global_position.y,512.0))
+ 	assert(level.door.get_node("CollisionShape2D").shape.size == Vector2(32,46))
+ 	var bg: Sprite2D = level.get_node("BackgroundParallax/BackgroundSprite")
+--- a/tests/device_gallery.gd
++++ b/tests/device_gallery.gd
+@@ -0,0 +1,133 @@
++extends "res://tests/trials_regression.gd"
++
++var captured := {}
++var snapshots := {}
++var motion := 0
++var previous_x := -1.0
++
++func verify() -> void:
++	shots = OS.get_environment("GALLERY")
++	assert(not shots.is_empty())
++	global = root.get_node("Global")
++	saves = root.get_node("SaveManager")
++	saves.save_path = "user://art-%d.json" % OS.get_process_id()
++	load("res://scenes/ui/settings/settings.gd").set("window_preference_loaded",true)
++	game = load("res://main_game.tscn").instantiate()
++	root.add_child(game)
++	current_scene = game
++	root.mode = Window.MODE_WINDOWED
++	root.size = Vector2i(1152,648)
++	await frames(12)
++	await menu_key(KEY_ENTER)
++	await frames(6)
++	bind_level()
++	tap_key(KEY_ENTER)
++	await frames(20)
++	await screenshot("orientation")
++	for x in [151,299,360,663,719,930]:
++		if x == 663: await jump_to(459)
++		await walk_to(x)
++		if x in [151,299,663,719]:
++			check(level.selected_target != null)
++			print("USE ", level.selected_target.name)
++			tap_key(KEY_E)
++			await frames(22)
++			await screenshot("use-%d" % x)
++			await frames(19)
++	check(level.tutorial.can_exit())
++	await screenshot("oak-open")
++	await walk_to(level.door.position.x,500)
++	await frames(70)
++	bind_level()
++	tap_key(KEY_ESCAPE)
++	await frames(6)
++	await screenshot("pause")
++	await menu_key(KEY_DOWN)
++	await menu_key(KEY_ENTER)
++	await frames(5)
++	await screenshot("settings")
++	tap_key(KEY_ESCAPE)
++	await frames(5)
++	tap_key(KEY_ESCAPE)
++	await frames(5)
++	check(not paused)
++	await verify_workshop()
++	check(level.scene_file_path.ends_with("calibration.tscn"))
++	check(not level.has_node("Environment16"))
++	game.load_level(WORKSHOP)
++	bind_level()
++	level._fit_prototype(false)
++	await frames(5)
++	player.reset_at(Vector2(400,134))
++	level.camera.reset_tracking()
++	await frames(5)
++	await screenshot("zoom28")
++	level.camera.zoom = Vector2(3,3)
++	await frames(5)
++	await screenshot("zoom30")
++	level.camera.zoom = Vector2(2.8,2.8)
++	var drone = level.get_node("TestDrone")
++	player.reset_at(Vector2(drone.position.x-24,134))
++	level.camera.reset_tracking()
++	for tick in 130:
++		await frames(1)
++		if drone.state == 2: await screenshot("charging")
++		if level.respawn_pending:
++			await screenshot("contact")
++			break
++	check(level.respawn_pending,"Expected drone contact")
++	await frames(32)
++	check(not level.respawn_pending)
++	await screenshot("recovered")
++	for required in ["strike","charging","contact","recovered","spring","dash","energy-4","withdraw","respawn","freight-open","oak-open"]:
++		check(captured.has(required),required)
++	game.show_menu()
++	await frames(40)
++	var log_file := FileAccess.open(shots.path_join("runtime.tsv"),FileAccess.WRITE)
++	for key in snapshots: log_file.store_line(key+"\t"+snapshots[key])
++	log_file.close()
++	print("Visual samples ",captured.keys()," nodes ",snapshots.size())
++	for suffix in ["", ".tmp", ".bak"]:
++		if FileAccess.file_exists(saves.save_path+suffix): DirAccess.remove_absolute(saves.save_path+suffix)
++	completed = true
++	await global.audio.shutdown()
++	quit()
++
++func frames(count: int) -> void:
++	for i in count:
++		await super.frames(1)
++		if not is_instance_valid(level) or not level.is_inside_tree() or level.scene_file_path != WORKSHOP: continue
++		var barrier = level.get_node("AccessBarrier")
++		if barrier.visible and barrier.position.y < 151: await screenshot("withdraw")
++		if not barrier.visible: await screenshot("open")
++		if player.is_dashing: await screenshot("dash")
++		if level.respawn_pending: await screenshot("trip")
++		if level.message.begins_with("Back at") and level.get_node("RoomUI/Flash").color.a < 0.02: await screenshot("respawn")
++		if level.get_node("LiftCoil").pressed_for > 0.08: await screenshot("spring")
++		if level.has_node("TestDrone") and level.get_node("TestDrone").state == 3: await screenshot("venting")
++		if player.is_attacking: await screenshot("strike")
++		if global.energy_cells > 0: await screenshot("energy-%d"%global.energy_cells)
++		if player.position.x > 942: await screenshot("freight-open")
++		if player.position.x > 780: await screenshot("cargo")
++		var camera: Camera2D = player.get_node("Camera2D")
++		var x := camera.get_screen_center_position().x
++		if x>237 and x>previous_x+2 and motion<5:
++			print("Pan ",camera.zoom," ",x," ",root.canvas_transform.origin)
++			await screenshot("pan-%d"%motion)
++			motion+=1
++			previous_x = x
++
++func screenshot(label: String) -> void:
++	if captured.has(label): return
++	captured[label] = true
++	await super.screenshot(label)
++	for node in game.find_children("*","CanvasItem",true,false):
++		if not node.is_visible_in_tree() or node.modulate.a == 0: continue
++		if not (node is Control or node is Sprite2D or node is AnimatedSprite2D or node is TileMapLayer or node.has_method("_draw")): continue
++		var tex := ""
++		if node is Sprite2D or node is TextureRect:
++			if node.texture: tex = node.texture.resource_path
++		if node is TileMapLayer: tex = node.tile_set.get_source(0).texture.resource_path
++		if node is Label or node is Button: tex = node.text.replace("\n"," ").left(64)
++		var entry := str(game.get_path_to(node))+"\t"+node.get_class()+"\t"+tex
++		if not snapshots.has(entry): snapshots[entry] = label

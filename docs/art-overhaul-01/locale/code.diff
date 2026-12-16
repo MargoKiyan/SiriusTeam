@@ -1,0 +1,794 @@
+--- a/scenes/levels/campaign/instruments.gd
++++ b/scenes/levels/campaign/instruments.gd
+@@ -12,6 +12,10 @@
+ var district := false
+ var voice: Sprite2D
+ var transcript: Label
++var inset: StyleBox
++var original_alignment: HorizontalAlignment
++var original_height: float
++var original_vertical: VerticalAlignment
+ var gate: Sprite2D
+ var socket: Sprite2D
+ var pad: Sprite2D
+@@ -140,6 +144,19 @@
+ 
+ func _portrait(label: Label) -> void:
+ 	transcript = label
++	original_alignment = label.horizontal_alignment
++	original_vertical = label.vertical_alignment
++	original_height = label.custom_minimum_size.y
++	if office:
++		var frame := StyleBoxTexture.new()
++		frame.texture = PANEL
++		for side in 4: frame.set_texture_margin(side, 10)
++		frame.set_content_margin_all(10.0)
++		inset = frame
++		label.grow_vertical = Control.GROW_DIRECTION_BEGIN
++	else:
++		inset = StyleBoxEmpty.new()
++	inset.content_margin_left = 68.0 if office else 58.0
+ 	voice = _part(label,preload("res://assets/art/environment16/campaign/voice.png"),3,Vector2.ZERO)
+ 	voice.hide()
+ 	voice.z_index = 2
+@@ -199,9 +216,18 @@
+ 	elapsed += delta
+ 	var pulse := int(elapsed*12)
+ 	if voice:
+-		voice.visible = transcript.text.begins_with("Assistant:")
++		var speaking := transcript.text.begins_with("Assistant:") or transcript.text.begins_with(tr("Assistant:"))
++		if speaking != voice.visible:
++			voice.visible = speaking
++			if speaking:
++				transcript.add_theme_stylebox_override("normal", inset)
++			else:
++				transcript.remove_theme_stylebox_override("normal")
++			transcript.custom_minimum_size.y = maxf(original_height, 48) if speaking else original_height
++			transcript.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if speaking else original_alignment
++			transcript.vertical_alignment = VERTICAL_ALIGNMENT_CENTER if speaking else original_vertical
+ 		voice.frame = 2 if pulse%37==0 else pulse%2
+-		voice.position = Vector2(44,-72 if "hint_label" in room else -43)
++		voice.position = Vector2(34 if office else 24, roundf(transcript.size.y * 0.5))
+ 	if district:
+ 		if pad:
+ 			pad.frame = 2 if pad.get_parent().pressed_for>0 else 0
+--- a/scenes/levels/campaign/route_room.gd
++++ b/scenes/levels/campaign/route_room.gd
+@@ -192,19 +192,19 @@
+ 	if returning or (notice_time > 0.0 and (notice.contains("Save failed") or notice.contains("could not be saved"))):
+ 		hint_label.text = notice
+ 	elif isolator != null and not isolated and isolator.overlaps_body(player):
+-		hint_label.text = "[%s]  Isolate the floor circuit" % _key("interact")
++		hint_label.text = tr("[%s]  Isolate the floor circuit") % _key("interact")
+ 	elif relay_console != null and not relay_online and relay_console.overlaps_body(player):
+-		hint_label.text = "[%s]  Close the relay contact" % _key("interact")
++		hint_label.text = tr("[%s]  Close the relay contact") % _key("interact")
+ 	elif door.overlaps_body(player):
+ 		if _is_gate_open():
+-			hint_label.text = "[%s]  %s" % [_key("interact"), exit_label]
++			hint_label.text = "[%s]  %s" % [_key("interact"), tr(exit_label)]
+ 		else:
+ 			hint_label.text = "Close the relay contact first." if relay_console != null else "Disable the test drones to open the gate."
+ 	else:
+ 		var instructions := notice if notice_time > 0.0 and notice == line else _local_lesson()
+ 		if instructions.is_empty():
+ 			instructions = notice if notice_time > 0.0 else lesson
+-		hint_label.text = instructions.format({"dash": _key("dash"), "charge": _key("charge"), "jump": _key("jump"),
++		hint_label.text = tr(instructions).format({"dash": _key("dash"), "charge": _key("charge"), "jump": _key("jump"),
+ 			"run": _key("run"), "up": _key("move_up"), "down": _key("move_down"), "attack": _key("attack_left")})
+ 
+ func _local_lesson() -> String:
+@@ -448,7 +448,7 @@
+ 		if event is InputEventKey:
+ 			return OS.get_keycode_string(event.physical_keycode if event.physical_keycode else event.keycode)
+ 		if event is InputEventMouseButton:
+-			return "LMB" if event.button_index == MOUSE_BUTTON_LEFT else event.as_text()
++			return tr("LMB") if event.button_index == MOUSE_BUTTON_LEFT else event.as_text()
+ 	return "?"
+ 
+ func _build_ui() -> void:
+--- a/scenes/levels/house/house.gd
++++ b/scenes/levels/house/house.gd
+@@ -160,14 +160,14 @@
+ 			foe.queue_free()
+ 			_begin()
+ 	elif cleared:
+-		prompt.text = "[%s] Enter" % _key("interact") if player.position.distance_to(door_at)<30 else "Passage open   /   East door"
++		prompt.text = tr("[%s] Enter") % _key("interact") if player.position.distance_to(door_at)<30 else "Passage open   /   East door"
+ 		if time <= 0: caption = "The stairwell leads to the private archive." if encounter==0 else "The Director is upstairs."
+ 	elif is_instance_valid(foe):
+ 		health.value = foe.hp
+-		status.text = "%s    /    %s    %d · %d" % [TITLES[encounter],foe.NAMES[foe.role],foe.hp,health.max_value]
+-		prompt.text = "MORGAN  %d/5     •     %s%s" % [life,"PHASE %d    /    "%foe.phase if encounter==2 else "",foe.hint()]
++		status.text = "%s    /    %s    %d · %d" % [tr(TITLES[encounter]),tr(foe.NAMES[foe.role]),foe.hp,health.max_value]
++		prompt.text = tr("MORGAN  %d/5     •     %s%s") % [life,tr("PHASE %d    /    ")%foe.phase if encounter==2 else "",tr(foe.hint())]
+ 		if time<=0:
+-			caption = "[%s] Pulse %s     LMB  Strike     [%s] Dash     [%s] Hold to grapple" % [_key("pulse"),"ready" if player.pulse_cooldown<=0 else "%.1fs"%player.pulse_cooldown,_key("dash"),_key("charge")]
++			caption = tr("[%s] Pulse %s     LMB  Strike     [%s] Dash     [%s] Hold to grapple") % [_key("pulse"),tr("ready") if player.pulse_cooldown<=0 else tr("%.1fs")%player.pulse_cooldown,_key("dash"),_key("charge")]
+ 	message.text = caption
+ 
+ func _unhandled_input(event: InputEvent) -> void:
+@@ -178,7 +178,7 @@
+ 	var flags := [{"house_entered":true},{"archive_exposed":true},{"director_defeated":true,"house_destroyed":true}][encounter] as Dictionary
+ 	transitioning = game.advance_room(flags)
+ 	if not transitioning:
+-		_say("Save failed. Press [%s] to retry." % _key("interact"),99)
++		_say(tr("Save failed. Press [%s] to retry.") % _key("interact"),99)
+ 		message.text = caption
+ 
+ func fire(at: Vector2, aim: Vector2, friendly: bool) -> void:
+--- a/scenes/levels/world_1/lab_level.gd
++++ b/scenes/levels/world_1/lab_level.gd
+@@ -101,18 +101,18 @@
+ 			if distance < closest:
+ 				closest = distance
+ 				selected_target = target
+-	if intro_active: tutorial_ui.prompt.text = "ENTER / %s  Skip introduction" % tutorial_ui.key("jump")
++	if intro_active: tutorial_ui.prompt.text = tr("ENTER / %s  Skip introduction") % tutorial_ui.key("jump")
+ 	elif selected_target:
+-		tutorial_ui.prompt.text = "[ %s ]  %s" % [tutorial_ui.key("interact"), selected_target.prompt]
++		tutorial_ui.prompt.text = "[ %s ]  %s" % [tutorial_ui.key("interact"), tr(selected_target.prompt)]
+ 	elif door.overlaps_body(player):
+ 		if not tutorial.can_exit():
+-			tutorial_ui.prompt.text = "Before leaving: " + tutorial_ui.task_label(tutorial.active_task())
++			tutorial_ui.prompt.text = tr("Before leaving: ") + tutorial_ui.task_label(tutorial.active_task())
+ 		elif entry_failed:
+-			tutorial_ui.prompt.text = "Save failed  /  [%s] Retry" % tutorial_ui.key("interact")
++			tutorial_ui.prompt.text = tr("Save failed  /  [%s] Retry") % tutorial_ui.key("interact")
+ 		else:
+ 			tutorial_ui.prompt.text = "Exit ready" if not exit_started else "Entering the prototype workshop…"
+ 	elif absf(player.position.x - 400.0) < 62.0 and "obstacle" not in tutorial.completed:
+-		tutorial_ui.prompt.text = "[%s]  Jump over the equipment case" % tutorial_ui.key("jump")
++		tutorial_ui.prompt.text = tr("[%s]  Jump over the equipment case") % tutorial_ui.key("jump")
+ 	else:
+ 		tutorial_ui.prompt.text = ""
+ 
+@@ -151,7 +151,7 @@
+ 	var practice: bool = manager.get("practice_run") == true
+ 	if not practice and not SaveManager.write_progress(data):
+ 		entry_failed = true
+-		tutorial_ui.say(SaveManager.last_error + " Press the interaction key to retry.", 8)
++		tutorial_ui.say(tr(SaveManager.last_error) + tr(" Press the interaction key to retry."), 8)
+ 		return
+ 	var reason := SaveManager.continue_status(data)
+ 	if not reason.is_empty():
+--- a/scenes/levels/world_1/trials/trial_level.gd
++++ b/scenes/levels/world_1/trials/trial_level.gd
+@@ -25,6 +25,7 @@
+ var hud: Control
+ var active_checkpoint: Area2D
+ var message := ""
++var message_action := ""
+ var message_timer := 0.0
+ var respawn_pending := false
+ var respawn_tween: Tween
+@@ -84,7 +85,7 @@
+ 	if player.tether_borrowed:
+ 		player.grapple.swing_released.connect(_calibrate_reel)
+ 	_show_room_ui(Global.is_paused)
+-	_show_message(arrival_hint.format({"charge": _key_hint("charge"), "dash": _key_hint("dash")}), 4.0)
++	_show_message(arrival_hint, 4.0)
+ 	if bench == null:
+ 		add_child(preload("res://scenes/levels/campaign/city_detail.gd").new())
+ 
+@@ -113,24 +114,30 @@
+ 	if respawn_pending:
+ 		return message
+ 	if bench != null and player.story_limited and bench.overlaps_body(player):
+-		return "[%s]  Fit the prototype" % _key_hint("interact")
++		return tr("[%s]  Fit the prototype") % _key_hint("interact")
+ 	if door.overlaps_body(player):
+ 		if finishing:
+ 			return ""
+ 		if message_timer > 0.0 and message.begins_with("Save failed"):
+-			return message
++			return _display_message()
+ 		if _exit_ready():
+-			return "[%s]  Open the next room" % _key_hint("interact")
++			return tr("[%s]  Open the next room") % _key_hint("interact")
+ 		return _missing_cell_hint()
+ 	for zone in $Hints.get_children():
+ 		if zone.overlaps_body(player):
+-			return str(zone.get_meta("hint")).format({
++			return tr(str(zone.get_meta("hint"))).format({
+ 				"jump": _key_hint("jump"),
+ 				"dash": _key_hint("dash"), "charge": _key_hint("charge"),
+ 				"run": _key_hint("run"),
+ 				"up": _key_hint("move_up"), "down": _key_hint("move_down"),
+ 			})
+-	return message if message_timer > 0.0 else ""
++	if message_timer <= 0.0: return ""
++	return _display_message()
++
++func _display_message() -> String:
++	if not message_action.is_empty():
++		return tr(message) % _key_hint(message_action)
++	return tr(message).format({"charge": _key_hint("charge"), "dash": _key_hint("dash")})
+ 
+ func _missing_cell_hint() -> String:
+ 	for cell in $Cells.get_children():
+@@ -165,7 +172,7 @@
+ 		hud.reveal_component("Dash")
+ 	if animate:
+ 		_play_cue(FIT_SOUND)
+-		_show_message("Company trial live   /   [%s] Dash   /   LMB Strike" % _key_hint("dash"), 2.2)
++		_show_message("Company trial live   /   [%s] Dash   /   LMB Strike", 2.2, "dash")
+ 		_queue_resume_write()
+ 
+ func _hide_barrier(barrier: AnimatableBody2D) -> void:
+@@ -174,10 +181,10 @@
+ 
+ func _refresh_door(count: int) -> void:
+ 	var unlocked := _exit_ready()
+-	status.text = "EXIT OPEN" if unlocked else "EXIT  %d / %d" % [count, Global.REQUIRED_ENERGY_CELLS]
++	status.text = "EXIT OPEN" if unlocked else tr("EXIT  %d / %d") % [count, Global.REQUIRED_ENERGY_CELLS]
+ 	status.modulate = READY_COLOR if unlocked else LOCKED_COLOR
+ 	$ExitDoor/Visual.modulate = READY_COLOR if unlocked else Color.WHITE
+-	$RoomUI/FallbackHUD.text = "ENERGY  %d / %d" % [count, Global.REQUIRED_ENERGY_CELLS]
++	$RoomUI/FallbackHUD.text = tr("ENERGY  %d / %d") % [count, Global.REQUIRED_ENERGY_CELLS]
+ 	if count > last_energy:
+ 		for cell in $Cells.get_children():
+ 			var id := String(cell.name)
+@@ -294,14 +301,15 @@
+ 	if main != null and main.has_method("advance_room"):
+ 		if not main.advance_room({"prototype_planned": true, "prosthesis_built": true}):
+ 			finishing = false
+-			_show_message("Save failed. Press [%s] to retry." % _key_hint("interact"), 4.0)
++			_show_message("Save failed. Press [%s] to retry.", 4.0, "interact")
+ 	else:
+ 		get_tree().change_scene_to_file(SaveManager.SHAFT_PATH if chapter == 2 else MAIN_PATH)
+ 
+ func _show_room_ui(paused: bool) -> void:
+ 	$RoomUI.visible = not paused
+ 
+-func _show_message(text: String, duration: float) -> void:
++func _show_message(text: String, duration: float, action := "") -> void:
++	message_action = action
+ 	message = text
+ 	message_timer = duration
+ 
+--- a/scenes/levels/world_1/office/tutorial_ui.gd
++++ b/scenes/levels/world_1/office/tutorial_ui.gd
+@@ -68,7 +68,10 @@
+ 	prompt.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+ 	prompt.offset_left = 32
+ 	prompt.offset_right = -32
+-	prompt.offset_top = -136
++	# Reserve a separate strip below multi-line dialogue.
++	prompt.offset_top = -39
++	prompt.offset_bottom = -5
++	prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
+ 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+ 	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+ 	prompt.add_theme_font_size_override("font_size", 23)
+@@ -86,6 +89,7 @@
+ 
+ func bind_tutorial(value: Node) -> void:
+ 	controller = value
++	Global.language_changed.connect(refresh)
+ 	controller.tasks_changed.connect(refresh)
+ 	controller.task_completed.connect(func(_id: String):
+ 		if appearance and appearance.is_valid(): appearance.kill()
+@@ -114,13 +118,13 @@
+ 
+ func task_label(id: String) -> String:
+ 	match id:
+-		"left": return "Walk left  [%s]" % key("move_left")
+-		"right": return "Walk right  [%s]" % key("move_right")
+-		"jump": return "Make a small jump  [%s]" % key("jump")
+-		"obstacle": return "Cross the marked equipment case"
+-		"desk": return "Read the notes on the desk  [%s]" % key("interact")
+-		"blueprint": return "Study the prosthesis blueprint  [%s]" % key("interact")
+-		_: return "Leave through the laboratory door"
++		"left": return tr("Walk left  [%s]") % key("move_left")
++		"right": return tr("Walk right  [%s]") % key("move_right")
++		"jump": return tr("Make a small jump  [%s]") % key("jump")
++		"obstacle": return tr("Cross the marked equipment case")
++		"desk": return tr("Read the notes on the desk  [%s]") % key("interact")
++		"blueprint": return tr("Study the prosthesis blueprint  [%s]") % key("interact")
++		_: return tr("Leave through the laboratory door")
+ 
+ func say(text: String, duration: float = 4.0) -> void:
+ 	if dialogue_tween and dialogue_tween.is_valid(): dialogue_tween.kill()
+--- a/scenes/ui/settings/settings.gd
++++ b/scenes/ui/settings/settings.gd
+@@ -9,6 +9,7 @@
+ var percent: Label
+ var channels := {}
+ var fullscreen_button: Button
++var language_button: Button
+ var comfort := {}
+ var bindings: Array[Button] = []
+ static var window_preference_loaded := false
+@@ -16,6 +17,9 @@
+ func _ready() -> void:
+ 	var box := UI.screen(self)
+ 	UI.heading(box, "Settings", "", 40)
++	language_button = UI.button(box, "", _switch_language)
++	Global.language_changed.connect(_refresh_language)
++	_refresh_language()
+ 	var row := HBoxContainer.new()
+ 	box.add_child(row)
+ 	for title in ["Audio", "Controls", "Display"]:
+@@ -157,3 +161,9 @@
+ 	config.load("user://menu_settings.cfg")
+ 	config.set_value("display", option, enabled)
+ 	config.save("user://menu_settings.cfg")
++
++func _switch_language() -> void:
++	Global.set_language("en" if TranslationServer.get_locale() == "uk" else "uk")
++
++func _refresh_language() -> void:
++	language_button.text = "Мова    Українська   ›   English" if TranslationServer.get_locale() == "uk" else "Language    English   ›   Українська"
+--- a/scenes/ui/settings/bind_button.gd
++++ b/scenes/ui/settings/bind_button.gd
+@@ -47,6 +47,7 @@
+ 			_update_text()
+ 			return
+ 		if _key_in_use(event):
++			auto_translate_mode = Node.AUTO_TRANSLATE_MODE_INHERIT
+ 			text = "In use"
+ 			return
+ 		_set_key(event.keycode)
+@@ -91,6 +92,7 @@
+ 	InputMap.action_add_event(action_name, new_event)
+ 
+ func _update_text() -> void:
++	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+ 	for event in InputMap.action_get_events(action_name):
+ 		if event is InputEventKey:
+ 			var key_event: InputEventKey = event
+--- a/scenes/ui/hud/hud.gd
++++ b/scenes/ui/hud/hud.gd
+@@ -22,7 +22,13 @@
+ var level_hud_enabled := true
+ var component_tweens: Array[Tween] = []
+ 
++func _language_changed() -> void:
++	last_chapter = -1
++	_update_energy(Global.energy_cells)
++	_refresh_hints()
++
+ func _ready() -> void:
++	Global.language_changed.connect(_language_changed)
+ 	process_mode = Node.PROCESS_MODE_ALWAYS
+ 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+ 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+@@ -152,11 +158,11 @@
+ 	return "?"
+ 
+ func _refresh_hints() -> void:
+-	controls_label.text = "%s / %s  Move    %s  Jump    %s  Climb up\n%s  Climb down    LMB  Punch    %s  Run" % [
++	controls_label.text = tr("%s / %s  Move    %s  Jump    %s  Climb up\n%s  Climb down    LMB  Punch    %s  Run") % [
+ 		_key("move_left"), _key("move_right"), _key("jump"), _key("move_up"), _key("move_down"), _key("run")]
+ 
+ func _update_energy(count: int) -> void:
+-	energy_label.text = "ENERGY  %d / %d" % [count, Global.REQUIRED_ENERGY_CELLS]
++	energy_label.text = tr("ENERGY  %d / %d") % [count, Global.REQUIRED_ENERGY_CELLS]
+ 	objective_label.text = "Exit unlocked - find the doorway" if count >= Global.REQUIRED_ENERGY_CELLS else "Collect cells to open the exit"
+ 	objective_label.add_theme_color_override("font_color", READY if count >= Global.REQUIRED_ENERGY_CELLS else MUTED)
+ 	for i in gems.size():
+@@ -172,7 +178,7 @@
+ 		last_chapter = Global.current_level
+ 		var current := get_tree().current_scene
+ 		var caption: String = current.chapter_title() if current != null and current.has_method("chapter_title") else "Level"
+-		level_label.text = "%02d   /   %s" % [Global.current_level, str(caption).to_upper()]
++		level_label.text = "%02d   /   %s" % [Global.current_level, tr(caption).to_upper()]
+ 		level_label.add_theme_color_override("font_color", CHAPTER_INK[clampi(Global.current_level - 1, 0, CHAPTER_INK.size() - 1)])
+ 	if not is_instance_valid(player):
+ 		return
+@@ -180,18 +186,18 @@
+ 		dash_label.text = "DASH STRIKE"
+ 		dash_bar.value = player.dash_timer / player.dash_duration
+ 	elif player.can_dash:
+-		dash_label.text = "DASH  [%s]" % _key("dash")
++		dash_label.text = tr("DASH  [%s]") % _key("dash")
+ 		dash_bar.value = 1.0
+ 	else:
+ 		dash_label.text = "LAND TO RECHARGE"
+ 		dash_bar.value = 0.0
+ 	dash_label.add_theme_color_override("font_color", READY if player.can_dash else MUTED)
+-	movement_label.text = "%s / %s - climb up / down" % [_key("move_up"), _key("move_down")] if player.wall_attached else "[%s] Dash" % _key("dash")
++	movement_label.text = tr("%s / %s - climb up / down") % [_key("move_up"), _key("move_down")] if player.wall_attached else tr("[%s] Dash") % _key("dash")
+ 	var attached := is_instance_valid(player.grapple.anchor)
+ 	var target := is_instance_valid(player.grapple.candidate)
+ 	tether_label.visible = player.tether_enabled and (attached or target or player.tether_borrowed)
+ 	if tether_label.visible:
+-		tether_label.text = "RELEASE [%s]" % _key("charge") if attached else ("LOAN REEL  [%s]" if player.tether_borrowed else "ANCHOR  [%s]") % _key("charge")
++		tether_label.text = tr("RELEASE [%s]") % _key("charge") if attached else (tr("LOAN REEL  [%s]") if player.tether_borrowed else tr("ANCHOR  [%s]")) % _key("charge")
+ 		tether_label.add_theme_color_override("font_color", READY)
+ 	hint_elapsed += delta
+ 	if hint_elapsed >= 0.25:
+--- a/autoload/global.gd
++++ b/autoload/global.gd
+@@ -7,7 +7,10 @@
+ 
+ var energy_cells: int = 0
+ var current_level: int = 1
+-var is_game_started: bool = false
++var is_game_started: bool = false:
++	set(value):
++		is_game_started = value
++		_update_cursor()
+ var reduced_shake := false
+ var reduced_flash := false
+ var is_paused: bool = false
+@@ -17,7 +20,39 @@
+ 
+ var audio := preload("res://scenes/game/soundscape.gd").new()
+ 
++signal language_changed
++
++func _update_cursor() -> void:
++	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN if is_game_started and not is_paused else Input.MOUSE_MODE_VISIBLE
++
++func set_language(code: String, persist := true) -> void:
++	if code not in ["en", "uk"]: code = "en"
++	TranslationServer.set_locale(code)
++	language_changed.emit()
++	if persist:
++		var config := ConfigFile.new()
++		var result := config.load("user://menu_settings.cfg")
++		if result != OK and result != ERR_FILE_NOT_FOUND: return
++		config.set_value("interface", "language", code)
++		if config.save("user://menu_settings.cfg") != OK:
++			push_warning("Could not save language preference.")
++
+ func _ready() -> void:
++	var uk := Translation.new()
++	uk.locale = "uk"
++	var messages := preload("res://autoload/uk.gd").MESSAGES
++	for source in messages:
++		uk.add_message(source, messages[source])
++	TranslationServer.add_translation(uk)
++	var theme := preload("res://resources/themes/game_theme.tres")
++	var cyrillic := FontVariation.new()
++	cyrillic.base_font = load("res://assets/interface/tiny5/Tiny5-Regular.ttf")
++	cyrillic.variation_transform = Transform2D.IDENTITY.scaled(Vector2(0.85, 0.85))
++	theme.default_font.fallbacks = [cyrillic]
++	var config := ConfigFile.new()
++	config.load("user://menu_settings.cfg")
++	set_language(config.get_value("interface", "language", "en"), false)
++	_update_cursor()
+ 	add_child(audio)
+ 	process_mode = Node.PROCESS_MODE_ALWAYS
+ 
+@@ -47,6 +82,7 @@
+ 		return
+ 
+ 	is_paused = value
++	_update_cursor()
+ 	get_tree().paused = value
+ 	pause_state_changed.emit(value)
+ 
+--- /dev/null
++++ b/autoload/uk.gd
+@@ -0,0 +1,328 @@
++extends RefCounted
++
++const MESSAGES := {
++	"Down": "Переможено",
++	"The story save is damaged.": "Файл збереження пошкоджено.",
++	"This story save uses an unsupported version.": "Ця версія збереження не підтримується.",
++	"Cannot read the story save.": "Не вдалося прочитати збереження.",
++	"Cannot write progress. Check available disk space and permissions.": "Не вдалося зберегти гру. Перевірте вільне місце й права доступу.",
++	"Writing progress failed.": "Помилка запису прогресу.",
++	"Save verification failed.": "Перевірка збереження не вдалася.",
++	"Cannot back up the previous save.": "Не вдалося створити резервну копію збереження.",
++	"Cannot finalize the story save.": "Не вдалося завершити збереження гри.",
++	"Final save verification failed.": "Остаточна перевірка збереження не вдалася.",
++	"No story progress saved yet.": "Збережень кампанії ще немає.",
++	"Progress saved. The next story level has not been added yet.": "Прогрес збережено. Наступного рівня ще немає.",
++	"The saved next level is unavailable.": "Збережений рівень недоступний.",
++	"The next level spawn point has not been configured.": "Для наступного рівня не задано точку появи.",
++	"Prototype Workshop": "Майстерня прототипів",
++	"Power Shaft": "Енергетична шахта",
++	"Outer Works": "Зовнішні споруди",
++	"Production Block": "Виробничий блок",
++	"The Last Relay": "Останнє реле",
++	"Level": "Рівень",
++	"Dash": "Ривок",
++	"Lamp active for this run only. Save failed.": "Маяк діє лише до кінця спроби. Помилка збереження.",
++	"Objective": "Завдання",
++	"Unknown campaign room or return point.": "Невідома кімната або точка повернення.",
++	"The next scene is not a playable level.": "Наступна сцена не є ігровим рівнем.",
++	"Music": "Музика",
++	"Ambience": "Оточення",
++	"SFX": "Ефекти",
++	"UI": "Інтерфейс",
++	"2 / BUS BARS": "2 / ШИНИ ЖИВЛЕННЯ",
++	"Jump, hold {charge} to swing, release for speed.": "Стрибніть, утримуйте {charge} для розгойдування й відпустіть для розгону.",
++	"Two live buses are feeding the old surface beacon.": "Дві шини досі живлять старий маяк на поверхні.",
++	"1 / CALIBRATION": "1 / КАЛІБРУВАННЯ",
++	"Release the direction before the edge to square up for the next jump.": "Перед краєм відпустіть клавішу руху, щоб підготуватися до стрибка.",
++	"Morgan: The actuator holds my weight. Now see if it holds under load.": "Морган: Привід витримує мою вагу. Перевірю його під навантаженням.",
++	"2 / COUNTERWEIGHT": "2 / ПРОТИВАГА",
++	"Let the cable pull before you steer past the ring.": "Дайте тросу натягнутися, а потім скеруйте рух за кільце.",
++	"The counterweight still runs. The stairs above it are gone.": "Противага ще працює. А от сходів над нею вже немає.",
++	"5 / CROWN CHANNEL": "5 / ВЕРХНІЙ КАНАЛ",
++	"Read each ring before you leave the crown.": "Перш ніж покинути верхівку, придивіться до кожного кільця.",
++	"The last pair of insulators carries the line to the beacon.": "Від останньої пари ізоляторів лінія йде до маяка.",
++	"3 / GALE DECK": "3 / ВІТРЯНА ПАЛУБА",
++	"The lower scaffold gives you a second take-off.": "З нижнього риштування можна стрибнути ще раз.",
++	"The far gantry is still tied to the cliff. Keep the cable under load.": "Дальня естакада досі закріплена на скелі. Тримайте трос натягнутим.",
++	"Assistant:": "Асистентка:",
++	"2 / LIFT WELL": "2 / ЛІФТОВА ШАХТА",
++	"Step aboard on green. Pause on the dry lip, then clear the live landing before the next lift.": "Станьте на ліфт на зелений сигнал. Зупиніться на сухому краю й перестрибніть ділянку під напругою.",
++	"Morgan: I fitted my own reel. Now I can reach the upper bus.": "Морган: Встановив власну котушку. Тепер дістануся верхньої шини.",
++	"1 / LOAD FRAME": "1 / ВИПРОБУВАЛЬНИЙ СТЕНД",
++	"Land on the receiving plate before committing to the next jump.": "Перед наступним стрибком приземліться на приймальну плиту.",
++	"Assistant: The board saw you walk. Now they want to see what the joint can lift.": "Асистентка: Рада бачила, як ти ходиш. Тепер хочуть знати, яку вагу витримає суглоб.",
++	"4 / PRESS LINE": "4 / ЛІНІЯ ПРЕСІВ",
++	"Wait for a raised ram. Move when the green lamps come back on.": "Дочекайтеся підйому преса. Рушайте, коли лампи знову засвітяться зеленим.",
++	"The press controls still have power. Step clear on amber.": "Преси досі під напругою. На жовтий сигнал відійдіть убік.",
++	"5 / RETURN LOOP": "5 / ЗВОРОТНИЙ КОНТУР",
++	"Climb the brass wall. Transfer to the far ring before dashing to the receiver.": "Підніміться латунною стіною. Зачепіться за дальнє кільце й зробіть ривок до приймача.",
++	"Morgan: The return line is intact. One more switch.": "Морган: Зворотна лінія ціла. Ще один вимикач.",
++	"4 / ROLLING MILL": "4 / ПРОКАТНИЙ СТАН",
++	"Green means open. Amber marks the stroke that is about to fall.": "Зелений сигнал дозволяє прохід. Жовтий попереджає про удар преса.",
++	"Morgan: They stripped the safety stops off my joints. Who ordered this?": "Морган: З моїх суглобів зняли запобіжні обмежувачі. Хто це наказав?",
++	"Continue": "Продовжити",
++	"Back to the return lamp": "Повернення до маяка",
++	"Save failed": "Помилка збереження",
++	"[%s]  Isolate the floor circuit": "[%s]  Знеструмити підлогу",
++	"[%s]  Close the relay contact": "[%s]  Замкнути контакт реле",
++	"Close the relay contact first.": "Спочатку замкніть контакт реле.",
++	"Disable the test drones to open the gate.": "Знешкодьте випробувальні дрони, щоб відчинити ворота.",
++	"Caught by the service shelf. Try the jump again.": "Вас підхопив службовий виступ. Повторіть стрибок.",
++	"Return lamp set": "Маяк повернення активовано",
++	"Live contact": "Ураження струмом",
++	"Pressed under the ram": "Вас притиснув прес",
++	"Drone hit": "Удар дрона",
++	"Floor circuit isolated. The upper route is still open.": "Підлогу знеструмлено. Верхній шлях досі відкритий.",
++	"Assistant: The relay traced the orders to the Director's house. I'm opening the gate.": "Асистентка: Через реле я відстежила накази. Вони йдуть з будинку директора. Відчиняю ворота.",
++	"Progress could not be saved. Try the door again.": "Не вдалося зберегти прогрес. Спробуйте відчинити двері ще раз.",
++	"LMB": "ЛКМ",
++	"5 / SIGNAL VAULT": "5 / СХОВИЩЕ СИГНАЛІВ",
++	"Short hop past the low header. Take the two anchors across the broken vault.": "Коротко підстрибніть під балкою. Подолайте пролом за допомогою двох кілець.",
++	"The radio is still on. The evacuation signal never went out.": "Радіо досі працює. Сигнал евакуації так і не передали.",
++	"3 / SKYBRIDGE": "3 / ПОВІТРЯНИЙ МІСТ",
++	"The service carrier returns to the island. Take both high rings and dash after the second release.": "Платформа повернеться до острівця. Використайте обидва верхні кільця й зробіть ривок після другого.",
++	"The factory doors are still lit. Someone kept production on.": "Біля воріт заводу досі світло. Хтось не зупинив виробництво.",
++	"4 / SORTING FLOOR": "4 / СОРТУВАЛЬНИЙ ЦЕХ",
++	"Lower line: isolate the circuit and board the carrier. Upper line: take the shelves and keep your dash.": "Унизу вимкніть струм і станьте на платформу. Угорі рухайтеся виступами й бережіть ривок.",
++	"Morgan: These serial numbers match the missing hospital shipments.": "Морган: Ці серійні номери збігаються з номерами зниклих лікарняних вантажів.",
++	"4 / SWITCHYARD": "4 / РОЗПОДІЛЬНИЙ ВУЗОЛ",
++	"Take the rings or the lower carriers. The last step needs a dash across the broken conveyor.": "Скористайтеся кільцями або нижніми платформами. Наприкінці зробіть ривок через розрив конвеєра.",
++	"Past the sorting yard, the main shaft feeds straight into the uplink.": "За сортувальним цехом головна шахта веде прямо до передавача.",
++	"1 / FIELD TEST": "1 / ПОЛЬОВІ ВИПРОБУВАННЯ",
++	"Jump to a perch when a drone lines up its charge. Drop and strike [{attack}] or dash [{dash}] when its core opens.": "Коли дрон прицілиться, стрибніть на виступ. Щойно ядро відкриється, зіскочте й ударте [{attack}] або зробіть ривок [{dash}].",
++	"Assistant: The company reassigned our clinic units to security.": "Асистентка: Компанія передала наші протези для клінік службі охорони.",
++	"5 / THE LAST RELAY": "5 / ОСТАННЄ РЕЛЕ",
++	"Swing between rings, land at the return lamp, then use your dash to reach the transmitter.": "Розгойдуйтесь між кільцями, приземліться біля маяка й зробіть ривок до передавача.",
++	"If the relay works, send the drawings with the distress call.": "Якщо реле працює, надішли креслення разом із сигналом лиха.",
++	"Enter the syndicate house": "Увійти до будинку синдикату",
++	"5 / WATCH ROOM": "5 / ЧАТОВА КІМНАТА",
++	"The return lamp overlooks the cable line to the relay.": "Від маяка видно кабельну лінію до реле.",
++	"Assistant: The syndicate owns the company. Warn the district. I’ll guide the convoy.": "Асистентка: Компанія належить синдикату. Попередь район. Я супроводжу колону.",
++	"3 / WEST TRUSS": "3 / ЗАХІДНА ФЕРМА",
++	"Release the first anchor, then hold {charge} again once the next ring lights up.": "Відпустіть перше кільце. Коли засвітиться наступне, знову затисніть {charge}.",
++	"The center section of the truss has gone into the valley.": "Центральна секція ферми впала в долину.",
++	"3 / WINDBREAK": "3 / ВІТРОЗАХИСТ",
++	"Hold {charge} until you pass beneath the ring, then release toward the mooring.": "Утримуйте {charge}, доки не опинитеся під кільцем, і відпустіть у бік причалу.",
++	"The night wind is louder than the relay.": "Нічний вітер заглушає реле.",
++	"THE VESTIBULE": "ВЕСТИБЮЛЬ",
++	"THE PRIVATE ARCHIVE": "ПРИВАТНИЙ АРХІВ",
++	"THE DIRECTOR'S STUDY": "КАБІНЕТ ДИРЕКТОРА",
++	"Assistant: You're inside. I've routed the spare charge to your wrist.": "Асистентка: Ти всередині. Я подала резервний заряд на твій зап’ясток.",
++	"Morgan: These are our patient files. The syndicate picked its recruits here.": "Морган: Це ж картки наших пацієнтів. Тут синдикат відбирав собі людей.",
++	"Director: You gave us the joints, Doctor. I gave them a purpose.": "Директор: Ви дали нам суглоби, докторе. А я знайшов їм застосування.",
++	"[%s] Enter": "[%s] Увійти",
++	"Passage open   /   East door": "Прохід відкрито   /   Східні двері",
++	"The stairwell leads to the private archive.": "Сходи ведуть до приватного архіву.",
++	"The Director is upstairs.": "Директор нагорі.",
++	"MORGAN  %d/5     •     %s%s": "МОРГАН  %d/5     •     %s%s",
++	"PHASE %d    /    ": "ФАЗА %d    /    ",
++	"[%s] Pulse %s     LMB  Strike     [%s] Dash     [%s] Hold to grapple": "[%s] Імпульс %s   ЛКМ Удар   [%s] Ривок   [%s] Затисніть для зачеплення",
++	"Save failed. Press [%s] to retry.": "Помилка збереження. Натисніть [%s] для повтору.",
++	"Returning to the house checkpoint…": "Повернення до контрольної точки в будинку…",
++	"Jump the incoming pulse.": "Перестрибніть імпульс.",
++	"Dash through the shield or wait for the guard to tire.": "Пройдіть крізь щит ривком або зачекайте, поки охоронець втомиться.",
++	"THE LAST ORDER": "ОСТАННІЙ НАКАЗ",
++	"Signal open   /   City broadcast": "Канал відкрито   /   Міська трансляція",
++	"Director: The company is the syndicate, Morgan. Every joint carries our override.": "Директор: Компанія і є синдикат, Моргане. Ми можемо перехопити контроль над кожним суглобом.",
++	"Morgan: You heard him. Send the override codes to every clinic.": "Морган: Ти чула. Передай коди керування всім клінікам.",
++	"Director: Then this house comes down with us.": "Директор: Тоді цей будинок упаде разом із нами.",
++	"The Director trips the demolition switch.": "Директор запускає механізм підриву.",
++	"The house falls. Neither Dr Morgan nor the Director survives.": "Будинок обвалюється. Доктор Морган і директор гинуть під уламками.",
++	"Collector": "Збирач",
++	"Lookout": "Дозорець",
++	"Piston runner": "Бігун із поршнями",
++	"House guard": "Охоронець",
++	"The Director": "Директор",
++	"EXPOSED   /   Counter now": "ЯДРО ВІДКРИТО   /   Контратакуйте",
++	"HOOK   /   Step back": "ГАК   /   Відступіть",
++	"PULSE   /   Jump": "ІМПУЛЬС   /   Стрибайте",
++	"RUSH   /   Dash through": "НАТИСК   /   Ривок назустріч",
++	"FLOOR SURGE   /   Jump or grapple": "РОЗРЯД   /   Стрибайте або зачепіться",
++	"Guard up": "Щит піднято",
++	"Closing in": "Наближається",
++	"Tracking": "Цілиться",
++	"Review the research notes": "Переглянути записи",
++	"Read the medical research log": "Прочитати медичний журнал",
++	"Inspect the unfinished actuator": "Оглянути незавершений привід",
++	"Study the prosthesis blueprint": "Вивчити креслення протеза",
++	"DR. MORGAN": "ДОКТОР МОРГАН",
++	"PRIVATE OFFICE": "ОСОБИСТИЙ КАБІНЕТ",
++	"MOTION LAB": "ЛАБОРАТОРІЯ РУХУ",
++	"PROTOTYPE 01": "ПРОТОТИП 01",
++	"EXIT >": "ВИХІД >",
++	"ACCESS LOCKED": "ДОСТУП ЗАКРИТО",
++	"Fit the prototype at the workbench.": "Встановіть прототип біля верстака.",
++	"FABRICATION": "ВИРОБНИЦТВО",
++	"LOADING": "ЗАВАНТАЖЕННЯ",
++	"SERVICE GANTRY": "СЕРВІСНА ЕСТАКАДА",
++	"TEST BAY": "ВИПРОБУВАЛЬНА ЗАЛА",
++	"PROTOTYPE BENCH": "ВЕРСТАК",
++	"LIFT COIL": "ПІДЙОМНА КОТУШКА",
++	"EXIT": "ВИХІД",
++	"Assistant: The lift is out. Borrow my reel. Hold {charge} at the ring, then release.": "Асистентка: Ліфт зламався. Візьми мою котушку. Біля кільця затисни {charge}, потім відпусти.",
++	"POWER SHAFT": "ЕНЕРГЕТИЧНА ШАХТА",
++	"BREAKER A": "ВИМИКАЧ A",
++	"CABLE GANTRY": "КАБЕЛЬНА ЕСТАКАДА",
++	"BREAKER B": "ВИМИКАЧ B",
++	"TRANSFER": "ПЕРЕХІД",
++	"PERSONAL LABORATORY  /  02:14 AM": "ОСОБИСТА ЛАБОРАТОРІЯ  /  02:14",
++	"That pain again... The usual treatments no longer help.": "Знову цей біль… Звичне лікування вже не допомагає.",
++	"ENTER / %s  Skip introduction": "ENTER / %s  Пропустити вступ",
++	"Before leaving: ": "Перед виходом: ",
++	"Save failed  /  [%s] Retry": "Помилка збереження  /  [%s] Повторити",
++	"Exit ready": "Вихід відкрито",
++	"Entering the prototype workshop…": "Перехід до майстерні прототипів…",
++	"[%s]  Jump over the equipment case": "[%s]  Перестрибніть ящик з обладнанням",
++	"The company wants a demonstration. I'll test the joint on my own leg.": "Компанія хоче демонстрації. Випробую суглоб на власній нозі.",
++	"Company order: reserve the new joints for employees. Why?": "Наказ компанії: нові суглоби лише для працівників. Чому?",
++	"Assistant: I left the actuator on the fitting bench. Try it tonight.": "Асистентка: Я залишила привід на верстаку. Спробуй його сьогодні ввечері.",
++	"The joint and actuator are ready. I can assemble them in the workshop.": "Суглоб і привід готові. Зберу їх у майстерні.",
++	"Even a small step takes effort. The design has to change that.": "Навіть один крок дається важко. Моя розробка має це змінити.",
++	"ACCESS GRANTED": "ДОСТУП ВІДКРИТО",
++	"I should finish my notes before I leave.": "Треба закінчити записи, перш ніж піти.",
++	" Press the interaction key to retry.": " Натисніть клавішу взаємодії, щоб повторити.",
++	"Inspect": "Оглянути",
++	"PERSONAL LAB  /  ORIENTATION": "ЛАБОРАТОРІЯ  /  НАВЧАННЯ",
++	"ESC  Pause": "ESC  Пауза",
++	"Walk left  [%s]": "Ідіть ліворуч  [%s]",
++	"Walk right  [%s]": "Ідіть праворуч  [%s]",
++	"Make a small jump  [%s]": "Підстрибніть  [%s]",
++	"Cross the marked equipment case": "Подолайте позначений ящик",
++	"Read the notes on the desk  [%s]": "Прочитайте записи на столі  [%s]",
++	"Study the prosthesis blueprint  [%s]": "Вивчіть креслення протеза  [%s]",
++	"Leave through the laboratory door": "Вийдіть із лабораторії",
++	"Electric shock": "Ураження струмом",
++	"Drone disabled. Energy cell recovered.": "Дрон знешкоджено. Елемент живлення отримано.",
++	"Fell into the shaft": "Падіння в шахту",
++	"Morgan: I have the tension setting. My reel is online.": "Морган: Натяг налаштовано. Моя котушка працює.",
++	"Fell off the walkway": "Падіння з містка",
++	"[%s]  Fit the prototype": "[%s]  Встановити прототип",
++	"[%s]  Open the next room": "[%s]  Відчинити наступну кімнату",
++	"Recover the remaining energy cells.": "Зберіть решту елементів живлення.",
++	"Backtrack to the drone in the test bay.": "Поверніться до дрона у випробувальній залі.",
++	"PROTOTYPE FITTED": "ПРОТОТИП ВСТАНОВЛЕНО",
++	"Company trial live   /   [%s] Dash   /   LMB Strike": "Випробування почалося   /   [%s] Ривок   /   ЛКМ Удар",
++	"EXIT OPEN": "ВИХІД ВІДКРИТО",
++	"EXIT  %d / %d": "ВИХІД  %d / %d",
++	"ENERGY  %d / %d": "ЕНЕРГІЯ  %d / %d",
++	"Checkpoint active": "Контрольну точку активовано",
++	"Checkpoint set for this attempt. The save slot could not be updated.": "Контрольна точка діє лише в цій спробі. Збереження не оновлено.",
++	"Returned to the checkpoint": "Повернення до контрольної точки",
++	"Back at the entrance": "Знову біля входу",
++	"Back at the checkpoint": "Знову біля контрольної точки",
++	"ENERGY  0 / 4": "ЕНЕРГІЯ  0 / 4",
++	"Collect cells to open the exit": "Зберіть елементи живлення, щоб відкрити вихід",
++	"LEVEL 01": "РІВЕНЬ 01",
++	"PAUSE  [ESC]": "ПАУЗА  [ESC]",
++	"DASH READY": "РИВОК ГОТОВИЙ",
++	"Controls": "Керування",
++	"CONTROLS": "КЕРУВАННЯ",
++	"%s / %s  Move    %s  Jump    %s  Climb up\n%s  Climb down    LMB  Punch    %s  Run": "%s / %s  Рух    %s  Стрибок    %s  Вгору\n%s  Вниз    ЛКМ  Удар    %s  Біг",
++	"Exit unlocked - find the doorway": "Вихід відкрито. Знайдіть двері",
++	"DASH STRIKE": "УДАР РИВКОМ",
++	"DASH  [%s]": "РИВОК  [%s]",
++	"LAND TO RECHARGE": "ПРИЗЕМЛІТЬСЯ",
++	"%s / %s - climb up / down": "%s / %s — вгору / вниз",
++	"[%s] Dash": "[%s] Ривок",
++	"RELEASE [%s]": "ВІДПУСТІТЬ [%s]",
++	"LOAN REEL  [%s]": "КОТУШКА  [%s]",
++	"ANCHOR  [%s]": "ЗАЧІП  [%s]",
++	"End of Chapter 01": "Кінець розділу 01",
++	"The last broadcast of Dr Morgan": "Остання передача доктора Моргана",
++	"Game design & production    /    Maksym Stetyi": "Геймдизайн і виробництво    /    Maksym Stetyi",
++	"Creative direction    /    Vladyslav Kolchanov": "Творче керівництво    /    Vladyslav Kolchanov",
++	"Art direction & story    /    Artemii Vyhovskyi": "Художнє керівництво й сюжет    /    Artemii Vyhovskyi",
++	"Sound, pixel art & macOS testing    /    Marharyta Kyian": "Звук, піксельна графіка й тести macOS    /    Marharyta Kyian",
++	"Play again": "Зіграти ще раз",
++	"Main menu": "Головне меню",
++	"Technology.   Power.   Control.": "Технології.   Влада.   Контроль.",
++	"New game": "Нова гра",
++	"Level select": "Вибір рівня",
++	"Settings & controls": "Налаштування й керування",
++	"Credits": "Автори",
++	"Quit game": "Вийти з гри",
++	"ARROWS / ENTER   Navigate & select": "СТРІЛКИ / ENTER   Навігація й вибір",
++	"Game design & production": "Геймдизайн і виробництво",
++	"Creative direction": "Творче керівництво",
++	"Art direction & story": "Художнє керівництво й сюжет",
++	"Sound, pixel art & macOS testing": "Звук, піксельна графіка й тести macOS",
++	"Back": "Назад",
++	"Chapter practice keeps your campaign save.": "Тренування не змінює збереження кампанії.",
++	"Paused": "Пауза",
++	"Resume": "Продовжити",
++	"Settings": "Налаштування",
++	"Restart level": "Почати рівень заново",
++	"ESC   Return to the game": "ESC   Повернутися до гри",
++	"In use": "Зайнято",
++	"Audio": "Звук",
++	"Display": "Екран",
++	"MASTER VOLUME": "ЗАГАЛЬНА ГУЧНІСТЬ",
++	"Changes are saved automatically.": "Зміни зберігаються автоматично.",
++	"Left": "Ліворуч",
++	"Right": "Праворуч",
++	"Climb up": "Вгору",
++	"Climb down": "Вниз",
++	"Jump": "Стрибок",
++	"Run": "Біг",
++	"Grapple (hold)": "Зачіп (тримати)",
++	"Interact": "Взаємодія",
++	"Pulse": "Імпульс",
++	"Click a key, then press its replacement.": "Виберіть клавішу й натисніть нову.",
++	"LMB  Attack    /    ESC  Pause or cancel": "ЛКМ  Удар    /    ESC  Пауза або скасування",
++	"WINDOW MODE": "РЕЖИМ ЕКРАНА",
++	"Disable camera shake": "Вимкнути тремтіння камери",
++	"Reduce flashes": "Зменшити спалахи",
++	"Pixel art uses crisp nearest filtering.": "Чіткі пікселі без згладжування.",
++	"Fullscreen  /  switch to windowed": "На весь екран  /  перейти у вікно",
++	"Windowed  /  switch to fullscreen": "У вікні  /  на весь екран",
++	"Release on the rise. Keep your speed as you catch the second ring.": "Відпустіть під час підйому. Зачепіться за друге кільце, зберігаючи швидкість.",
++	"Release early for the lower landing, or hold through the rise and dash [{dash}] onto the upper deck.": "Відпустіть раніше для нижнього майданчика або затримайтеся й зробіть ривок [{dash}] до верхнього.",
++	"The inspection step leads back to the upper dock.": "Оглядова сходинка веде назад до верхнього майданчика.",
++	"Tap {jump} under the clearance hood.": "Коротко натисніть {jump} під низькою балкою.",
++	"Hold {jump} to climb to the pressure gauge.": "Утримуйте {jump}, щоб дістатися манометра.",
++	"Use {run} on the deck. Save [{dash}] until you are over the trench.": "На платформі біжіть {run}. Прибережіть ривок [{dash}] для стрибка над ровом.",
++	"Wait for the platform lamps to turn green, then step onto the carrier.": "Станьте на платформу, коли лампи засвітяться зеленим.",
++	"Cross the live strip on green, then jump and hold {charge} for the inspection shelf.": "На зелений сигнал перейдіть смугу, стрибніть і затисніть {charge}, щоб дістатися виступу.",
++	"Catch the higher ring when it lights up. Let the rise carry you toward the dry lip.": "Зачепіться за верхнє кільце, коли воно засвітиться. На підйомі скеруйте рух до сухого краю.",
++	"Climb with [{up}]. From the top, hold {jump} to clear the rim and catch the ring.": "Підніміться [{up}]. Угорі затисніть {jump}, щоб подолати край і зачепитися за кільце.",
++	"Trade the first ring for the higher one. Keep [{dash}] for the approach to the receiver.": "Перехопіться за вище кільце. Прибережіть ривок [{dash}] для наближення до приймача.",
++	"Use one swing to enter the span and the next to reach the service island.": "Першим помахом дістаньтеся прольоту, другим — службового острівця.",
++	"Keep [{dash}] for the end of the second arc, after the last ring.": "Збережіть ривок [{dash}] до кінця другої дуги за останнім кільцем.",
++	"Catch the ring overhead from the emergency scaffold.": "З аварійного риштування зачепіться за кільце над головою.",
++	"The narrow dry lip is before the live strip. Stop there or jump across while it is green.": "Перед смугою під напругою є вузький сухий край. Зупиніться там або перестрибніть на зелений сигнал.",
++	"Board the high carrier when both lamps turn green.": "Станьте на верхню платформу, коли обидві лампи засвітяться зеленим.",
++	"Hold [{up}] against the brass ladder. Settle on its cap before taking the trench.": "Затисніть [{up}] біля латунної драбини. Перед стрибком через рів зупиніться на верхівці.",
++	"Run to the white end line. Jump first, then dash [{dash}] over the pit.": "Розженіться до білої лінії. Стрибніть і зробіть ривок [{dash}] над ямою.",
++	"Catch the transfer hook above the broken conveyor.": "Зачепіться за гак над розірваним конвеєром.",
++	"Clear the ram before you line up the dash to the next conveyor.": "Минуйте прес, а потім виконайте ривок до наступного конвеєра.",
++	"Wait outside the amber guides. Walk through while the shoe is fully raised.": "Зачекайте за жовтими лініями. Проходьте, коли прес повністю підніметься.",
++	"The second press is out of phase. Stop at the lamp and read it separately.": "Другий прес має інший ритм. Зупиніться біля лампи й простежте за ним.",
++	"The carrier takes the lower line to the last deck. A held jump clears the gap.": "Нижня платформа довезе до останнього майданчика. Утримуйте стрибок над прірвою.",
++	"The second drone turns for another pass. Wait on an upper ledge for the open core.": "Другий дрон розвертається. На верхньому виступі дочекайтеся відкриття ядра.",
++	"The far dock is lower. Release on the rising side of the ring and steer into the fall.": "Дальній майданчик нижче. Відпустіть на підйомі й скеруйте рух під час падіння.",
++	"The missing cell is on the low step by the fitting bench.": "Елемент живлення на нижній сходинці біля верстака.",
++	"Check the receiving deck just across the first gap.": "Перевірте майданчик одразу за першим проваллям.",
++	"Backtrack to the coil and steer right to reach the upper gallery.": "Поверніться до котушки й рухайтеся праворуч до верхньої галереї.",
++	"Tap {jump} to take the step under the low hood.": "Коротко натисніть {jump}, щоб заскочити на сходинку під балкою.",
++	"Hold {jump} across the high dock. {run} gives you more reach.": "Утримуйте {jump}, щоб дострибнути до верхньої платформи. Розгін {run} збільшить дальність.",
++	"Take the coil up. Steer into the lit edge of the service gantry.": "Підніміться на котушці й прямуйте до освітленого краю естакади.",
++	"Cross from the upper step, or use {down} and jump from the lower ledge.": "Стрибайте з верхньої сходинки або спустіться {down} і стрибніть з нижнього виступу.",
++	"Amber shows the charge direction. Jump over it or strike as the drone gets close.": "Жовтий показує напрямок атаки. Перестрибніть дрона або вдарте його зблизька.",
++	"Ride the lift back. The missing cell is on the entrance deck.": "Поверніться ліфтом. Елемент живлення на вхідній платформі.",
++	"The second cell sits on the landing above Breaker A.": "Другий елемент на майданчику над вимикачем A.",
++	"From the left of Breaker B, jump back up the two cable landings.": "Ліворуч від вимикача B підніміться стрибками двома кабельними майданчиками.",
++	"The last cell is on the deck just left of the exit.": "Останній елемент на платформі ліворуч від виходу.",
++	"Cross on green. Stop on the dry lip, then jump up to the relay.": "Переходьте на зелений сигнал. Зупиніться на сухому краю й підстрибніть до реле.",
++	"Cross on green, or use the cable shelf to land beyond the breaker.": "Переходьте на зелений або скористайтеся кабельним виступом, щоб оминути вимикач.",
++	"Step on when the lift turns green. Ride it to the higher dock.": "Станьте на ліфт на зелений сигнал і підніміться до верхнього майданчика.",
++	"ready": "готовий",
++	"%.1fs": "%.1f с",
++	"Language": "Мова",
++	"The next level needs a valid Player and spawn marker.": "На наступному рівні бракує персонажа або точки появи.",
++	"01  Prototype Workshop": "01  Майстерня прототипів",
++	"02  Power Shaft": "02  Енергетична шахта",
++	"03  Outer Works": "03  Зовнішні споруди",
++	"04  Production Block": "04  Виробничий блок",
++	"05  The Last Relay": "05  Останнє реле"
++}

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bhfmki1ex4esd"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/uplink_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=974395391]
+script = ExtResource("room")
+title = "5 / THE LAST RELAY"
+lesson = "Swing between rings, land at the return lamp, then use your dash to reach the transmitter."
+line = "If the relay works, send the drawings with the distress call."
+theme_id = 4
+bounds = Rect2(0, -248, 1182, 585)
+kill_y = 265
+decks = Array[Rect2]([Rect2(0, 154, 144, 38), Rect2(205, 123, 112, 34), Rect2(588, 101, 79, 36), Rect2(810, 132, 167, 39), Rect2(1007, 85, 175, 38)])
+return_shelves = Array[Rect2]([Rect2(317, 181, 40, 8), Rect2(485, 205, 42, 8), Rect2(705, 195, 65, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(224, 123), Vector2(620, 101), Vector2(919, 132)])
+anchors = Array[Vector2]([Vector2(374, -6), Vector2(506, -29), Vector2(721, -18)])
+chargers = Array[Vector2]([Vector2(529, 31), Vector2(738, 54)])
+pulses = Array[Vector3]([Vector3(246, 123, 28)])
+door_at = Vector2(1154, 85)
+exit_label = "Enter the syndicate house"
+signal_tower = true
+relay_at = Vector2(1107, 85)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=2144333055]
+position = Vector2(42, 145)
+
+[node name="Player" parent="." unique_id=777243465 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(42, 145)
+fall_limit_y = 415

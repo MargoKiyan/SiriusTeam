@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://5eniyo1ltbmd"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/crown_channel_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=414191357]
+script = ExtResource("room")
+title = "5 / CROWN CHANNEL"
+lesson = "Read each ring before you leave the crown."
+lesson_zones = Dictionary[Rect2, String]({
+Rect2(175, 16, 83, 140): "Climb with [{up}]. From the top, hold {jump} to clear the rim and catch the ring.",
+Rect2(263, -54, 83, 114): "Trade the first ring for the higher one. Keep [{dash}] for the approach to the receiver."
+})
+line = "The last pair of insulators carries the line to the beacon."
+theme_id = 4
+bounds = Rect2(0, -239, 841, 563)
+kill_y = 245
+decks = Array[Rect2]([Rect2(0, 154, 140, 36), Rect2(181, 135, 56, 32), Rect2(236, 40, 16, 131), Rect2(252, 40, 70, 31), Rect2(579, 38, 101, 30), Rect2(721, 13, 120, 31)])
+return_shelves = Array[Rect2]([Rect2(349, 129, 50, 8), Rect2(492, 143, 47, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(204, 135), Vector2(285, 40), Vector2(616, 38)])
+anchors = Array[Vector2]([Vector2(378, -64), Vector2(518, -88)])
+door_at = Vector2(787, 13)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1972601665]
+position = Vector2(42, 146)
+
+[node name="Player" parent="." unique_id=356305811 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(42, 146)
+fall_limit_y = 440

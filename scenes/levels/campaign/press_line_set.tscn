@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b2aogamey3g76"]
+
+[ext_resource type="Script" uid="uid://ctk2kdx0lo5qh" path="res://scenes/objects/trials/duct_exhaust.gd" id="exhaust"]
+[ext_resource type="Texture2D" uid="uid://dcijawj3a2j28" path="res://assets/campaign/architecture/foundry_oven.png" id="foundry_oven"]
+[ext_resource type="Texture2D" uid="uid://djncqljgiv2kd" path="res://assets/campaign/architecture/foundry_panels.png" id="foundry_panels"]
+[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+
+[node name="PressLineDressing" type="Node2D" unique_id=1637831072]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=181994423]
+position = Vector2(0, -171)
+texture = ExtResource("foundry_panels")
+centered = false
+
+[node name="LeftPressHousing" type="Sprite2D" parent="." unique_id=2135277154]
+position = Vector2(170, -51)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("foundry_oven")
+centered = false
+
+[node name="RightPressHousing" type="Sprite2D" parent="." unique_id=578737604]
+position = Vector2(459, -43)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("foundry_oven")
+centered = false
+
+[node name="TransferCounterweight" type="Sprite2D" parent="." unique_id=1517775110]
+position = Vector2(302, -108)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("winch")
+centered = false
+
+[node name="LeftDuct" type="Node2D" parent="." unique_id=814145018]
+position = Vector2(214, -44)
+script = ExtResource("exhaust")
+
+[node name="RightDuct" type="Node2D" parent="." unique_id=1408518083]
+position = Vector2(499, -35)
+script = ExtResource("exhaust")

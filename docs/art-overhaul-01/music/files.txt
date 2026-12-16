@@ -1,0 +1,15 @@
+assets/audio/drive.wav
+assets/audio/drive.wav.import
+assets/audio/last_order.wav
+assets/audio/last_order.wav.import
+scenes/game/soundscape.gd
+scenes/game/main_game.gd
+scenes/levels/house/house.gd
+docs/art-overhaul-01/music/score.py
+docs/art-overhaul-01/music/score_check.gd
+docs/art-overhaul-01/music/score-import.log
+docs/art-overhaul-01/music/score-resource_integrity.log
+docs/art-overhaul-01/music/score-score_check.log
+docs/art-overhaul-01/music/score-trials_regression.log
+docs/art-overhaul-01/music/code.diff
+docs/art-overhaul-01/music/files.txt

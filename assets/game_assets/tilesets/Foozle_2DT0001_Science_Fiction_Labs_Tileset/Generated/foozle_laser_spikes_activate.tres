@@ -1,0 +1,81 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dlr41gpf5wnrb"]
+
+[ext_resource type="Texture2D" uid="uid://c5okiu43ofea5" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_spikes_activate.png" id="1_1hlaw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82ah0"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hshtm"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ieqdq"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0810k"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4y11d"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m2oo"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j328n"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptp34"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2kw3"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgpum"]
+atlas = ExtResource("1_1hlaw")
+region = Rect2(288, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82ah0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hshtm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ieqdq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0810k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y11d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m2oo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j328n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptp34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2kw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgpum")
+}],
+"loop": 0,
+"name": &"activate",
+"speed": 15.0
+}]

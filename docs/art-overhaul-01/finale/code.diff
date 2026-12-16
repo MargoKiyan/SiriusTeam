@@ -1,0 +1,45 @@
+--- a/scenes/game/main_game.gd
++++ b/scenes/game/main_game.gd
+@@ -28,8 +28,10 @@
+ 
+ 	if level_path in [LEVEL_PATH, END_SCREEN_PATH]:
+ 		Global.audio.play_music(Global.audio.CALM)
++	elif level_path == CAMPAIGN.HOUSE + "study.tscn":
++		Global.audio.play_music(Global.audio.EPIC)
+ 	elif level_path.begins_with(CAMPAIGN.HOUSE):
+-		Global.audio.play_music(Global.audio.EPIC)
++		Global.audio.play_music(Global.audio.SIEGE)
+ 	else:
+ 		Global.audio.play_music(Global.audio.ACTIVE)
+ 	_clear_current_level()
+--- a/scenes/game/soundscape.gd
++++ b/scenes/game/soundscape.gd
+@@ -13,6 +13,7 @@
+ var voices: Array[AudioStreamPlayer] = []
+ const CALM := preload("res://assets/audio/night_shift.wav")
+ const ACTIVE := preload("res://assets/audio/drive.wav")
++const SIEGE := preload("res://assets/audio/broken_seal.wav")
+ const EPIC := preload("res://assets/audio/last_order.wav")
+ const SCORE_GAIN := 0.44
+ var music: AudioStreamPlayer
+@@ -73,9 +74,10 @@
+ 	# A quick restart can reverse a pending fade without restarting the current song.
+ 	if music.stream != track:
+ 		if music.playing:
+-			transition.tween_property(music, "volume_linear", 0.0, 0.36)
++			transition.tween_property(music, "volume_linear", 0.0, 0.2 if track == EPIC else 0.36)
+ 		transition.tween_callback(_start_track.bind(track))
+-	transition.tween_property(music, "volume_linear", SCORE_GAIN, 0.65)
++	var attack := 0.025 if track == EPIC else (0.08 if track == SIEGE else 0.65)
++	transition.tween_property(music, "volume_linear", SCORE_GAIN, attack)
+ 
+ func _start_track(track: AudioStreamWAV) -> void:
+ 	music.stop()
+--- a/docs/art-overhaul-01/music/score.py
++++ b/docs/art-overhaul-01/music/score.py
+@@ -93,4 +93,4 @@
+         dst.setparams((1,2,rate,0,'NONE','NONE'))
+         dst.writeframes(np.rint(audio*32767).astype('<i2').tobytes())
+ render(False)
+-render(True)
++## The final battle now uses ../finale/orchestra.py.

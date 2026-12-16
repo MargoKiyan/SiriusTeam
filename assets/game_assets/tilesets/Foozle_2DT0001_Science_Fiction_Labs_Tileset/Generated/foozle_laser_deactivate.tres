@@ -1,0 +1,74 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c3v2mvw26vomo"]
+
+[ext_resource type="Texture2D" uid="uid://ob3tx3gjmg0n" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_deactivate.png" id="1_6vq2g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucj8i"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlvto"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a0a2"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a1qy"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltov4"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqn00"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc7kc"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ev2vr"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps2y7"]
+atlas = ExtResource("1_6vq2g")
+region = Rect2(256, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucj8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlvto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a0a2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a1qy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltov4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqn00")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tc7kc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ev2vr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ps2y7")
+}],
+"loop": 0,
+"name": &"deactivate",
+"speed": 15.0
+}]

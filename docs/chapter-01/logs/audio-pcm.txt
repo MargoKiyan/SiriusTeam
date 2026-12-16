@@ -1,0 +1,9 @@
+alert.wav 22050 0.28997732426303857 s, peak -5.86 dBFS, RMS -22.03 dBFS, clipped 0, endpoint delta 0.00000
+contact.wav 22050 0.15002267573696146 s, peak -1.68 dBFS, RMS -18.87 dBFS, clipped 0, endpoint delta 0.00000
+flywheel.wav 22050 16.0 s, peak -10.02 dBFS, RMS -27.07 dBFS, clipped 0, endpoint delta 0.00003
+night_shift.wav 22050 16.0 s, peak -7.19 dBFS, RMS -18.52 dBFS, clipped 0, endpoint delta 0.00012
+ratchet.wav 22050 0.12 s, peak -4.60 dBFS, RMS -21.24 dBFS, clipped 0, endpoint delta 0.00000
+spring.wav 22050 0.17002267573696145 s, peak -5.36 dBFS, RMS -21.93 dBFS, clipped 0, endpoint delta 0.00000
+step.wav 22050 0.08997732426303855 s, peak -4.50 dBFS, RMS -20.73 dBFS, clipped 0, endpoint delta 0.00000
+switch.wav 22050 0.06498866213151927 s, peak -7.52 dBFS, RMS -22.53 dBFS, clipped 0, endpoint delta 0.00000
+thrust.wav 22050 0.22 s, peak -2.00 dBFS, RMS -19.15 dBFS, clipped 0, endpoint delta 0.00000

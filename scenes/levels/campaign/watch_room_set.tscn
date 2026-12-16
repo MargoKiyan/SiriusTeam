@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://3pt5wamod5hf"]
+
+[ext_resource type="Texture2D" uid="uid://djsr4u47661wr" path="res://assets/campaign/architecture/observation_panel.png" id="observation_panel"]
+[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+[ext_resource type="Texture2D" uid="uid://dmitolofim4pl" path="res://assets/campaign/architecture/service_board.png" id="service_board"]
+
+[node name="WatchRoomDressing" type="Node2D" unique_id=1480569067]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=124897828]
+position = Vector2(0, -214)
+texture = ExtResource("relay_masonry")
+centered = false
+
+[node name="ObservationOpening" type="Sprite2D" parent="." unique_id=1500440727]
+position = Vector2(219, -9)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("observation_panel")
+centered = false
+
+[node name="SignalDisplay" type="Sprite2D" parent="." unique_id=747994804]
+position = Vector2(363, -105)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("relay_insulator")
+centered = false
+
+[node name="ControlBench" type="Sprite2D" parent="." unique_id=960118209]
+position = Vector2(265, 57)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("service_board")
+centered = false

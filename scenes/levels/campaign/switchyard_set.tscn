@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://df6qcpclvckkd"]
+
+[ext_resource type="Texture2D" uid="uid://dcijawj3a2j28" path="res://assets/campaign/architecture/foundry_oven.png" id="foundry_oven"]
+[ext_resource type="Texture2D" uid="uid://djncqljgiv2kd" path="res://assets/campaign/architecture/foundry_panels.png" id="foundry_panels"]
+[ext_resource type="Texture2D" uid="uid://4pcl1squinmp" path="res://assets/campaign/architecture/sorting_chute.png" id="sorting_chute"]
+[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+
+[node name="SwitchyardDressing" type="Node2D" unique_id=1256835538]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=841349626]
+position = Vector2(0, -179)
+texture = ExtResource("foundry_panels")
+centered = false
+
+[node name="DriveWheel" type="Sprite2D" parent="." unique_id=693617716]
+position = Vector2(242, 26)
+texture = ExtResource("winch")
+centered = false
+
+[node name="ConveyorDrive" type="Sprite2D" parent="." unique_id=1250914129]
+position = Vector2(535, -67)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("sorting_chute")
+centered = false
+
+[node name="ReceiverFloor" type="Sprite2D" parent="." unique_id=329732546]
+position = Vector2(795, -77)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("foundry_oven")
+centered = false

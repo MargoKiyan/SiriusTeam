@@ -1,0 +1,21 @@
+--- tests/trials_regression.gd	2026-12-15 17:24:44
++++ tests/motion_run.gd	2026-12-15 18:35:08
+@@ -472,6 +472,7 @@
+ 			await frames(72)
+ 			check(level.life==5 and level.foe.hp==9 and not player.cinematic_locked)
+ 			print("PASS: Director Continue, defeat and checkpoint reset.")
++		var captures := {}
+ 		var seen := {}
+ 		for tick in 3600:
+ 			if level.cleared or level.final_time >= 0: break
+@@ -481,6 +482,10 @@
+ 				print("Encounter ",state," life ",level.life)
+ 				seen[state] = true
+ 				await screenshot("house-"+state)
++			var sample := "pose-%d-%s-%s" % [foe.role,foe.mode,foe.pattern]
++			if foe.mode in ["warn","strike","dead"] and not captures.has(sample) and foe.elapsed > 0.10:
++				captures[sample] = true
++				await screenshot(sample)
+ 			var dx: float = foe.position.x-player.position.x
+ 			var key := KEY_D if dx>0 else KEY_A
+ 			if foe.hp>0 and not player.is_attacking and not player.is_dashing:

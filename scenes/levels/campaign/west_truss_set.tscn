@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cme4q542wixlc"]
+
+[ext_resource type="Texture2D" uid="uid://s35dbiofm4ih" path="res://assets/campaign/architecture/outer_city.png" id="outer_city"]
+[ext_resource type="Texture2D" uid="uid://da0hnw8j3h7ow" path="res://assets/campaign/architecture/outer_sky.png" id="outer_sky"]
+[ext_resource type="Texture2D" uid="uid://brvonc6go172s" path="res://assets/campaign/architecture/wind_pier.png" id="wind_pier"]
+[ext_resource type="Texture2D" uid="uid://dmwg0l5t6d3a7" path="res://assets/campaign/architecture/wind_rig.png" id="wind_rig"]
+
+[node name="WestTrussDressing" type="Node2D" unique_id=362969009]
+z_index = -7
+texture_filter = 1
+
+[node name="Dusk" type="Sprite2D" parent="." unique_id=808001126]
+position = Vector2(-285, -269)
+texture = ExtResource("outer_sky")
+centered = false
+
+[node name="FarCity" type="Parallax2D" parent="." unique_id=884805748]
+scroll_scale = Vector2(0.47, 0.83)
+
+[node name="FarBridges" type="Sprite2D" parent="FarCity" unique_id=600394871]
+position = Vector2(-260, -253)
+texture = ExtResource("outer_city")
+centered = false
+
+[node name="WesternBeam" type="Sprite2D" parent="." unique_id=1893044769]
+position = Vector2(38, -83)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("wind_rig")
+centered = false
+
+[node name="AntennaFoundation" type="Sprite2D" parent="." unique_id=1242418008]
+position = Vector2(440, 144)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("wind_pier")
+centered = false
+
+[node name="LowerServicePier" type="Sprite2D" parent="." unique_id=973130080]
+position = Vector2(568, 122)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("wind_pier")
+centered = false

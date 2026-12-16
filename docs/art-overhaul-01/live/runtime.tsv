@@ -1,0 +1,1149 @@
+LevelHolder/LabLevel/BackgroundParallax/BackgroundSprite	Sprite2D	res://assets/art/environment16/sky/vesper.png	orientation
+LevelHolder/LabLevel/Props/Desk/Visual	Sprite2D	res://assets/art/environment16/laboratory/desk.png	orientation
+LevelHolder/LabLevel/Props/Desk/Visual/Relay	Sprite2D	res://assets/art/environment16/devices/relay.png	orientation
+LevelHolder/LabLevel/Props/Computer/Visual	Sprite2D	res://assets/art/environment16/devices/console.png	orientation
+LevelHolder/LabLevel/Props/Computer/Visual/Relay	Sprite2D	res://assets/art/environment16/devices/relay.png	orientation
+LevelHolder/LabLevel/Props/Workbench/Visual	Sprite2D	res://assets/art/environment16/laboratory/bench.png	orientation
+LevelHolder/LabLevel/Props/Workbench/Visual/Relay	Sprite2D	res://assets/art/environment16/devices/relay.png	orientation
+LevelHolder/LabLevel/Props/ProsthesisBlueprint/Visual	Sprite2D	res://assets/art/environment16/laboratory/plan.png	orientation
+LevelHolder/LabLevel/Props/ProsthesisBlueprint/Visual/Relay	Sprite2D	res://assets/art/environment16/devices/relay.png	orientation
+LevelHolder/LabLevel/Player/PlayerAnimator/Sprite2D	Sprite2D		orientation
+LevelHolder/LabLevel/Player/Grapple	Node2D		orientation
+LevelHolder/LabLevel/ExitDoor/Visual	Sprite2D	res://assets/art/environment16/devices/oak_open.png	orientation
+LevelHolder/LabLevel/ExitDoor/Signal	Sprite2D	res://assets/art/environment16/devices/signal.png	orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239	Control		orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240	PanelContainer		orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241	VBoxContainer		orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@242	Label	PERSONAL LAB  /  ORIENTATION	orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@243	Label	›  Walk left  [A]	orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@244	Label	·  Walk right  [D]	orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@245	Label	·  Make a small jump  [Space]	orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@246	Label	ESC  Pause	orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@247	Label	That pain again... The usual treatments no longer help.	orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@248	Label		orientation
+LevelHolder/LabLevel/Environment16/Masonry	TileMapLayer	res://assets/art/environment16/atlases/masonry.png	orientation
+LevelHolder/LabLevel/Environment16/@TileMapLayer@253	TileMapLayer	res://assets/art/environment16/atlases/masonry.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@260	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@261	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@262	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@263	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@264	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@265	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@266	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@267	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@268	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@269	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@270	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@271	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@272	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@273	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@274	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@275	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@276	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@277	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@278	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@279	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@280	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@281	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@282	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@283	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@284	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@285	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@286	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@287	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@288	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@289	Sprite2D	res://assets/art/environment16/architecture/pier.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@290	Sprite2D	res://assets/art/environment16/architecture/twilight.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@291	Sprite2D	res://assets/art/environment16/architecture/twilight.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@292	Sprite2D	res://assets/art/environment16/architecture/twilight.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@293	Sprite2D	res://assets/art/environment16/architecture/amber.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@294	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@295	Sprite2D	res://assets/art/environment16/architecture/amber.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@296	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@297	Sprite2D	res://assets/art/environment16/architecture/amber.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@298	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@300	Sprite2D	res://assets/art/environment16/architecture/arch.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@301	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@302	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@303	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@304	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@305	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@306	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@307	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@308	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@309	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@310	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@311	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@312	Sprite2D	res://assets/art/environment16/laboratory/library.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@313	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@314	Sprite2D	res://assets/art/environment16/laboratory/chair.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@315	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@316	Sprite2D	res://assets/art/environment16/laboratory/clock.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@317	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@318	Sprite2D	res://assets/art/environment16/laboratory/apothecary.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@319	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@320	Sprite2D	res://assets/art/environment16/laboratory/locker.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@321	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@322	Sprite2D	res://assets/art/environment16/industrial/tank.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@323	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@324	Sprite2D	res://assets/art/environment16/laboratory/planter.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@325	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@326	Sprite2D	res://assets/art/environment16/laboratory/dynamo.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@327	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@328	Sprite2D	res://assets/art/environment16/architecture/valve.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@329	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@330	Sprite2D	res://assets/art/environment16/laboratory/limb.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@331	Sprite2D	res://assets/art/environment16/laboratory/tools.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@332	Sprite2D	res://assets/art/environment16/devices/dial.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@333	Sprite2D	res://assets/art/environment16/architecture/valve.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@334	Sprite2D	res://assets/art/environment16/devices/dial.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@335	Sprite2D	res://assets/art/environment16/laboratory/library.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@336	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@337	Sprite2D	res://assets/art/environment16/laboratory/retorts.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@338	Sprite2D	res://assets/art/environment16/laboratory/crate.png	orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@339	Sprite2D		orientation
+LevelHolder/LabLevel/Environment16/@Sprite2D@340	Sprite2D		orientation
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@243	Label	✓  Walk left  [A]	use-151
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@244	Label	›  Walk right  [D]	use-151
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@247	Label	The company wants a demonstration. I'll test the joint on my own	use-151
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@248	Label	[ E ]  Review the research notes	use-151
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@243	Label	✓  Walk right  [D]	use-299
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@244	Label	›  Make a small jump  [Space]	use-299
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@245	Label	·  Cross the marked equipment case	use-299
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@247	Label	Company order: reserve the new joints for employees. Why?	use-299
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@248	Label	[ E ]  Read the medical research log	use-299
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@243	Label	✓  Read the notes on the desk  [E]	use-663
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@244	Label	›  Study the prosthesis blueprint  [E]	use-663
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@245	Label	·  Leave through the laboratory door	use-663
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@247	Label	The joint and actuator are ready. I can assemble them in the wor	use-663
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@248	Label	[ E ]  Inspect the unfinished actuator	use-663
+LevelHolder/LabLevel/ExitDoor/Signal	Sprite2D	res://assets/art/environment16/devices/relay.png	use-719
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@244	Label	✓  Study the prosthesis blueprint  [E]	use-719
+LevelHolder/LabLevel/TutorialUI/@Control@239/@PanelContainer@240/@VBoxContainer@241/@Label@245	Label	›  Leave through the laboratory door	use-719
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@247	Label	Assistant: I left the actuator on the fitting bench. Try it toni	use-719
+LevelHolder/LabLevel/TutorialUI/@Control@239/@Label@248	Label	[ E ]  Study the prosthesis blueprint	use-719
+LevelHolder/PrototypeWorkshop/Checkpoints/GapApproach	Area2D		pause
+LevelHolder/PrototypeWorkshop/Checkpoints/GapApproach/Relay	Sprite2D	res://assets/art/environment16/devices/relay.png	pause
+LevelHolder/PrototypeWorkshop/Checkpoints/Relay	Area2D		pause
+LevelHolder/PrototypeWorkshop/Checkpoints/Relay/Relay	Sprite2D	res://assets/art/environment16/devices/relay.png	pause
+LevelHolder/PrototypeWorkshop/Checkpoints/TestBay	Area2D		pause
+LevelHolder/PrototypeWorkshop/Checkpoints/TestBay/Relay	Sprite2D	res://assets/art/environment16/devices/relay.png	pause
+LevelHolder/PrototypeWorkshop/Cells/Cell1/Cell	Sprite2D	res://assets/art/environment16/devices/cell.png	pause
+LevelHolder/PrototypeWorkshop/Cells/Cell2/Cell	Sprite2D	res://assets/art/environment16/devices/cell.png	pause
+LevelHolder/PrototypeWorkshop/Cells/Cell3/Cell	Sprite2D	res://assets/art/environment16/devices/cell.png	pause
+LevelHolder/PrototypeWorkshop/Workbench/Panel	Sprite2D	res://assets/art/environment16/laboratory/bench.png	pause
+LevelHolder/PrototypeWorkshop/Workbench/Panel/Relay	Sprite2D	res://assets/art/environment16/devices/relay.png	pause
+LevelHolder/PrototypeWorkshop/AccessBarrier/Gate	Sprite2D	res://assets/art/environment16/devices/gate.png	pause
+LevelHolder/PrototypeWorkshop/LiftCoil	Area2D		pause
+LevelHolder/PrototypeWorkshop/LiftCoil/Spring	Sprite2D	res://assets/art/environment16/devices/spring.png	pause
+LevelHolder/PrototypeWorkshop/TestDrone	Area2D		pause
+LevelHolder/PrototypeWorkshop/TestDrone/Sentinel	Sprite2D	res://assets/art/environment16/devices/sentinel.png	pause
+LevelHolder/PrototypeWorkshop/ExitDoor/Visual	Sprite2D	res://assets/art/environment16/devices/freight_open.png	pause
+LevelHolder/PrototypeWorkshop/ExitDoor/Signal	Sprite2D	res://assets/art/environment16/devices/signal.png	pause
+LevelHolder/PrototypeWorkshop/Player/PlayerAnimator/Sprite2D	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Player/Grapple	Node2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@345	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@346	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@347	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@348	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@349	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@350	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@351	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@352	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@353	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@354	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@355	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@356	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@357	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@358	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@359	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@360	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@364	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@365	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@366	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@367	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@368	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@369	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@370	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@371	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@372	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@373	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@374	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@375	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@376	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@377	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@378	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@379	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@383	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@384	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@385	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@386	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@387	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@388	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@389	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@390	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@391	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@392	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@393	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@394	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@395	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@396	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@397	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@398	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@400	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@401	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@402	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@403	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@404	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@405	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@406	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@407	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@408	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@412	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@413	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@414	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@415	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@416	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@417	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@418	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@419	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@420	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@421	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@422	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@423	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@424	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@425	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@426	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@427	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@429	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@430	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@431	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@432	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@433	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@434	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@435	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@441	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@442	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@443	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@444	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@445	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@446	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@447	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@448	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@449	Sprite2D	res://assets/art/environment16/industrial/tackle.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/Masonry	TileMapLayer	res://assets/art/environment16/atlases/masonry.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@502	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@503	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@504	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@505	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@506	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@507	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@508	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@509	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@510	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@511	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@512	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@513	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@514	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@515	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@516	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@517	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@518	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@519	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@520	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@521	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@522	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@523	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@524	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@525	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@526	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@527	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@528	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@529	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@530	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@531	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@532	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@533	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@534	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@535	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@536	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@537	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@538	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@539	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@540	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@541	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@542	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@543	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@544	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@545	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@546	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@547	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@548	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@549	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@550	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@551	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@552	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@553	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@554	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@555	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@556	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@557	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@558	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@559	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@560	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@561	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@562	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@563	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@564	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@565	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@566	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@567	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@568	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@569	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@570	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@571	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@572	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@573	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@574	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@575	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@576	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@577	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@578	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@579	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@580	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@581	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@582	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@583	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@584	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@585	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@586	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@587	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@588	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@589	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@590	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@591	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@592	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@593	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@594	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@595	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@596	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@597	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@598	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@599	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@600	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@601	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@602	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@603	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@604	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@605	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@606	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@607	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@608	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@609	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@610	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@611	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@612	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@613	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@614	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@615	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@616	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@617	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@618	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@619	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@620	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@621	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@622	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@623	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@624	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@625	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@626	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@627	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@628	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@629	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@630	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@631	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@632	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@633	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@634	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@635	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@636	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@637	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@638	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@639	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@640	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@641	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@642	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@643	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@644	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@645	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@646	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@647	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@648	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@649	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@650	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@651	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@652	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@653	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@654	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@655	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@656	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@657	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@658	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@659	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@660	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@661	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@662	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@663	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@664	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@665	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@666	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@667	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@668	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@669	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@670	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@671	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@672	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@673	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@674	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@675	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@676	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@677	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@678	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@679	Sprite2D	res://assets/art/environment16/architecture/girder.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@680	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@681	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@682	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@683	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@684	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@685	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@686	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@687	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@688	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@689	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@690	Sprite2D	res://assets/art/environment16/architecture/glass.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@692	Sprite2D	res://assets/art/environment16/industrial/fan.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@693	Sprite2D	res://assets/art/environment16/architecture/valve.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@694	Sprite2D	res://assets/art/environment16/laboratory/tools.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@695	Sprite2D	res://assets/art/environment16/architecture/guild.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@696	Sprite2D	res://assets/art/environment16/industrial/gears.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@697	Sprite2D	res://assets/art/environment16/industrial/engine.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@698	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@699	Sprite2D	res://assets/art/environment16/laboratory/locker.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@700	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@701	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@702	Sprite2D	res://assets/art/environment16/laboratory/limb.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@703	Sprite2D	res://assets/art/environment16/devices/dial.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@704	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@705	Sprite2D	res://assets/art/environment16/laboratory/rig.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@706	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@707	Sprite2D	res://assets/art/environment16/laboratory/boiler.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@708	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@709	Sprite2D	res://assets/art/environment16/laboratory/dynamo.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@710	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@711	Sprite2D	res://assets/art/environment16/industrial/winch.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@712	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@713	Sprite2D	res://assets/art/environment16/industrial/barrel.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@714	Sprite2D		pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@715	Sprite2D	res://assets/art/environment16/architecture/valve.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@716	Sprite2D	res://assets/art/environment16/industrial/crane.png	pause
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@717	Sprite2D	res://assets/art/environment16/industrial/tank.png	pause
+UILayer/Pause	Control		pause
+UILayer/Pause/@ColorRect@158	ColorRect		pause
+UILayer/Pause/@ScrollContainer@161	ScrollContainer		pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162	CenterContainer		pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163	PanelContainer		pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164	VBoxContainer		pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164/@Label@165	Label	Paused	pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164/@HSeparator@166	HSeparator		pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164/@Label@167	Label	Prototype Workshop	pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164/@Button@168	Button	Resume	pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164/@Button@169	Button	Settings	pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164/@Button@170	Button	Restart level	pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164/@Button@171	Button	Main menu	pause
+UILayer/Pause/@ScrollContainer@161/@CenterContainer@162/@PanelContainer@163/@VBoxContainer@164/@Label@172	Label	ESC   Return to the game	pause
+UILayer/Pause/Settings	Control		settings
+UILayer/Pause/Settings/@TextureRect@173	TextureRect	res://assets/campaign/city_dusk.png	settings
+UILayer/Pause/Settings/@ColorRect@174	ColorRect		settings
+UILayer/Pause/Settings/@ScrollContainer@177	ScrollContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178	CenterContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179	PanelContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180	VBoxContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@Label@181	Label	Settings	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@HSeparator@182	HSeparator		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@HBoxContainer@183	HBoxContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@HBoxContainer@183/@Button@184	Button	Audio	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@HBoxContainer@183/@Button@186	Button	Controls	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@HBoxContainer@183/@Button@188	Button	Display	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185	VBoxContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@Label@190	Label	MASTER VOLUME	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HSlider@191	HSlider		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@Label@192	Label	60%	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@193	HBoxContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@193/@Label@194	Label	Music	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@193/@HSlider@195	HSlider		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@193/@Label@196	Label	65%	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@197	HBoxContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@197/@Label@198	Label	Ambience	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@197/@HSlider@199	HSlider		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@197/@Label@200	Label	70%	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@201	HBoxContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@201/@Label@202	Label	SFX	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@201/@HSlider@203	HSlider		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@201/@Label@204	Label	85%	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@205	HBoxContainer		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@205/@Label@206	Label	UI	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@205/@HSlider@207	HSlider		settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@HBoxContainer@205/@Label@208	Label	70%	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@VBoxContainer@185/@Label@209	Label	Changes are saved automatically.	settings
+UILayer/Pause/Settings/@ScrollContainer@177/@CenterContainer@178/@PanelContainer@179/@VBoxContainer@180/@Button@238	Button	Back	settings
+LevelHolder/PrototypeWorkshop/RoomUI/Flash	ColorRect		workshop-entry
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom	PanelContainer		workshop-entry
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Fit the prototype at the workbench.	workshop-entry
+UILayer/HUD	Control		workshop-entry
+UILayer/HUD/TopBar	HBoxContainer		workshop-entry
+UILayer/HUD/TopBar/Objective	PanelContainer		workshop-entry
+UILayer/HUD/TopBar/Objective/@VBoxContainer@14	VBoxContainer		workshop-entry
+UILayer/HUD/TopBar/Objective/@VBoxContainer@14/@HBoxContainer@15	HBoxContainer		workshop-entry
+UILayer/HUD/TopBar/Objective/@VBoxContainer@14/@HBoxContainer@15/@TextureRect@16	TextureRect	res://assets/art/environment16/devices/capsule.png	workshop-entry
+UILayer/HUD/TopBar/Objective/@VBoxContainer@14/@HBoxContainer@15/EnergyCount	Label	ENERGY  0 / 4	workshop-entry
+UILayer/HUD/TopBar/@Control@24	Control		workshop-entry
+UILayer/HUD/TopBar/Level	PanelContainer		workshop-entry
+UILayer/HUD/TopBar/Level/@VBoxContainer@25	VBoxContainer		workshop-entry
+UILayer/HUD/TopBar/Level/@VBoxContainer@25/@Label@26	Label	01   /   PROTOTYPE WORKSHOP	workshop-entry
+UILayer/HUD/TopBar/Level/@VBoxContainer@25/PauseButton	Button	PAUSE  [ESC]	workshop-entry
+UILayer/HUD/BottomBar	HBoxContainer		workshop-entry
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Company trial live   /   [X] Dash   /   LMB Strike	withdraw
+LevelHolder/PrototypeWorkshop/Environment16/Instruments/Pickup	Sprite2D	res://assets/art/environment16/devices/pickup.png	withdraw
+UILayer/HUD/BottomBar/Dash	PanelContainer		withdraw
+UILayer/HUD/BottomBar/Dash/@VBoxContainer@28	VBoxContainer		withdraw
+UILayer/HUD/BottomBar/Dash/@VBoxContainer@28/@Label@29	Label	DASH  [X]	withdraw
+UILayer/HUD/BottomBar/Dash/@VBoxContainer@28/@Label@29/@TextureRect@718	TextureRect		withdraw
+UILayer/HUD/BottomBar/Dash/@VBoxContainer@28/DashMeter	ProgressBar		withdraw
+LevelHolder/PrototypeWorkshop/Environment16/Instruments/Gate	Sprite2D	res://assets/art/environment16/devices/gate.png	open
+LevelHolder/PrototypeWorkshop/Player/PlayerAnimator/MotionPose	Sprite2D	res://assets/sprites/main_player/prosthesis_motion.png	dash
+LevelHolder/PrototypeWorkshop/Environment16/Instruments/Wake	Sprite2D	res://assets/art/environment16/devices/wake.png	dash
+UILayer/HUD/BottomBar/Dash/@VBoxContainer@28/@Label@29	Label	DASH STRIKE	dash
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Tap Space to take the step under the low hood.	energy-1
+UILayer/HUD/TopBar/Objective/@VBoxContainer@14/@HBoxContainer@15/EnergyCount	Label	ENERGY  1 / 4	energy-1
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Hold Space across the high dock. Shift gives you more reach.	pan-0
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Fell off the walkway	trip
+LevelHolder/PrototypeWorkshop/Environment16/Instruments/Burst	Sprite2D	res://assets/art/environment16/devices/burst.png	trip
+UILayer/HUD/TopBar/Objective/@VBoxContainer@14/@HBoxContainer@15/EnergyCount	Label	ENERGY  2 / 4	energy-2
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Take the coil up. Steer into the lit edge of the service gantry.	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@724	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@725	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@726	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@727	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@728	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@729	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@730	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@731	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@732	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@733	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@734	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@735	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@736	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@737	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@738	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@739	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@743	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@744	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@745	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@746	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@747	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@748	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@749	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@750	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@751	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@752	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@753	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@754	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@755	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@756	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@757	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@758	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@762	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@763	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@764	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@765	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@766	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@767	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@768	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@769	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@770	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@771	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@772	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@773	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@774	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@775	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@776	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@777	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@779	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@780	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@781	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@782	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@783	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@784	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@785	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@786	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@787	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@791	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@792	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@793	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@794	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@795	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@796	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@797	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@798	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@799	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@800	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@801	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@802	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@803	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@804	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@805	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@806	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@808	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@809	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@810	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@811	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@812	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@813	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@814	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@820	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@821	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@822	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@823	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@824	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@825	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@826	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@827	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@828	Sprite2D	res://assets/art/environment16/industrial/tackle.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@881	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@882	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@883	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@884	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@885	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@886	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@887	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@888	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@889	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@890	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@891	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@892	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@893	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@894	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@895	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@896	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@897	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@898	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@899	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@900	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@901	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@902	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@903	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@904	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@905	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@906	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@907	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@908	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@909	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@910	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@911	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@912	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@913	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@914	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@915	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@916	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@917	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@918	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@919	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@920	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@921	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@922	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@923	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@924	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@925	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@926	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@927	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@928	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@929	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@930	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@931	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@932	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@933	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@934	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@935	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@936	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@937	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@938	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@939	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@940	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@941	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@942	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@943	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@944	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@945	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@946	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@947	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@948	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@949	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@950	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@951	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@952	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@953	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@954	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@955	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@956	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@957	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@958	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@959	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@960	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@961	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@962	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@963	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@964	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@965	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@966	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@967	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@968	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@969	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@970	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@971	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@972	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@973	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@974	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@975	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@976	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@977	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@978	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@979	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@980	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@981	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@982	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@983	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@984	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@985	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@986	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@987	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@988	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@989	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@990	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@991	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@992	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@993	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@994	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@995	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@996	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@997	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@998	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@999	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1000	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1001	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1002	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1003	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1004	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1005	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1006	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1007	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1008	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1009	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1010	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1011	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1012	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1013	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1014	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1015	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1016	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1017	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1018	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1019	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1020	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1021	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1022	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1023	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1024	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1025	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1026	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1027	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1028	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1029	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1030	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1031	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1032	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1033	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1034	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1035	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1036	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1037	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1038	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1039	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1040	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1041	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1042	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1043	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1044	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1045	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1046	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1047	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1048	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1049	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1050	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1051	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1052	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1053	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1054	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1055	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1056	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1057	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1058	Sprite2D	res://assets/art/environment16/architecture/girder.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1059	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1060	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1061	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1062	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1063	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1064	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1065	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1066	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1067	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1068	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1069	Sprite2D	res://assets/art/environment16/architecture/glass.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1071	Sprite2D	res://assets/art/environment16/industrial/fan.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1072	Sprite2D	res://assets/art/environment16/architecture/valve.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1073	Sprite2D	res://assets/art/environment16/laboratory/tools.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1074	Sprite2D	res://assets/art/environment16/architecture/guild.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1075	Sprite2D	res://assets/art/environment16/industrial/gears.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1076	Sprite2D	res://assets/art/environment16/industrial/engine.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1077	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1078	Sprite2D	res://assets/art/environment16/laboratory/locker.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1079	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1080	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1081	Sprite2D	res://assets/art/environment16/laboratory/limb.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1082	Sprite2D	res://assets/art/environment16/devices/dial.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1083	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1084	Sprite2D	res://assets/art/environment16/laboratory/rig.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1085	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1086	Sprite2D	res://assets/art/environment16/laboratory/boiler.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1087	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1088	Sprite2D	res://assets/art/environment16/laboratory/dynamo.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1089	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1090	Sprite2D	res://assets/art/environment16/industrial/winch.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1091	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1092	Sprite2D	res://assets/art/environment16/industrial/barrel.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1093	Sprite2D		spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1094	Sprite2D	res://assets/art/environment16/architecture/valve.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1095	Sprite2D	res://assets/art/environment16/industrial/crane.png	spring
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1096	Sprite2D	res://assets/art/environment16/industrial/tank.png	spring
+UILayer/HUD/BottomBar/Dash/@VBoxContainer@28/@Label@29/@TextureRect@1097	TextureRect		spring
+UILayer/HUD/TopBar/Objective/@VBoxContainer@14/@HBoxContainer@15/EnergyCount	Label	ENERGY  3 / 4	energy-3
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Cross from the upper step, or use S and jump from the lower ledg	workshop-maintenance
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Amber shows the charge direction. Jump over it or strike as the 	workshop-drone
+LevelHolder/PrototypeWorkshop/ExitDoor/Signal	Sprite2D	res://assets/art/environment16/devices/relay.png	energy-4
+UILayer/HUD/TopBar/Objective/@VBoxContainer@14/@HBoxContainer@15/EnergyCount	Label	ENERGY  4 / 4	energy-4
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1176	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1177	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1178	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1179	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1180	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1181	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1182	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1183	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1184	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1185	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1186	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1187	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1188	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1189	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1190	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1191	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1195	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1196	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1197	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1198	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1199	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1200	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1201	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1202	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1203	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1204	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1205	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1206	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1207	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1208	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1209	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1210	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1214	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1215	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1216	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1217	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1218	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1219	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1220	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1221	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1222	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1223	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1224	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1225	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1226	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1227	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1228	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1229	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1231	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1232	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1233	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1234	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1235	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1236	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1237	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1238	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1239	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1243	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1244	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1245	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1246	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1247	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1248	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1249	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1250	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1251	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1252	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1253	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1254	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1255	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1256	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1257	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1258	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1260	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1261	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1262	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1263	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1264	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1265	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1266	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1272	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1273	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1274	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1275	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1276	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1277	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1278	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1279	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1280	Sprite2D	res://assets/art/environment16/industrial/tackle.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1333	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1334	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1335	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1336	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1337	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1338	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1339	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1340	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1341	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1342	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1343	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1344	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1345	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1346	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1347	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1348	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1349	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1350	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1351	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1352	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1353	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1354	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1355	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1356	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1357	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1358	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1359	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1360	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1361	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1362	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1363	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1364	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1365	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1366	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1367	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1368	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1369	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1370	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1371	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1372	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1373	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1374	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1375	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1376	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1377	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1378	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1379	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1380	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1381	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1382	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1383	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1384	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1385	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1386	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1387	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1388	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1389	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1390	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1391	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1392	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1393	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1394	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1395	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1396	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1397	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1398	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1399	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1400	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1401	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1402	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1403	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1404	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1405	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1406	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1407	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1408	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1409	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1410	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1411	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1412	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1413	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1414	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1415	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1416	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1417	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1418	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1419	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1420	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1421	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1422	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1423	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1424	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1425	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1426	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1427	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1428	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1429	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1430	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1431	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1432	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1433	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1434	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1435	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1436	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1437	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1438	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1439	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1440	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1441	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1442	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1443	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1444	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1445	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1446	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1447	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1448	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1449	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1450	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1451	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1452	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1453	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1454	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1455	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1456	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1457	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1458	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1459	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1460	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1461	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1462	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1463	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1464	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1465	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1466	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1467	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1468	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1469	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1470	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1471	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1472	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1473	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1474	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1475	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1476	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1477	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1478	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1479	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1480	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1481	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1482	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1483	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1484	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1485	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1486	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1487	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1488	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1489	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1490	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1491	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1492	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1493	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1494	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1495	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1496	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1497	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1498	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1499	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1500	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1501	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1502	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1503	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1504	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1505	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1506	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1507	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1508	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1509	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1510	Sprite2D	res://assets/art/environment16/architecture/girder.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1511	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1512	Sprite2D	res://assets/art/environment16/laboratory/sconce.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1513	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1514	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1515	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1516	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1517	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1518	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1519	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1520	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1521	Sprite2D	res://assets/art/environment16/architecture/glass.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1523	Sprite2D	res://assets/art/environment16/industrial/fan.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1524	Sprite2D	res://assets/art/environment16/architecture/valve.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1525	Sprite2D	res://assets/art/environment16/laboratory/tools.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1526	Sprite2D	res://assets/art/environment16/architecture/guild.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1527	Sprite2D	res://assets/art/environment16/industrial/gears.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1528	Sprite2D	res://assets/art/environment16/industrial/engine.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1529	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1530	Sprite2D	res://assets/art/environment16/laboratory/locker.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1531	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1532	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1533	Sprite2D	res://assets/art/environment16/laboratory/limb.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1534	Sprite2D	res://assets/art/environment16/devices/dial.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1535	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1536	Sprite2D	res://assets/art/environment16/laboratory/rig.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1537	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1538	Sprite2D	res://assets/art/environment16/laboratory/boiler.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1539	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1540	Sprite2D	res://assets/art/environment16/laboratory/dynamo.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1541	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1542	Sprite2D	res://assets/art/environment16/industrial/winch.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1543	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1544	Sprite2D	res://assets/art/environment16/industrial/barrel.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1545	Sprite2D		zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1546	Sprite2D	res://assets/art/environment16/architecture/valve.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1547	Sprite2D	res://assets/art/environment16/industrial/crane.png	zoom28
+LevelHolder/PrototypeWorkshop/Environment16/@Sprite2D@1548	Sprite2D	res://assets/art/environment16/industrial/tank.png	zoom28
+UILayer/HUD/BottomBar/Dash/@VBoxContainer@28/@Label@29/@TextureRect@1549	TextureRect		zoom28
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Drone hit	venting
+LevelHolder/PrototypeWorkshop/RoomUI/Bottom/Hint	Label	Back at the entrance	recovered

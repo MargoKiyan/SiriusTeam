@@ -1,0 +1,137 @@
+ПЕРШИЙ СЮЖЕТНИЙ РІВЕНЬ — КАБІНЕТ УЧЕНОГО
+Дата: 2026-11-27
+Проєкт: /Users/margokyian/main-project(67)
+Godot: 4.7.2.stable.official.ed1daf0bf; Forward+ / Metal.
+
+1. Реалізовано
+Перший рівень після New game — особистий кабінет ученого, 36 років, до створення протеза. Базова швидкість 76 px/s; на фазі опори 0.24 s вона становить 78% для м'якого кульгання. Стрибок -245 px/s: достатній для єдиної низької перешкоди. Біг, dash, атаки, заряд, лазіння та debug-здібності заблоковані лише в story_limited. Звичайний профіль персонажа інших сцен збережений.
+Вступ — затемнення та короткий рух тієї самої Camera2D (3 s), пропуск через ui_accept/jump. Короткі англійські репліки, що відповідають поточній англомовній грі; довгих блокувальних діалогів немає.
+Анімації idle, move, jump, fall існують. Окремого вихідного limp/interact немає. Limp створюється в локальній копії AnimationLibrary із тих самих шести кадрів move, без деформації та зі збереженням порядку. Таймінги: 0, .24, .36, .48, .60, .80; цикл .92 s. Під час взаємодії персонаж на .5 s зупиняється у природній idle-позі.
+
+2. Фактична структура сцени
+LabLevel (scenes/levels/world_1/area_1_lab.tscn)
+  BackgroundParallax (Parallax2D)
+    BackgroundSprite
+  Environment
+    BackgroundTileMap (TileMapLayer)
+    GroundTileMap (TileMapLayer)
+    DecorTileMap (TileMapLayer)
+    ForegroundTileMap (TileMapLayer)
+  Props
+    Desk, Computer, Workbench, ProsthesisBlueprint (Area2D + shape + Visual)
+    Chair, Documents, Equipment, SpecimenCabinet, DiagnosticMonitor
+    Signage (Label)
+  Lighting (task lamps and PointLight2D)
+  PlayerSpawn (256, 504)
+  Player (існуюча сцена персонажа з єдиною Camera2D)
+  TutorialController
+  TutorialTriggers / AfterObstacle
+  ExitDoor (Area2D + shape + Visual + Status)
+  TutorialUI (CanvasLayer; панель завдань, репліки, підказка та затемнення)
+HUD і Pause залишаються у головному MainGame/UILayer. Дублікати Player/HUD/Camera не створювались.
+Геометрія збережена у .tscn і доступна в редакторі, а не лише генерується під час гри. tools/build_office.gd відтворює сцену; не запускати поверх ручних правок без перевірки diff.
+
+3. Графічні ресурси
+Foozle_2DT0001_Science_Fiction_Labs_Tileset: level_tileset.png, full decor tiles.png, Individual_PNGs/decor_*.png, анімований Generated/foozle_control_panel.tres. Фон — наявний assets/backgrounds/lab_background.jpg (1800x1200). Персонаж — наявні ggmain.png, walk-sheet.png та Sprite2D/AnimationPlayer. Шрифт Jersey10.
+Допоміжні векторні pixel-grid деталі в assets/office/: blueprint.svg (32x32), chair.svg (24x32), documents.svg (24x12), door.svg (32x40). Вони доповнюють Foozle, а не замінюють його тайли. Початкові растрові асети не змінювалися.
+
+4. TileSet / геометрія
+Загальна сітка 64x20, 2048x640 px; безперервна підлога починається на y=512. Обидва вихідні атласи мають сітку 32x32: основний 300x300 (використана сітка 9x9; крайові 12 px не використовуються), декор 96x96 (3x3). Margins=(0,0), separation=(0,0), texture_region_size=(32,32).
+Для кімнати збережені окремі curated TileSet: office_background.tres без фізики і office_ground.tres із collision_layer=256. Source ID 0 — основний атлас; Ground source ID 1 — один ящик decor_6.png, що має фактичну непрозору область (6,19,20,13). Колізія ящика точно відповідає цій області: 20x13 px; він не є невидимим 32px блоком.
+Основні координати: (1,0)/(2,0) верх підлоги, (0,1)/(3,1) бокові краї, (1,3)/(2,3) нижні/стельові краї, (8,3) стінова панель, (6,3) вентиляція, (8,4) вертикальна труба, (7,5) горизонтальна труба. Контактний аркуш: docs/screenshots/office/atlas-coordinates.png.
+Фактичні get_used_cells(): Background=384; Ground=337; Decor=10; Foreground=3. Перевірено існування кожної atlas coordinate, ненульову alpha-площу кожного використаного тайла та відсутність physics layers у нефізичних шарах. Зіткнення лише на підлозі, стелі, бокових стінах та низькому ящику.
+
+5. Камера й паралакс
+Camera2D.zoom=(2,2), position=(56,-102), offset=(0,0), smoothing=7; limits: left=0, right=2048, top=240, bottom=564. Vertical drag вимкнений; вертикальні межі стабілізують кадр під час невисокого стрибка. Логічний viewport 1152x648, nearest filtering.
+Parallax2D: scroll_scale=(.25,.1), follow_viewport=true, ignore_camera_scroll=false, autoscroll=(0,0), repeat_size=(0,0), z_index=-100. Копій і швів від повторення немає. Масштаб розраховується з viewport/zoom, допустимого ходу камери та запасу 160 px. При штатному viewport масштаб = .613333..., розмір зображення у світі 1104x736. Позиція Sprite=(688,333.4), з урахуванням перетворення viewport у Parallax2D. Вона перераховується тільки при зміні розміру viewport, не прив'язана до персонажа через _process.
+Перевірені screen bounds фону: початок (-172,-412,2208,1472), середина (-556,-412,2208,1472), кінець (-896,-412,2208,1472). Усі повністю охоплюють 1152x648. Зворотний рух камери повертає ті самі межі. При зміщенні камери на 768 світових px фон зміщується на 384 екранних px — 0.25 від швидкості геометрії при zoom=2.
+Офіційна довідка API: https://docs.godotengine.org/en/4.6/classes/class_parallax2d.html
+
+6. Навчання та взаємодія
+TutorialController отримує сигнал фактичного переміщення story_motion після move_and_slide, сигнали Area2D та успішної взаємодії. Завдання: 32 px ліворуч, 32 px праворуч, реальний відрив після стрибка, перетин контрольної зони за ящиком після проходження над ним, desk, blueprint, досягнення дверей після попередніх шести.
+Факти зберігаються незалежно від порядку показу; рання взаємодія зі столом не губиться. Повторні дії не дублюють зарахування. Натискання в стіну не дає прогресу. Підказки беруть клавіші з InputMap, нова дія interact (E за замовчуванням) також перепризначається у Settings.
+Панель справа показує активне, сусідні та завершені завдання з галочками; анімується її прозорість. Основний HUD повністю прихований через політику рівня, але збережений; reveal_component підтримує майбутні відкриття компонентів. Під час Pause tutorial UI ховається.
+Комп'ютер і верстак мають власні короткі репліки; креслення лише започатковує дослідження, готовий протез не видається.
+
+7. Двері, перехід і Continue
+Двері заблоковані до виконання шести обов'язкових завдань. Після цього змінюють колір і напис на ACCESS GRANTED. Входження в зону запускає одну спробу завершення; подвійний перехід заблокований. Помилка запису дозволяє повтор через interact і не затемнює екран.
+Наявного наступного сюжетного рівня немає. next_scene_path і next_spawn_id навмисно порожні. Прогрес проходження записується, після чого показується пояснення; вигадану сцену або старий демонстраційний рівень не підставлено. Continue показує причину блокування.
+Коли справжня сцена буде додана, її шлях і шлях до Marker2D потрібно задати у властивостях LabLevel. Менеджер перевіряє PackedScene, Player і Marker2D; після підтвердженого збереження запускається fade 0.8 s і наявний load_level. Continue використовує той самий валідований шлях і ставить Player у Marker2D.
+
+8. Збереження
+Новий Autoload SaveManager. Окремий user://story_progress_v1.json, format_version=1. Поля: current_level, next_scene, spawn_id, tutorial_complete, completed_tasks, story_progress, unlocked_abilities, available_hud. Для кабінету prototype_planned=true, prosthesis_built=false, здібності й HUD порожні.
+Запис у .tmp, flush, перевірка JSON і байтового вмісту, .bak попередньої сумісної версії, rename і повторна перевірка кінцевого файлу. Непідтримуваний/пошкоджений формат не перезаписується. Існуючий menu_settings.cfg не зачіпається.
+
+9. Результати перевірок
+PASS office_regression: фактичний рух, перешкода, завдання поза порядком, дедуплікація, діапазон взаємодії, заблоковані здібності, правильний порядок кадрів limp, пауза, прихований HUD, блокування дверей, збереження, відмова запису, повтор запису, повторне читання новим SaveManager, захист майбутньої версії, блокування відсутнього наступного рівня.
+PASS gameplay_regression: збережені старі механіки на явно ввімкненому звичайному профілі, dash 3 s, атака, пріоритет A/D, лазіння, respawn і legacy exit.
+PASS menu_regression: меню, вкладки, Escape, пауза, скасування перепризначення клавіші.
+PASS office_visual: запуск main_game у Forward+/Metal, покриття фону на початку/в центрі/в кінці і при поверненні, перегляд скриншотів. У фінальному графічному запуску й фінальному регресійному запуску з дозволом ОС — без нових ERROR/WARNING.
+Continue перевірено тільки з тестовим призначенням на вже наявну сцену кабінету й реальним PlayerSpawn. Це перевіряє механізм завантаження, але НЕ є перевіркою відсутнього другого сюжетного рівня. Production-конфігурація залишилась порожньою. Завершений fade-перехід у справжній наступний рівень перевірити неможливо.
+Тести використовують /tmp/office-regression-save.json і прибирають його; користувацьке збереження не змінюють.
+
+10. Скриншоти
+Документаційна папка docs/screenshots/office/: start.png, research.png, exit.png, atlas-coordinates.png. Знімки — реальний рендер Godot. Для візуальної перевірки фінальної панелі office_visual програмно позначає завдання; функціональне зарахування окремо перевірено реальним рухом в office_regression.
+
+11. Відомі обмеження та невдалі проміжні перевірки
+БЛОКЕР: немає наступної сюжетної сцени та її spawn. Вихід у нове приміщення/Continue до нього не заявляються готовими.
+Окремого намальованого limp/interact немає; використано коректний retiming walk та idle для взаємодії.
+Загальний resource_integrity НЕ проходить повністю: дві старі сцени (area_template.tscn і залежний area_1.tscn) посилаються на відсутній scenes/levels/area_template.gd. Вони вже були в такому стані перед змінами, не використовуються новим рівнем і не змінені. Аудит виправлено, щоб він рахував пропущені залежності, а не повідомляв оманливі 0 failures.
+Проміжні недоліки камери/покриття фону виправлені й перевірені повторно. Помилку порівняння типів JSON при перевірці запису замінено перевіркою збереженого вмісту та структури; тест пройшов. Sandbox-only повідомлення macOS про сертифікати зникло у дозволеному фінальному запуску. Одна спроба графічного запуску була відхилена сервісом перевірки дозволів через ліміт використання; після команди користувача продовжити запуск успішно повторено.
+
+12. Файли та diff
+Нижче повний перелік змін. Unified diff: docs/audits/OFFICE_LEVEL.diff. Немає git commit/push, видалення існуючих ресурсів або змін MCP/hook-конфігурації.
+
+ЗМІНЕНО
+CLAUDE.md
+project.godot
+scenes/entities/player/player.gd
+scenes/entities/player/player_animator.gd
+scenes/game/main_game.gd
+scenes/levels/world_1/area_1_lab.tscn
+scenes/levels/world_1/lab_level.gd
+scenes/ui/hud/hud.gd
+scenes/ui/menus/main_screen.gd
+scenes/ui/menus/pause.gd
+scenes/ui/settings/settings.gd
+tests/gameplay_regression.gd
+tests/resource_integrity.gd
+
+СТВОРЕНО
+assets/office/blueprint.svg
+assets/office/blueprint.svg.import
+assets/office/chair.svg
+assets/office/chair.svg.import
+assets/office/documents.svg
+assets/office/documents.svg.import
+assets/office/door.svg
+assets/office/door.svg.import
+autoload/save_manager.gd
+autoload/save_manager.gd.uid
+docs/screenshots/.gdignore
+docs/screenshots/office/atlas-coordinates.png
+docs/screenshots/office/exit.png
+docs/screenshots/office/research.png
+docs/screenshots/office/start.png
+resources/tilesets/office_background.tres
+resources/tilesets/office_ground.tres
+scenes/levels/world_1/office/office_interactable.gd
+scenes/levels/world_1/office/office_interactable.gd.uid
+scenes/levels/world_1/office/tutorial_controller.gd
+scenes/levels/world_1/office/tutorial_controller.gd.uid
+scenes/levels/world_1/office/tutorial_ui.gd
+scenes/levels/world_1/office/tutorial_ui.gd.uid
+tests/atlas_inspect.gd
+tests/atlas_inspect.gd.uid
+tests/office_regression.gd
+tests/office_visual.gd
+tools/build_office.gd
+tools/build_office.gd.uid
+docs/audits/OFFICE_LEVEL.txt
+docs/audits/OFFICE_LEVEL.diff
+
+ФІНАЛЬНА ПЕРЕВІРКА РОБОЧОГО ПРОЄКТУ
+Після перенесення виконані office_regression, gameplay_regression, menu_regression та office_visual безпосередньо з /Users/margokyian/main-project(67). У цих чотирьох фінальних логах немає ERROR/WARNING/SCRIPT ERROR. Скриншоти в docs/screenshots/office оновлено з фінального запуску робочого проєкту.
+Під час editor --import плагін MCPRegistry повідомив про запис іншого PID редактора; це повідомлення реєстру інструментарію, а не помилка запуску рівня. Конфігурацію плагіна не змінювали.
+Godot автоматично створив додаткові UID-метадані: tests/office_regression.gd.uid, tests/office_visual.gd.uid.
+Резервна копія змінених початкових файлів: /tmp/office-before-story.

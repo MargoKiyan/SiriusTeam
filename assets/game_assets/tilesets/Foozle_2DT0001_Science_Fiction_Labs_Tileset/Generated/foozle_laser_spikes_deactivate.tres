@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bii02m61q8lfq"]
+
+[ext_resource type="Texture2D" uid="uid://gtvkqdxl6qrg" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_spikes_deactivate.png" id="1_o2mgn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krhrq"]
+atlas = ExtResource("1_o2mgn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rl2rm"]
+atlas = ExtResource("1_o2mgn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx64q"]
+atlas = ExtResource("1_o2mgn")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48r72"]
+atlas = ExtResource("1_o2mgn")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agb6l"]
+atlas = ExtResource("1_o2mgn")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dvvt"]
+atlas = ExtResource("1_o2mgn")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8e54"]
+atlas = ExtResource("1_o2mgn")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skg0f"]
+atlas = ExtResource("1_o2mgn")
+region = Rect2(224, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krhrq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rl2rm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kx64q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48r72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agb6l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dvvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8e54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skg0f")
+}],
+"loop": 0,
+"name": &"deactivate",
+"speed": 15.0
+}]

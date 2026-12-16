@@ -1,0 +1,634 @@
+[gd_scene format=3 uid="uid://2oda8n4d0vkl"]
+
+[ext_resource type="Script" uid="uid://dvxfa54m44ott" path="res://scenes/objects/trials/grapple_anchor.gd" id="anchor"]
+[ext_resource type="PackedScene" path="res://scenes/objects/trials/battery.tscn" id="cell"]
+[ext_resource type="Script" uid="uid://dttku6mhbm3rf" path="res://scenes/objects/trials/checkpoint.gd" id="checkpoint"]
+[ext_resource type="Script" uid="uid://bofwhh1t5c506" path="res://scenes/objects/trials/deck.gd" id="deck"]
+[ext_resource type="Texture2D" uid="uid://i524gj0tie6v" path="res://assets/office/door_panel.png" id="door"]
+[ext_resource type="Texture2D" uid="uid://nceb5nqostp0" path="res://assets/game_assets/tilesets/FREE DEMO industrial.png" id="industry"]
+[ext_resource type="Script" uid="uid://dk7wdnpc53isy" path="res://scenes/objects/trials/rail_lift.gd" id="lift"]
+[ext_resource type="Script" uid="uid://37qtfcmimrk2" path="res://scenes/objects/trials/spring_pad.gd" id="pad"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dvafmos2khn4f" path="res://scenes/objects/trials/pulse_plate.gd" id="pulse"]
+[ext_resource type="Texture2D" uid="uid://dbr6kykekbmue" path="res://assets/trials/shaft_wall.png" id="shaft_wall"]
+[ext_resource type="Script" uid="uid://dnuq5kwg72djj" path="res://scenes/levels/world_1/trials/trial_level.gd" id="trial"]
+[ext_resource type="StyleBox" path="res://resources/themes/wall_plate.tres" id="wall_plate"]
+
+[sub_resource type="RectangleShape2D" id="Box168x40"]
+size = Vector2(168, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_BreakerDeck"]
+size = Vector2(146, 37)
+
+[sub_resource type="RectangleShape2D" id="Shape_UpperCatwalk"]
+size = Vector2(124, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_ReturnStep"]
+size = Vector2(42, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_CableShelf"]
+size = Vector2(46, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_OutputDeck"]
+size = Vector2(156, 52)
+
+[sub_resource type="RectangleShape2D" id="Shape_FinalDeck"]
+size = Vector2(104, 52)
+
+[sub_resource type="RectangleShape2D" id="Shape_UpperExit"]
+size = Vector2(76, 42)
+
+[sub_resource type="RectangleShape2D" id="Box136x15"]
+size = Vector2(136, 15)
+
+[sub_resource type="RectangleShape2D" id="Shape_RelayDeck"]
+size = Vector2(94, 29)
+
+[sub_resource type="RectangleShape2D" id="Box16x380"]
+size = Vector2(16, 380)
+
+[sub_resource type="RectangleShape2D" id="Box22x32"]
+size = Vector2(22, 32)
+
+[sub_resource type="RectangleShape2D" id="Box54x23"]
+size = Vector2(54, 23)
+
+[sub_resource type="RectangleShape2D" id="Box68x23"]
+size = Vector2(68, 23)
+
+[sub_resource type="RectangleShape2D" id="Box37x58"]
+size = Vector2(37, 58)
+
+[sub_resource type="RectangleShape2D" id="Box38x58"]
+size = Vector2(38, 58)
+
+[sub_resource type="RectangleShape2D" id="Box24x5"]
+size = Vector2(24, 5)
+
+[sub_resource type="RectangleShape2D" id="Box136x8"]
+size = Vector2(136, 8)
+
+[sub_resource type="RectangleShape2D" id="Box52x9"]
+size = Vector2(52, 9)
+
+[sub_resource type="RectangleShape2D" id="Box37x52"]
+size = Vector2(37, 52)
+
+[sub_resource type="StyleBoxFlat" id="HintPanel"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.082, 0.119, 0.131, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48, 0.32, 0.22, 1)
+
+[node name="PowerShaft" type="Node2D" unique_id=1203572786]
+script = ExtResource("trial")
+chapter = 3
+room_width = 1056
+arrival_hint = "Assistant: The lift is out. Borrow my reel. Hold {charge} at the ring, then release."
+
+[node name="Surroundings" type="Node2D" parent="." unique_id=473007241]
+z_index = -5
+texture_filter = 1
+
+[node name="Interior" type="Sprite2D" parent="Surroundings" unique_id=1952765577]
+position = Vector2(0, -200)
+texture = ExtResource("shaft_wall")
+centered = false
+
+[node name="LiftRail" type="Polygon2D" parent="Surroundings" unique_id=310269250]
+color = Color(0.31373, 0.33725, 0.37647, 1)
+polygon = PackedVector2Array(699, 134, 869, 87, 871, 93, 699, 140)
+
+[node name="LiftRailShine" type="Polygon2D" parent="Surroundings" unique_id=686582032]
+color = Color(0.40784, 0.50196, 0.54118, 1)
+polygon = PackedVector2Array(699, 134, 869, 87, 869, 88, 699, 136)
+
+[node name="GuardRail0" type="Polygon2D" parent="Surroundings" unique_id=1679012984]
+color = Color(0.16863, 0.25098, 0.31373, 1)
+polygon = PackedVector2Array(705, 134, 708, 134, 708, 202, 705, 202)
+
+[node name="GuardRail1" type="Polygon2D" parent="Surroundings" unique_id=1123340928]
+color = Color(0.16863, 0.25098, 0.31373, 1)
+polygon = PackedVector2Array(779, 114, 783, 114, 783, 202, 779, 202)
+
+[node name="GuardRail2" type="Polygon2D" parent="Surroundings" unique_id=1109577162]
+color = Color(0.16863, 0.25098, 0.31373, 1)
+polygon = PackedVector2Array(861, 91, 865, 91, 865, 202, 861, 202)
+
+[node name="Architecture" type="Node2D" parent="." unique_id=1975429310]
+
+[node name="EntryDeck" type="StaticBody2D" parent="Architecture" unique_id=2007267189]
+position = Vector2(0, 160)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(168, 40)
+finish = 1
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/EntryDeck" unique_id=1635762073]
+position = Vector2(84, 20)
+shape = SubResource("Box168x40")
+
+[node name="BreakerDeck" type="StaticBody2D" parent="Architecture" unique_id=1632771832]
+position = Vector2(197, 144)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(146, 37)
+finish = 1
+mark_left_edge = true
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/BreakerDeck" unique_id=1332578353]
+position = Vector2(73, 18.5)
+shape = SubResource("Shape_BreakerDeck")
+
+[node name="UpperCatwalk" type="StaticBody2D" parent="Architecture" unique_id=741166616]
+position = Vector2(424, 29)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(124, 8)
+finish = 1
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/UpperCatwalk" unique_id=1740661826]
+position = Vector2(62, 4)
+shape = SubResource("Shape_UpperCatwalk")
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="ReturnStep" type="StaticBody2D" parent="Architecture" unique_id=978177202]
+position = Vector2(526, 75)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(42, 8)
+finish = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/ReturnStep" unique_id=1438825220]
+position = Vector2(21, 4)
+shape = SubResource("Shape_ReturnStep")
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="CableShelf" type="StaticBody2D" parent="Architecture" unique_id=533570152]
+position = Vector2(592, 44)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(46, 8)
+finish = 1
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/CableShelf" unique_id=1726418095]
+position = Vector2(23, 4)
+shape = SubResource("Shape_CableShelf")
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="OutputDeck" type="StaticBody2D" parent="Architecture" unique_id=1542112499]
+position = Vector2(560, 120)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(156, 52)
+finish = 1
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/OutputDeck" unique_id=1367626021]
+position = Vector2(78, 26)
+shape = SubResource("Shape_OutputDeck")
+
+[node name="FinalDeck" type="StaticBody2D" parent="Architecture" unique_id=1231125035]
+position = Vector2(858, 86)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(104, 52)
+finish = 1
+mark_left_edge = true
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/FinalDeck" unique_id=961907597]
+position = Vector2(52, 26)
+shape = SubResource("Shape_FinalDeck")
+
+[node name="UpperExit" type="StaticBody2D" parent="Architecture" unique_id=1342322647]
+position = Vector2(980, 57)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(76, 42)
+finish = 1
+mark_left_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/UpperExit" unique_id=738436458]
+position = Vector2(38, 21)
+shape = SubResource("Shape_UpperExit")
+
+[node name="PitFloor" type="StaticBody2D" parent="Architecture" unique_id=1191823174]
+position = Vector2(712, 224)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(136, 15)
+finish = 1
+metadata/dangerous_lip = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/PitFloor" unique_id=480358641]
+position = Vector2(68, 7.5)
+shape = SubResource("Box136x15")
+
+[node name="RelayDeck" type="StaticBody2D" parent="Architecture" unique_id=1938512483]
+position = Vector2(357, 112)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(94, 29)
+finish = 1
+mark_left_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/RelayDeck" unique_id=855320124]
+position = Vector2(47, 14.5)
+shape = SubResource("Shape_RelayDeck")
+
+[node name="LeftBulkhead" type="StaticBody2D" parent="Architecture" unique_id=1836535671]
+position = Vector2(-16, -180)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(16, 380)
+finish = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/LeftBulkhead" unique_id=376461383]
+position = Vector2(8, 190)
+shape = SubResource("Box16x380")
+
+[node name="RightBulkhead" type="StaticBody2D" parent="Architecture" unique_id=143296822]
+position = Vector2(1056, -180)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(16, 380)
+finish = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/RightBulkhead" unique_id=995806788]
+position = Vector2(8, 190)
+shape = SubResource("Box16x380")
+
+[node name="Scenery" type="Node2D" parent="." unique_id=1163840265]
+z_index = -1
+
+[node name="SpareCrate" type="Sprite2D" parent="Scenery" unique_id=1523318107]
+modulate = Color(0.52549, 0.62745, 0.63529, 1)
+position = Vector2(1029, 47)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("industry")
+region_enabled = true
+region_rect = Rect2(0, 160, 32, 32)
+
+[node name="RoomSign" type="Label" parent="Scenery" unique_id=1820085200]
+texture_filter = 1
+offset_left = 73.0
+offset_top = 9.0
+offset_right = 339.0
+offset_bottom = 47.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "POWER SHAFT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PulseSign" type="Label" parent="Scenery" unique_id=425080810]
+texture_filter = 1
+offset_left = 226.0
+offset_top = 66.0
+offset_right = 383.0
+offset_bottom = 96.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "BREAKER A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpperSign" type="Label" parent="Scenery" unique_id=151695296]
+texture_filter = 1
+offset_left = 410.0
+offset_top = -59.0
+offset_right = 600.0
+offset_bottom = -30.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "CABLE GANTRY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FinalPulseSign" type="Label" parent="Scenery" unique_id=357093638]
+texture_filter = 1
+offset_left = 588.0
+offset_top = 5.0
+offset_right = 746.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "BREAKER B"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RailSign" type="Label" parent="Scenery" unique_id=355463855]
+texture_filter = 1
+offset_left = 729.0
+offset_top = 34.0
+offset_right = 893.0
+offset_bottom = 64.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "TRANSFER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=329596070]
+z_index = 1
+
+[node name="BreakerApproach" type="Area2D" parent="Checkpoints" unique_id=1230628854]
+position = Vector2(220, 144)
+collision_layer = 0
+monitorable = false
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/BreakerApproach" unique_id=612403943]
+position = Vector2(0, -13)
+shape = SubResource("Box22x32")
+
+[node name="ReturnPoint" type="Marker2D" parent="Checkpoints/BreakerApproach" unique_id=1872807539]
+position = Vector2(0, -10)
+
+[node name="Relay" type="Area2D" parent="Checkpoints" unique_id=674109009]
+position = Vector2(380, 112)
+collision_layer = 0
+monitorable = false
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Relay" unique_id=210576613]
+position = Vector2(0, -13)
+shape = SubResource("Box22x32")
+
+[node name="ReturnPoint" type="Marker2D" parent="Checkpoints/Relay" unique_id=63659666]
+position = Vector2(0, -10)
+
+[node name="Transfer" type="Area2D" parent="Checkpoints" unique_id=863493257]
+position = Vector2(689, 120)
+collision_layer = 0
+monitorable = false
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Transfer" unique_id=993311710]
+position = Vector2(0, -13)
+shape = SubResource("Box22x32")
+
+[node name="ReturnPoint" type="Marker2D" parent="Checkpoints/Transfer" unique_id=862252728]
+position = Vector2(0, -10)
+
+[node name="PulsePlates" type="Node2D" parent="." unique_id=278570338]
+z_index = 1
+
+[node name="BreakerPulse" type="Area2D" parent="PulsePlates" unique_id=705724823]
+position = Vector2(270, 144)
+collision_layer = 0
+monitorable = false
+script = ExtResource("pulse")
+width = 54.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PulsePlates/BreakerPulse" unique_id=1643904373]
+position = Vector2(0, -11.5)
+shape = SubResource("Box54x23")
+
+[node name="OutputPulse" type="Area2D" parent="PulsePlates" unique_id=1829678539]
+position = Vector2(640, 120)
+collision_layer = 0
+monitorable = false
+script = ExtResource("pulse")
+width = 68.0
+phase_offset = 1.42
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PulsePlates/OutputPulse" unique_id=1892356509]
+position = Vector2(0, -11.5)
+shape = SubResource("Box68x23")
+
+[node name="Cells" type="Node2D" parent="." unique_id=499431391]
+z_index = 1
+
+[node name="Cell1" parent="Cells" unique_id=1833954362 instance=ExtResource("cell")]
+position = Vector2(105, 149)
+metadata/recovery_hint = "Ride the lift back. The missing cell is on the entrance deck."
+
+[node name="Cell2" parent="Cells" unique_id=184631570 instance=ExtResource("cell")]
+position = Vector2(379, 101)
+metadata/recovery_hint = "The second cell sits on the landing above Breaker A."
+
+[node name="Cell3" parent="Cells" unique_id=1239692684 instance=ExtResource("cell")]
+position = Vector2(493, 18)
+metadata/recovery_hint = "From the left of Breaker B, jump back up the two cable landings."
+
+[node name="Cell4" parent="Cells" unique_id=638786212 instance=ExtResource("cell")]
+position = Vector2(922, 75)
+metadata/recovery_hint = "The last cell is on the deck just left of the exit."
+
+[node name="Hints" type="Node2D" parent="." unique_id=2122587147]
+
+[node name="Breaker" type="Area2D" parent="Hints" unique_id=236585587]
+position = Vector2(224, 144)
+collision_layer = 0
+monitorable = false
+metadata/hint = "Cross on green. Stop on the dry lip, then jump up to the relay."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hints/Breaker" unique_id=284607720]
+position = Vector2(0, -25)
+shape = SubResource("Box37x58")
+
+[node name="OutputApproach" type="Area2D" parent="Hints" unique_id=804255227]
+position = Vector2(580, 120)
+collision_layer = 0
+monitorable = false
+metadata/hint = "Cross on green, or use the cable shelf to land beyond the breaker."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hints/OutputApproach" unique_id=1451571351]
+position = Vector2(0, -25)
+shape = SubResource("Box37x58")
+
+[node name="Transfer" type="Area2D" parent="Hints" unique_id=334319288]
+position = Vector2(705, 120)
+collision_layer = 0
+monitorable = false
+metadata/hint = "Step on when the lift turns green. Ride it to the higher dock."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hints/Transfer" unique_id=717089612]
+position = Vector2(0, -25)
+shape = SubResource("Box38x58")
+
+[node name="LiftCoil" type="Area2D" parent="." unique_id=983844848]
+z_index = 1
+position = Vector2(417, 112)
+collision_layer = 0
+monitorable = false
+script = ExtResource("pad")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LiftCoil" unique_id=1960645347]
+position = Vector2(0, -3)
+shape = SubResource("Box24x5")
+
+[node name="LiftLabel" type="Label" parent="." unique_id=15695015]
+texture_filter = 1
+offset_left = 380.0
+offset_top = 72.0
+offset_right = 492.0
+offset_bottom = 102.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "LIFT COIL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PitHazard" type="Area2D" parent="." unique_id=196314559]
+position = Vector2(780, 227)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PitHazard" unique_id=384057825]
+shape = SubResource("Box136x8")
+
+[node name="RailLift" type="AnimatableBody2D" parent="." unique_id=2093218138]
+z_index = 1
+position = Vector2(726, 119)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("lift")
+travel = Vector2(123, -34)
+travel_time = 1.0
+dwell_time = 0.74
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RailLift" unique_id=2030747359]
+position = Vector2(0, 4.5)
+shape = SubResource("Box52x9")
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="Deck" type="Node2D" parent="RailLift" unique_id=2077320213]
+position = Vector2(-26, 0)
+script = ExtResource("deck")
+size = Vector2(52, 9)
+finish = 1
+
+[node name="ExitDoor" type="Area2D" parent="." unique_id=674656587]
+position = Vector2(1007, 57)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=2039139794]
+position = Vector2(0, -19)
+shape = SubResource("Box37x52")
+
+[node name="Visual" type="Sprite2D" parent="ExitDoor" unique_id=863441863]
+position = Vector2(0, -25)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("door")
+
+[node name="Status" type="Label" parent="ExitDoor" unique_id=1106261701]
+texture_filter = 1
+offset_left = -35.0
+offset_top = -56.0
+offset_right = 105.0
+offset_bottom = -26.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.7098, 0.89412, 0.86667, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "EXIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PracticeAnchor" type="Node2D" parent="." unique_id=1053055005]
+position = Vector2(112, 63)
+script = ExtResource("anchor")
+
+[node name="GantryAnchor" type="Node2D" parent="." unique_id=1642388403]
+position = Vector2(470, -34)
+script = ExtResource("anchor")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1491162996]
+position = Vector2(52, 151)
+
+[node name="Player" parent="." unique_id=703133402 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(52, 151)
+fall_limit_y = 700.0
+
+[node name="RoomUI" type="CanvasLayer" parent="." unique_id=1885925186]
+layer = 9
+
+[node name="Flash" type="ColorRect" parent="RoomUI" unique_id=1308458646]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.74, 0.16, 0.19, 0)
+
+[node name="Bottom" type="PanelContainer" parent="RoomUI" unique_id=1269998326]
+anchors_preset = -1
+anchor_left = 0.24
+anchor_top = 1.0
+anchor_right = 0.76
+anchor_bottom = 1.0
+offset_top = -86.0
+offset_bottom = -26.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HintPanel")
+
+[node name="Hint" type="Label" parent="RoomUI/Bottom" unique_id=1461002504]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FallbackHUD" type="Label" parent="RoomUI" unique_id=696753783]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26

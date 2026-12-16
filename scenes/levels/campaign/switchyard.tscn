@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://6xushnw1mflw"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/switchyard_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=358484614]
+script = ExtResource("room")
+title = "4 / SWITCHYARD"
+lesson = "Take the rings or the lower carriers. The last step needs a dash across the broken conveyor."
+line = "Past the sorting yard, the main shaft feeds straight into the uplink."
+theme_id = 3
+bounds = Rect2(0, -204, 949, 519)
+kill_y = 252
+decks = Array[Rect2]([Rect2(0, 154, 147, 37), Rect2(526, 135, 137, 40), Rect2(827, 104, 122, 33)])
+ledges = Array[Rect2]([Rect2(291, 103, 112, 8), Rect2(319, 169, 99, 8), Rect2(462, 168, 58, 8)])
+return_shelves = Array[Rect2]([Rect2(691, 182, 64, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(321, 103), Vector2(566, 135)])
+anchors = Array[Vector2]([Vector2(200, 18), Vector2(428, -10)])
+pulses = Array[Vector3]([Vector3(603, 135, 30)])
+lifts = Array[Vector4]([Vector4(130, 153, 274, 168), Vector4(378, 166, 482, 147)])
+door_at = Vector2(899, 104)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1638226177]
+position = Vector2(42, 145)
+
+[node name="Player" parent="." unique_id=633757428 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(42, 145)
+fall_limit_y = 402

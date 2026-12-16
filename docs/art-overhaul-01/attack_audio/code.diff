@@ -1,0 +1,60 @@
+--- a/scenes/game/soundscape.gd
++++ b/scenes/game/soundscape.gd
+@@ -1,6 +1,13 @@
+ extends Node
+ 
++const SWINGS := ["swing_1", "swing_2", "swing_3"]
++var next_swing := 0
++
+ const CUES := {
++	"swing_1": preload("res://assets/audio/swing_1.wav"),
++	"swing_2": preload("res://assets/audio/swing_2.wav"),
++	"swing_3": preload("res://assets/audio/swing_3.wav"),
++	"blaster": preload("res://assets/audio/pulse_blaster.wav"),
+ 	"step": preload("res://assets/audio/step.wav"),
+ 	"switch": preload("res://assets/audio/switch.wav"),
+ 	"thrust": preload("res://assets/audio/thrust.wav"),
+@@ -87,6 +94,10 @@
+ 	music.volume_linear = 0.0
+ 	music.play()
+ 
++func swing() -> void:
++	cue(SWINGS[next_swing], -9.0)
++	next_swing = (next_swing + 1) % SWINGS.size()
++
+ func cue(id: String, gain := -8.0, pitch := 1.0) -> void:
+ 	for voice in voices:
+ 		if not voice.playing:
+--- a/scenes/entities/player/player.gd
++++ b/scenes/entities/player/player.gd
+@@ -259,7 +259,6 @@
+ 	grapple.release(false)
+ 	wall_climb = false
+ 	attack_animation = hand_animation
+-	Global.audio.cue("thrust", -11.0, 1.4)
+ 	is_attacking = true
+ 	attack_timer = 0.0
+ 
+@@ -280,6 +279,8 @@
+ 			firing = false
+ 			is_attacking = false
+ 		return
++	if previous_time == 0.0:
++		Global.audio.swing()
+ 	if attack_timer >= hit_start * duration_scale and previous_time < hit_end * duration_scale:
+ 		var origin := global_position + Vector2(0, -8)
+ 		var query = PhysicsShapeQueryParameters2D.new()
+--- a/scenes/levels/house/house.gd
++++ b/scenes/levels/house/house.gd
+@@ -189,7 +189,10 @@
+ 	bolt.velocity = aim*(360 if friendly else 158)
+ 	bolt.z_index = 4
+ 	add_child(bolt)
+-	Global.audio.spatial(bolt,"spring",1.62 if friendly else 0.85)
++	if friendly:
++		Global.audio.cue("blaster", -6.5)
++	else:
++		Global.audio.spatial(bolt, "spring", 0.85)
+ 	FX.burst(self,at,Color("ffd486"),0.42)
+ 
+ func impact(point: Vector2) -> void:

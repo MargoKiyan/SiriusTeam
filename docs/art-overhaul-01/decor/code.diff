@@ -1,0 +1,426 @@
+--- a/scenes/levels/campaign/instruments.gd
++++ b/scenes/levels/campaign/instruments.gd
+@@ -83,17 +83,9 @@
+ 		wake.offset_right = 0
+ 		wake.offset_top = -8
+ 		wake.offset_bottom = 8
+-		var old_fill: StyleBox = hud.dash_bar.get_theme_stylebox("fill")
+-		var had_fill: bool = hud.dash_bar.has_theme_stylebox_override("fill")
+-		var fill := StyleBoxTexture.new()
+-		fill.texture = _region(WAKE,Rect2(0,0,48,16))
+-		fill.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+-		hud.dash_bar.add_theme_stylebox_override("fill",fill)
+ 		restored.append(func():
+ 			if is_instance_valid(count):
+ 				count.texture = old
+-				if had_fill: hud.dash_bar.add_theme_stylebox_override("fill",old_fill)
+-				else: hud.dash_bar.remove_theme_stylebox_override("fill")
+ 			if is_instance_valid(wake): wake.queue_free())
+ 
+ func _first_rooms() -> void:
+--- a/scenes/levels/campaign/city_detail.gd
++++ b/scenes/levels/campaign/city_detail.gd
+@@ -1,28 +1,50 @@
+ extends "res://scenes/levels/campaign/atelier.gd"
+ 
+-# Props are ordered from the entrance through the middle stations to dispatch.
+-const BAYS := {
+-	"calibration":["bench","dial","rig","tools"],
+-	"load_frame":["rig","piston","tackle","winch"],
+-	"test_bay":["locker","terminal","gears","guild"],
+-	"area_3":["winding","boiler","valve","tank"],
+-	"lift_well":["tackle","winch","stacks","valve"],
+-	"counterweight":["gears","tackle","winch","engine"],
+-	"bus_bars":["dynamo","isolator","winding","turbine"],
+-	"windbreak":["lamp","tower","guild","regulator"],
+-	"west_truss":["tower","winch","lamp","bridge"],
+-	"skybridge":["regulator","lamp","bridge","stacks"],
+-	"gale_deck":["stacks","turbine","tower","lamp"],
+-	"sorting_floor":["barrel","locker","records","crate"],
+-	"switchyard":["winch","turbine","boiler","tackle"],
+-	"press_line":["piston","engine","valve","rig"],
+-	"rolling_mill":["turbine","gears","engine","stacks"],
+-	"signal_vault":["wireless","records","winding","clock"],
+-	"watch_room":["regulator","desk","terminal","guild"],
+-	"return_loop":["clock","valve","dynamo","winding"],
+-	"crown_channel":["winding","tower","isolator","regulator"],
+-	"uplink":["wireless","terminal","tower","dynamo"]
++# Individual elevations in room coordinates. Furniture uses the actual deck top.
++# Wall fixtures have their own clear bays, independent of platform count.
++const ELEVATIONS := {
++	"calibration":[["bench",92,156],["plan",90,100],["tools",242,50],["fan",420,83],["glass",536,35],["locker",765,148]],
++	"load_frame":[["valve",35,153],["rig",87,153],["guild",196,65],["tackle",430,36],["gears",526,15],["barrel",709,135]],
++	"test_bay":[["locker",96,146],["tools",95,70],["glass",230,74],["glass",271,74],["fan",365,47],["guild",531,49],["terminal",622,140]],
++	"area_3":[["valve",35,160],["dial",61,53],["fan",251,58],["gears",365,9],["glass",556,-15],["fan",687,13],["valve",878,86]],
++	"lift_well":[["winch",82,205],["tackle",83,101],["fan",285,24],["dial",438,-5],["gears",542,-62],["valve",693,-76]],
++	"counterweight":[["gears",80,123],["barrel",104,204],["tackle",254,36],["guild",421,9],["fan",571,-68],["locker",696,-15]],
++	"bus_bars":[["dynamo",104,146],["dial",91,74],["fan",281,58],["guild",446,40],["gears",701,23],["glass",954,-15],["locker",1062,88]],
++	"windbreak":[["lamp",81,150],["crate",422,120],["tower",687,153]],
++	"west_truss":[["tower",105,156],["barrel",563,131],["lamp",646,90]],
++	"skybridge":[["lamp",102,132],["stacks",690,117]],
++	"gale_deck":[["stacks",87,150],["barrel",519,111],["lamp",970,96]],
++	"sorting_floor":[["crate",82,160],["barrel",109,160],["guild",104,80],["glass",288,48],["glass",330,48],["gears",520,26],["locker",719,106]],
++	"switchyard":[["boiler",81,154],["dial",72,61],["tackle",294,21],["fan",508,22],["tools",660,47],["crate",851,104]],
++	"press_line":[["engine",90,161],["tools",82,72],["glass",312,54],["gears",449,66],["fan",639,65],["barrel",780,108]],
++	"rolling_mill":[["valve",99,150],["tools",93,61],["gears",437,35],["fan",569,15],["glass",716,39],["crate",770,95]],
++	"signal_vault":[["guild",55,59],["terminal",109,155],["records",282,128],["clock",211,29],["amber",460,85],["desk",647,104]],
++	"watch_room":[["desk",90,147],["regulator",89,84],["amber",166,78],["guild",275,56],["records",353,132]],
++	"return_loop":[["clock",72,72],["desk",108,158],["amber",189,75],["guild",310,-4],["drapes",493,117],["amber",586,69],["terminal",669,90]],
++	"crown_channel":[["planter",100,154],["amber",88,78],["guild",205,38],["clock",302,-17],["drapes",449,65],["amber",631,-22],["crate",740,13]],
++	"uplink":[["desk",89,154],["plan",95,88],["amber",245,52],["guild",436,57],["clock",628,21],["records",859,132],["amber",1043,31]]
+ }
++
++# Sconces on masonry only. Exterior lighting is freestanding.
++const SCONCES := {
++	"calibration":[[46,87],[306,23],[690,70]],
++	"load_frame":[[56,56],[324,-23],[638,23]],
++	"test_bay":[[51,81],[154,73],[474,39]],
++	"area_3":[[155,85],[313,54],[515,-44],[839,25]],
++	"lift_well":[[42,133],[223,32],[359,-16],[632,-137]],
++	"counterweight":[[121,118],[362,5],[651,-67]],
++	"bus_bars":[[143,75],[337,55],[772,25],[1022,-29]],
++	"sorting_floor":[[57,86],[183,66],[423,31],[687,32]],
++	"switchyard":[[127,75],[350,35],[562,57],[791,31]],
++	"press_line":[[38,89],[160,71],[584,67],[749,32]],
++	"rolling_mill":[[49,79],[158,79],[484,70],[670,35]],
++	"signal_vault":[[176,58],[330,54],[561,47]],
++	"watch_room":[[44,77],[130,77],[316,54],[392,54]],
++	"return_loop":[[119,73],[345,-8],[403,74],[542,72],[639,18]],
++	"crown_channel":[[47,72],[132,72],[343,-30],[559,6]],
++	"uplink":[[53,81],[139,81],[317,35],[785,52],[960,61]]
++}
++
+ var falling: Array[Node2D] = []
+ var house := false
+ var shaft := false
+@@ -51,9 +73,15 @@
+ 			_suspend(child.position-Vector2(0,6),-27 if house else -280)
+ 		if child.is_in_group("route_lift") or child.name == &"RailLift":
+ 			var start: Vector2 = child.position+Vector2(child.lamp_center,4)
+-			var steps := ceili(child.travel.length()/8.0)
+-			for i in range(steps+1):
+-				_put("trolley",start.x+child.travel.x*i/steps,start.y+child.travel.y*i/steps,-32,Color("696681"))
++			var guide := Line2D.new()
++			guide.points = PackedVector2Array([start,start+child.travel])
++			guide.width = 3
++			guide.texture = preload("res://assets/art/environment16/motion/braid.png")
++			guide.texture_repeat = TEXTURE_REPEAT_ENABLED
++			guide.texture_mode = Line2D.LINE_TEXTURE_TILE
++			guide.modulate = Color("90859b")
++			guide.z_index = -32
++			add_child(guide)
+ 	var devices := preload("res://scenes/levels/campaign/instruments.gd").new()
+ 	devices.name = "Instruments"
+ 	add_child(devices)
+@@ -79,60 +107,66 @@
+ 		room.get_node("ExitDoor/Status").hide()
+ 	else:
+ 		floors = room.decks
+-		if room.switch_at.is_finite(): lever = _put("lever",room.switch_at.x,room.switch_at.y,-4)
++		if room.switch_at.is_finite(): lever = _put("lever",room.switch_at.x+15 if key=="sorting_floor" else room.switch_at.x,room.switch_at.y,-4)
+ 		if room.relay_at.is_finite():
+ 			sender = _put("wireless",room.relay_at.x,room.relay_at.y,-4)
+-			beacon = _put("winding",room.relay_at.x,room.relay_at.y-40,-8)
++			beacon = _put("winding",room.relay_at.x,room.relay_at.y-32,-8)
+ 		for point in room.chargers:
+-			var charge := _put("winding",point.x,point.y+12,1)
++			_suspend(point-Vector2(0,10),top)
++			var charge := _put("winding",point.x,point.y+12,-4)
+ 			var loop := charge.create_tween().set_loops()
+ 			loop.tween_property(charge,"modulate",Color("72e7cb"),0.45)
+ 			loop.tween_property(charge,"modulate",Color.WHITE,0.45)
+-	light = _put("sconce",room.door.position.x-21,room.door.position.y-24,-4)
++	# Mount the status lens on the lintel, including outdoor exits with no wall.
++	light = Sprite2D.new()
++	light.texture = preload("res://assets/art/environment16/devices/relay.png")
++	light.region_enabled = true
++	light.region_rect = Rect2(3,0,7,7)
++	light.position = room.door.position - Vector2(0,47 if shaft else 31)
++	light.z_index = -4
++	add_child(light)
+ 	if district != 2:
+ 		var tint: Color = [Color("787994"),Color("535d7a"),Color.WHITE,Color("74576a"),Color("68627d")][district]
+ 		_walls(-32,top-32,ceili(width/32.0)+2,ceili(bounds.size.y/32.0)+3,[0,3,1,1,0][district],tint,5)
+-		for y in range(top+60,bottom,144):
++		# Keep mouldings away from the interactable strip at deck height.
++		for y in [top+26,bottom-64]:
+ 			_course([10,8,6,6,10][district],Vector2(0,y),width,-40,Color("867c88"))
+-		var pitch: int = [184,158,180,210,168][district]
+-		for x in range(16,width,pitch):
+-			_column("pier" if district==4 else "girder",x,bottom,ceili(bounds.size.y/32.0))
+-			for y in range(top+120,bottom,144):
+-				if district==1:
+-					_put("valve",x+35,y,-35,Color("8688a4"))
+-					_put("turbine",x+103,y,-37,Color("777992"))
+-				else:
+-					if key in ["watch_room","test_bay","rolling_mill"] and x < 220:
+-						_put("regulator",x+88,y,-37,Color("998c91"))
+-						continue
+-					for dx in [65,110]:
+-						_put("amber" if district==4 else "glass",x+dx,y,-38,Color("9291ab"))
+-	var bay: Array = BAYS[key]
+-	for i in floors.size():
+-		var deck: Rect2 = floors[i]
+-		var x := roundi(deck.get_center().x)
+-		var y := roundi(deck.position.y)
+-		if deck.size.x < 38: continue
++		if district == 1:
++			_course(8,Vector2(0,top+99),width,-42,Color("696777"),8)
++		var previous := 12
++		for x in range(176,width-76,192):
++			for shift in [0,24,-24,48,-48,72,-72]:
++				var axis: int = x+shift
++				if axis-previous < 108 or width-axis < 75: continue
++				if not _clear_post(axis): continue
++				previous = axis
++				_column("pier" if district==4 else "girder",axis,bottom,ceili(bounds.size.y/32.0))
++				break
++		_column("pier" if district==4 else "girder",12,bottom,ceili(bounds.size.y/32.0))
++	for deck: Rect2 in floors:
++		if deck.size.x < 38 or deck.size.y < 16: continue
+ 		var support := "pier" if district in [2,4] else "girder"
+-		for side in [-1,1]:
+-			var foot := roundi(x+side*maxf(0,deck.size.x*0.5-18))
+-			_column(support,foot,bottom, maxi(1,ceili((bottom-y-16)/32.0)))
+-		if district == 2:
+-			_put("bridge",x,y+78,-31,Color("a99bb1"))
+-		var station: int = roundi(3.0*i/maxi(1,floors.size()-1))
+-		var prop: String = bay[station]
+-		if prop == "tackle":
+-			_suspend(Vector2(x-15,y-114),top)
+-		var high := prop in ["tools","clock","dial","guild","tackle","piston"]
+-		_put(prop,x-15,y-55 if high else y,-24,Color("aba9b6"))
+-		if deck.size.x >= 90:
+-			if district == 2:
+-				_put("lamp",x+35,y,-22)
+-				_pool(x+35,y-49,112,111,false,-23)
+-			else:
+-				_lamp(x+34,y-67)
+-				if district in [0,3]: _put("barrel",x+23,y,-14)
+-	_landmark()
++		var count := ceili((bottom-deck.end.y)/32.0)
++		var base := deck.end.y+32*count-2
++		if count < 1: continue
++		var center := deck.get_center().x
++		var spacing := deck.size.x*0.5-18
++		if deck.size.x < 85:
++			_column(support,center,base,count)
++		else:
++			for side in [-1,1]:
++				_column(support,center+side*spacing,base,count)
++		if district == 2 and deck.size.x>=120:
++			_put("bridge",center,deck.end.y+61,-30,Color("91859c"))
++	for item in ELEVATIONS[key]:
++		var id: String = item[0]
++		var x: int = item[1]
++		var y: int = item[2]
++		if id == "tackle": _suspend(Vector2(x,y-62),top)
++		if id == "lamp": _pool(x,y-49,112,111,false,-23)
++		_put(id,x,y,-24,Color.WHITE if id=="lamp" else Color("9e99ad"))
++	for point in SCONCES.get(key,[]):
++		_lamp(point[0],point[1])
+ 	if not shaft:
+ 		for hood in room.overhangs: _suspend(hood.get_center(),top)
+ 		for press in room.presses:
+@@ -143,64 +177,48 @@
+ 			vent.z_index = -7
+ 			add_child(vent)
+ 
+-# Distinct construction at each approach, placed behind the play line.
+-func _landmark() -> void:
+-	var steel := Color("92869e")
+-	match key:
+-		"calibration":
+-			_put("plan",102,85,-20)
+-			_put("limb",91,156,-18)
+-		"load_frame":
+-			_put("tackle",110,65,-32,steel)
+-			_put("valve",25,128,-32,steel)
+-		"test_bay":
+-			_put("tools",109,85,-25)
+-		"area_3", "bus_bars":
+-			_course(8,Vector2(0,22),420,-29,steel)
+-			_put("winding",127,47,-25)
+-		"lift_well":
+-			_put("tower",111,154,-35,steel)
+-			_suspend(Vector2(111,91),-255)
+-		"counterweight":
+-			_put("tackle",134,111,-25)
+-			_suspend(Vector2(134,49),-225)
+-		"windbreak","west_truss","gale_deck","skybridge":
+-			_put("stacks" if key=="skybridge" else "tower",240,267,-70,Color("686279"))
+-		"sorting_floor":
+-			_put("records",116,160,-28,steel)
+-		"switchyard":
+-			_put("tackle",136,70,-25)
+-			_suspend(Vector2(136,9),-170)
+-		"press_line","rolling_mill":
+-			_course(8,Vector2(0,18),420,-35,steel)
+-			_put("valve",115,85,-32,steel)
+-		"signal_vault":
+-			_put("records",49,155,-34,steel)
+-		"watch_room":
+-			_put("drapes",148,121,-32,steel)
+-		"return_loop":
+-			_put("turbine",112,81,-30,steel)
+-		"crown_channel":
+-			_put("lustre",121,51,-28)
+-			_pool(121,33,138,140,false,-29)
+-		"uplink":
+-			_put("wireless",93,92,-27)
+-			_put("winding",93,55,-27)
+-			_course(10,Vector2(62,92),65,-28,steel,8)
++func _clear_post(x: int) -> bool:
++	for item in ELEVATIONS[key]:
++		if absf(x-item[1]) < ART[item[0]].get_width()*0.5+12: return false
++	for point in SCONCES.get(key,[]):
++		if absf(x-point[0]) < 22: return false
++	if absf(x-room.door.position.x) < 52: return false
++	if not shaft:
++		for point in room.checkpoints + room.anchors + room.chargers:
++			if absf(x-point.x)<22: return false
++		for zone in room.pulses:
++			if x>zone.x-12 and x<zone.x+zone.z+12: return false
++		for press in room.presses:
++			if x>press.x-12 and x<press.x+press.z+12: return false
++	return true
+ 
+ func _hall() -> void:
+ 	_walls(-304,-224,33,20,5 if key=="archive" else 0,Color("635971"))
+ 	_course(10,Vector2(-304,-25),1056,-28)
+ 	_course(14,Vector2(-304,152),1056,-3)
+ 	_course(10,Vector2(-304,168),1056,-4)
+-	for x in [9,104,314,411]:
++	for x in [9,96,324,411]:
+ 		_column("pier",x,152,5)
++	for x in [126,294]:
+ 		_lamp(x,89)
+-	for x in [54,151,268,364]:
+-		_put("amber",x,73,-36,Color("ceacc0"))
+-		if key == "archive": _put("records",x,152,-20)
+-		elif key == "study": _put("drapes",x,137,-26,Color("ab869a"))
+-		else: _put("planter",x,152,-20)
++	if key != "archive":
++		for x in [162,258]:
++			_put("amber",x,72,-36,Color("ceacc0"))
++	match key:
++		"archive":
++			_put("library",48,152,-20,Color("998797"))
++			_put("clock",48,76,-26)
++			for x in [155,265]:
++				_put("records",x,152,-20,Color("a0919b"))
++				_put("guild",x,53,-26,Color("a0919b"))
++		"study":
++			for x in [48,372]:
++				_put("drapes",x,71,-26,Color("ab869a"))
++			for x in [153,267]: _put("planter",x,152,-20)
++		"vestibule":
++			_put("drapes",47,89,-30,Color("907081"))
++			_put("planter",47,152,-20)
++			_put("guild",374,70,-19)
+ 	_put("lustre",210,43,-20)
+ 	_pool(210,24,170,140,false,-23)
+ 	_put({"archive":"desk","study":"throne","vestibule":"regulator"}[key],210,152,-15)
+@@ -211,11 +229,6 @@
+ 			if section is Node2D and section.z_index <= -18 and section != wall:
+ 				section.set_meta("rest_y",section.position.y)
+ 				falling.append(section)
+-		for x in [125,295]: _put("guild",x,69,-19)
+-	elif key == "archive":
+-		for x in [78,186,238,341]: _put("library",x,152,-26,Color("8f7b87"))
+-	else:
+-		for x in [56,362]: _put("drapes",x,138,-30,Color("907081"))
+ 
+ func _process(_delta: float) -> void:
+ 	if house:
+@@ -224,7 +237,7 @@
+ 				section.position.y = float(section.get_meta("rest_y")) + roundf(room.collapse)
+ 		return
+ 	var ready_now: bool = room._exit_ready() if shaft else room._is_gate_open()
+-	light.modulate = Color("83ffbb") if ready_now else Color("ff6755")
++	light.region_rect = Rect2(51 if ready_now else 19,0,7,7)
+ 	if shaft:
+ 		room.get_node("ExitDoor/Visual").frame = 3 if ready_now else 0
+ 	if lever:
+--- a/scenes/levels/campaign/atelier.gd
++++ b/scenes/levels/campaign/atelier.gd
+@@ -207,21 +207,21 @@
+ 	for x in [17,19,21]:
+ 		for y in [5,6]:
+ 			window_wall.erase_cell(Vector2i(x,y))
+-	for x in [264,296,328,491,822,873]:
++	for x in [264,296,328,491,923]:
+ 		_put("twilight" if x<375 else "amber",x,448 if x<375 else 466,-37,Color("ccd0ea"))
+ 		if x>375: _pool(x,426,93,135,false,-42)
+ 	_course(10,Vector2(248,448),96,-36,Color("ad9b89"),6)
+ 	_put("arch",296,449,-38)
+-	for x in [109,385,571,777,945]: _lamp(x,429)
+-	for item in [["library",75,512],["chair",178,512],["clock",154,432],["apothecary",535,512],["locker",601,512],["tank",815,512],["planter",337,512],["dynamo",876,512],["valve",913,512],["limb",721,512]]:
++	for x in [109,356,571,810,949]: _lamp(x,429)
++	for item in [["chair",88,512],["clock",154,432],["apothecary",539,512],["locker",601,512],["tank",814,512],["planter",337,512],["dynamo",886,512],["limb",722,512]]:
+ 		_prop(item[0],item[1],item[2])
+ 	_put("tools",655,448)
+ 	_put("dial",604,412,-20)
+-	_put("valve",761,443,-28)
+-	_put("dial",862,399,-22)
+-	_put("library",29,512,-15,Color("b8adac"))
+-	_prop("retorts",445,512)
+-	_put("crate",400,512,-1)
++	_put("guild",737,412,-28)
++
++	_put("library",48,512,-15,Color("b8adac"))
++	_prop("retorts",451,512)
++	_put("crate",410,512,-1)
+ 	_pool(168,482,78,56,false,-12)
+ 	_pool(678,476,80,74,false,-12)
+ 	for row in [["Desk","desk",146,512],["Computer","terminal",299,512],["Workbench","bench",663,512],["ProsthesisBlueprint","plan",720,466]]:
+@@ -242,32 +242,26 @@
+ 	_walls(-32,-224,34,16,1,Color("666683"),3)
+ 	for y in [-121,36,207]:
+ 		_course(6,Vector2(-32,y),1088,-29,Color("787786"))
+-	for x in [15,220,421,627,831,1011]:
++	for x in [13,263,419,639,855,1014]:
+ 		_column("girder",x,226,14)
+-		_lamp(x,95)
+-	for x in [60,108,322,366,480,529,735,782,930]:
+-		_put("glass",x,104,-37,Color("8990b5"))
+-	_course(8,Vector2(0,16),1024,-26,Color("af9b91"))
+-	_put("fan",162,68,-35,Color("858498"))
+-	_put("valve",33,160,-20)
+-	_put("tools",166,88,-19)
+-	_put("guild",246,87,-23)
+-	_put("gears",616,155,-36,Color("696b8c"))
+-	_put("engine",898,185,-36,Color("797c99"))
+-	_prop("locker",53,160)
+-	_pool(119,128,100,92,false,-14)
++	for x in [43,239,389,560,757,921]:
++		_lamp(x,83)
++	for x in [76,113,319,355,685,724,887]:
++		_put("glass",x,88,-37,Color("8990b5"))
++	_course(8,Vector2(0,8),1024,-26,Color("af9b91"))
++	_put("tools",194,82,-19)
++	_put("guild",286,80,-23)
++	_prop("locker",36,160)
++	_pool(106,128,100,92,false,-14)
+ 	_sprite(room.get_node("Workbench/Panel"),"bench",106,160,-9,Color.WHITE)
+ 	room.get_node("Workbench/Status").position.y = -73
+-	_prop("limb",138,160)
+-	_put("dial",294,92,-20)
+-	_prop("rig",383,143)
+-	_prop("boiler",534,143)
+-	_prop("dynamo",737,143)
+-	_prop("winch",798,102)
+-	_prop("barrel",1006,133)
+-	_prop("valve",930,133)
+-	_put("crane",477,56,-17)
+-	_put("tank",679,82,-34,Color("858599"))
++	_prop("limb",69,160)
++	_prop("rig",382,143)
++	_prop("boiler",511,143)
++	_prop("barrel",1002,133)
++	_put("tools",599,86,-20)
++	_put("dial",823,75,-34,Color("858599"))
++	_prop("crate",934,133)
+ 	_sprite(room.get_node("ExitDoor/Visual"),"freight",970,133,-11,Color.WHITE)
+ 	room.get_node("ExitDoor/Status").position.y = -68
+ 

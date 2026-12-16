@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://o2hcq0lijulf"]
+
+[ext_resource type="Texture2D" uid="uid://dun8dea4qnka7" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/saw_idle.png" id="1_1evwo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pwd4"]
+atlas = ExtResource("1_1evwo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5a5f"]
+atlas = ExtResource("1_1evwo")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abayc"]
+atlas = ExtResource("1_1evwo")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i838k"]
+atlas = ExtResource("1_1evwo")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ckhj"]
+atlas = ExtResource("1_1evwo")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwsrb"]
+atlas = ExtResource("1_1evwo")
+region = Rect2(160, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5pwd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5a5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abayc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i838k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ckhj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwsrb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 12.0
+}]

@@ -1,0 +1,616 @@
+[gd_scene format=3 uid="uid://e2dtg6w4u4k7"]
+
+[ext_resource type="SpriteFrames" uid="uid://q5h6c5f6xw83" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Generated/foozle_barrier.tres" id="barrier"]
+[ext_resource type="PackedScene" path="res://scenes/objects/trials/battery.tscn" id="cell"]
+[ext_resource type="Script" uid="uid://dttku6mhbm3rf" path="res://scenes/objects/trials/checkpoint.gd" id="checkpoint"]
+[ext_resource type="Script" uid="uid://bofwhh1t5c506" path="res://scenes/objects/trials/deck.gd" id="deck"]
+[ext_resource type="Texture2D" uid="uid://i524gj0tie6v" path="res://assets/office/door_panel.png" id="door"]
+[ext_resource type="Script" uid="uid://bdu4b11gt0e7c" path="res://scenes/objects/trials/patrol_drone.gd" id="drone"]
+[ext_resource type="Texture2D" uid="uid://nceb5nqostp0" path="res://assets/game_assets/tilesets/FREE DEMO industrial.png" id="industry"]
+[ext_resource type="Script" uid="uid://37qtfcmimrk2" path="res://scenes/objects/trials/spring_pad.gd" id="pad"]
+[ext_resource type="Texture2D" uid="uid://dclp3f1so3w8k" path="res://assets/trials/fitting_console.png" id="panel"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dnuq5kwg72djj" path="res://scenes/levels/world_1/trials/trial_level.gd" id="trial"]
+[ext_resource type="StyleBox" path="res://resources/themes/wall_plate.tres" id="wall_plate"]
+[ext_resource type="Texture2D" uid="uid://b8g7sn7jt1p55" path="res://assets/trials/workshop_wall.png" id="workshop_wall"]
+
+[sub_resource type="RectangleShape2D" id="Box224x40"]
+size = Vector2(224, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_CoilDeck"]
+size = Vector2(295, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_TestDeck"]
+size = Vector2(230, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_TestPerch"]
+size = Vector2(52, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_ReceivingDeck"]
+size = Vector2(106, 46)
+
+[sub_resource type="RectangleShape2D" id="Shape_ServiceGallery"]
+size = Vector2(125, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_ServiceSteps"]
+size = Vector2(52, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_TestBaffle"]
+size = Vector2(19, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_MaintenanceLedge"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_ClearanceHood"]
+size = Vector2(70, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_GaugeStep"]
+size = Vector2(38, 14)
+
+[sub_resource type="RectangleShape2D" id="Box16x380"]
+size = Vector2(16, 380)
+
+[sub_resource type="RectangleShape2D" id="Box22x32"]
+size = Vector2(22, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_ClearanceHint"]
+size = Vector2(48, 58)
+
+[sub_resource type="RectangleShape2D" id="Box74x58"]
+size = Vector2(74, 58)
+
+[sub_resource type="RectangleShape2D" id="Box80x58"]
+size = Vector2(80, 58)
+
+[sub_resource type="RectangleShape2D" id="Box160x58"]
+size = Vector2(160, 58)
+
+[sub_resource type="RectangleShape2D" id="Box54x42"]
+size = Vector2(54, 42)
+
+[sub_resource type="RectangleShape2D" id="Box32x64"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Box24x5"]
+size = Vector2(24, 5)
+
+[sub_resource type="RectangleShape2D" id="Box20x16"]
+size = Vector2(20, 16)
+
+[sub_resource type="RectangleShape2D" id="Box37x52"]
+size = Vector2(37, 52)
+
+[sub_resource type="StyleBoxFlat" id="HintPanel"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(0.082, 0.119, 0.131, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48, 0.32, 0.22, 1)
+
+[node name="PrototypeWorkshop" type="Node2D" unique_id=761280208]
+script = ExtResource("trial")
+arrival_hint = "Fit the prototype at the workbench."
+
+[node name="Surroundings" type="Node2D" parent="." unique_id=404486265]
+z_index = -5
+texture_filter = 1
+
+[node name="Interior" type="Sprite2D" parent="Surroundings" unique_id=1440921530]
+position = Vector2(0, -192)
+texture = ExtResource("workshop_wall")
+centered = false
+
+[node name="HoodTieLeft" type="Polygon2D" parent="Surroundings" unique_id=594698049]
+color = Color(0.31, 0.25, 0.22, 1)
+polygon = PackedVector2Array(134, 35, 139, 35, 139, 97, 134, 97)
+
+[node name="HoodTieRight" type="Polygon2D" parent="Surroundings" unique_id=862274067]
+color = Color(0.31, 0.25, 0.22, 1)
+polygon = PackedVector2Array(188, 35, 193, 35, 193, 97, 188, 97)
+
+[node name="Architecture" type="Node2D" parent="." unique_id=1053673330]
+
+[node name="EntryDeck" type="StaticBody2D" parent="Architecture" unique_id=16024100]
+position = Vector2(0, 160)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(224, 40)
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/EntryDeck" unique_id=654574125]
+position = Vector2(112, 20)
+shape = SubResource("Box224x40")
+
+[node name="CoilDeck" type="StaticBody2D" parent="Architecture" unique_id=1420465080]
+position = Vector2(289, 143)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(295, 40)
+mark_left_edge = true
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/CoilDeck" unique_id=57477611]
+position = Vector2(147.5, 20)
+shape = SubResource("Shape_CoilDeck")
+
+[node name="TestDeck" type="StaticBody2D" parent="Architecture" unique_id=2060065870]
+position = Vector2(654, 143)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(230, 40)
+mark_left_edge = true
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/TestDeck" unique_id=1705781958]
+position = Vector2(115, 20)
+shape = SubResource("Shape_TestDeck")
+
+[node name="TestPerch" type="StaticBody2D" parent="Architecture" unique_id=1126268767]
+position = Vector2(767, 102)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(52, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/TestPerch" unique_id=807132173]
+position = Vector2(26, 4)
+shape = SubResource("Shape_TestPerch")
+one_way_collision = true
+
+[node name="ReceivingDeck" type="StaticBody2D" parent="Architecture" unique_id=935271952]
+position = Vector2(918, 133)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(106, 46)
+mark_left_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/ReceivingDeck" unique_id=283075474]
+position = Vector2(53, 23)
+shape = SubResource("Shape_ReceivingDeck")
+
+[node name="ServiceGallery" type="StaticBody2D" parent="Architecture" unique_id=2027794730]
+position = Vector2(427, 57)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(125, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/ServiceGallery" unique_id=1512162484]
+position = Vector2(62.5, 4)
+shape = SubResource("Shape_ServiceGallery")
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="ServiceSteps" type="StaticBody2D" parent="Architecture" unique_id=1430054630]
+position = Vector2(558, 100)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(52, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/ServiceSteps" unique_id=1771603725]
+position = Vector2(26, 4)
+shape = SubResource("Shape_ServiceSteps")
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="TestBaffle" type="StaticBody2D" parent="Architecture" unique_id=2037725894]
+position = Vector2(679, 119)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(19, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/TestBaffle" unique_id=545386616]
+position = Vector2(9.5, 12)
+shape = SubResource("Shape_TestBaffle")
+
+[node name="MaintenanceLedge" type="StaticBody2D" parent="Architecture" unique_id=1715076879]
+position = Vector2(597, 172)
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(32, 8)
+mark_right_edge = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/MaintenanceLedge" unique_id=935512164]
+position = Vector2(16, 4)
+shape = SubResource("Shape_MaintenanceLedge")
+one_way_collision = true
+one_way_collision_margin = 2.0
+
+[node name="ClearanceHood" type="StaticBody2D" parent="Architecture" unique_id=713337619]
+position = Vector2(128, 92)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(70, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/ClearanceHood" unique_id=2107358323]
+position = Vector2(35, 7)
+shape = SubResource("Shape_ClearanceHood")
+
+[node name="GaugeStep" type="StaticBody2D" parent="Architecture" unique_id=405318553]
+position = Vector2(149, 146)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(38, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/GaugeStep" unique_id=557968506]
+position = Vector2(19, 7)
+shape = SubResource("Shape_GaugeStep")
+
+[node name="LeftBulkhead" type="StaticBody2D" parent="Architecture" unique_id=291190347]
+position = Vector2(-16, -180)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(16, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/LeftBulkhead" unique_id=1694261429]
+position = Vector2(8, 190)
+shape = SubResource("Box16x380")
+
+[node name="RightBulkhead" type="StaticBody2D" parent="Architecture" unique_id=1936327451]
+position = Vector2(1024, -180)
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("deck")
+size = Vector2(16, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Architecture/RightBulkhead" unique_id=1700646758]
+position = Vector2(8, 190)
+shape = SubResource("Box16x380")
+
+[node name="Scenery" type="Node2D" parent="." unique_id=1165637758]
+z_index = -1
+
+[node name="Crates" type="Sprite2D" parent="Scenery" unique_id=106702413]
+modulate = Color(0.73725, 0.58431, 0.48627, 1)
+position = Vector2(197, 146)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("industry")
+region_enabled = true
+region_rect = Rect2(0, 160, 32, 32)
+
+[node name="RoomSign" type="Label" parent="Scenery" unique_id=1940144030]
+texture_filter = 1
+offset_left = 72.0
+offset_top = 11.0
+offset_right = 334.0
+offset_bottom = 47.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "FABRICATION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GapSign" type="Label" parent="Scenery" unique_id=1077327600]
+texture_filter = 1
+offset_left = 239.0
+offset_top = 95.0
+offset_right = 341.0
+offset_bottom = 127.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "LOADING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GallerySign" type="Label" parent="Scenery" unique_id=1124420304]
+texture_filter = 1
+offset_left = 441.0
+offset_top = -24.0
+offset_right = 644.0
+offset_bottom = 11.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "SERVICE GANTRY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArenaSign" type="Label" parent="Scenery" unique_id=296039557]
+texture_filter = 1
+offset_left = 744.0
+offset_top = 70.0
+offset_right = 910.0
+offset_bottom = 106.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "TEST BAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=896661623]
+z_index = 1
+
+[node name="GapApproach" type="Area2D" parent="Checkpoints" unique_id=481402861]
+position = Vector2(209, 160)
+collision_layer = 0
+monitorable = false
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/GapApproach" unique_id=330770375]
+position = Vector2(0, -13)
+shape = SubResource("Box22x32")
+
+[node name="ReturnPoint" type="Marker2D" parent="Checkpoints/GapApproach" unique_id=18180842]
+position = Vector2(0, -10)
+
+[node name="Relay" type="Area2D" parent="Checkpoints" unique_id=1957495386]
+position = Vector2(341, 143)
+collision_layer = 0
+monitorable = false
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Relay" unique_id=861467494]
+position = Vector2(0, -13)
+shape = SubResource("Box22x32")
+
+[node name="ReturnPoint" type="Marker2D" parent="Checkpoints/Relay" unique_id=682197138]
+position = Vector2(0, -10)
+
+[node name="TestBay" type="Area2D" parent="Checkpoints" unique_id=1656052470]
+position = Vector2(717, 143)
+collision_layer = 0
+monitorable = false
+script = ExtResource("checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/TestBay" unique_id=1183482019]
+position = Vector2(0, -13)
+shape = SubResource("Box22x32")
+
+[node name="ReturnPoint" type="Marker2D" parent="Checkpoints/TestBay" unique_id=1958328732]
+position = Vector2(0, -10)
+
+[node name="PulsePlates" type="Node2D" parent="." unique_id=2015956790]
+z_index = 1
+
+[node name="Cells" type="Node2D" parent="." unique_id=1416114667]
+z_index = 1
+
+[node name="Cell1" parent="Cells" unique_id=2129917555 instance=ExtResource("cell")]
+position = Vector2(170, 135)
+metadata/recovery_hint = "The missing cell is on the low step by the fitting bench."
+
+[node name="Cell2" parent="Cells" unique_id=549906958 instance=ExtResource("cell")]
+position = Vector2(318, 132)
+metadata/recovery_hint = "Check the receiving deck just across the first gap."
+
+[node name="Cell3" parent="Cells" unique_id=6078218 instance=ExtResource("cell")]
+position = Vector2(505, 46)
+metadata/recovery_hint = "Backtrack to the coil and steer right to reach the upper gallery."
+
+[node name="Hints" type="Node2D" parent="." unique_id=329391018]
+
+[node name="Clearance" type="Area2D" parent="Hints" unique_id=992804503]
+position = Vector2(154, 160)
+collision_layer = 0
+monitorable = false
+metadata/hint = "Tap {jump} to take the step under the low hood."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hints/Clearance" unique_id=1727269206]
+position = Vector2(0, -25)
+shape = SubResource("Shape_ClearanceHint")
+
+[node name="Gap" type="Area2D" parent="Hints" unique_id=1828826140]
+position = Vector2(223, 160)
+collision_layer = 0
+monitorable = false
+metadata/hint = "Hold {jump} across the high dock. {run} gives you more reach."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hints/Gap" unique_id=119244363]
+position = Vector2(0, -25)
+shape = SubResource("Box74x58")
+
+[node name="Coil" type="Area2D" parent="Hints" unique_id=1113445991]
+position = Vector2(455, 143)
+collision_layer = 0
+monitorable = false
+metadata/hint = "Take the coil up. Steer into the lit edge of the service gantry."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hints/Coil" unique_id=1203447370]
+position = Vector2(0, -25)
+shape = SubResource("Box80x58")
+
+[node name="TestGap" type="Area2D" parent="Hints" unique_id=574204427]
+position = Vector2(580, 143)
+collision_layer = 0
+monitorable = false
+metadata/hint = "Cross from the upper step, or use {down} and jump from the lower ledge."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hints/TestGap" unique_id=2065069562]
+position = Vector2(0, -25)
+shape = SubResource("Box74x58")
+
+[node name="Drone" type="Area2D" parent="Hints" unique_id=1017540361]
+position = Vector2(767, 143)
+collision_layer = 0
+monitorable = false
+metadata/hint = "Amber shows the charge direction. Jump over it or strike as the drone gets close."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hints/Drone" unique_id=667023632]
+position = Vector2(0, -25)
+shape = SubResource("Box160x58")
+
+[node name="Workbench" type="Area2D" parent="." unique_id=1913124470]
+position = Vector2(106, 160)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Workbench" unique_id=1227202179]
+position = Vector2(0, -12)
+shape = SubResource("Box54x42")
+
+[node name="Panel" type="Sprite2D" parent="Workbench" unique_id=986270148]
+texture_filter = 1
+position = Vector2(0, -18)
+texture = ExtResource("panel")
+
+[node name="Status" type="Label" parent="Workbench" unique_id=547882278]
+texture_filter = 1
+offset_left = -60.0
+offset_top = -52.0
+offset_right = 180.0
+offset_bottom = -18.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "PROTOTYPE BENCH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AccessBarrier" type="AnimatableBody2D" parent="." unique_id=1855575552]
+position = Vector2(216, 160)
+collision_layer = 256
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AccessBarrier" unique_id=1162378097]
+position = Vector2(0, -32)
+shape = SubResource("Box32x64")
+
+[node name="Visual" type="AnimatedSprite2D" parent="AccessBarrier" unique_id=1323254647]
+position = Vector2(0, -32)
+sprite_frames = ExtResource("barrier")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="LiftCoil" type="Area2D" parent="." unique_id=476305059]
+z_index = 1
+position = Vector2(455, 143)
+collision_layer = 0
+monitorable = false
+script = ExtResource("pad")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LiftCoil" unique_id=1775243011]
+position = Vector2(0, -3)
+shape = SubResource("Box24x5")
+
+[node name="LiftLabel" type="Label" parent="." unique_id=2003366549]
+texture_filter = 1
+offset_left = 422.0
+offset_top = 99.0
+offset_right = 534.0
+offset_bottom = 132.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "LIFT COIL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TestDrone" type="Area2D" parent="." unique_id=367445625]
+z_index = 1
+position = Vector2(799, 132)
+script = ExtResource("drone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestDrone" unique_id=1950393294]
+position = Vector2(0, -3)
+shape = SubResource("Box20x16")
+
+[node name="ExitDoor" type="Area2D" parent="." unique_id=2085148444]
+position = Vector2(970, 133)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=970211609]
+position = Vector2(0, -19)
+shape = SubResource("Box37x52")
+
+[node name="Visual" type="Sprite2D" parent="ExitDoor" unique_id=1632511347]
+position = Vector2(0, -25)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("door")
+
+[node name="Status" type="Label" parent="ExitDoor" unique_id=858380787]
+texture_filter = 1
+offset_left = -36.0
+offset_top = -66.0
+offset_right = 108.0
+offset_bottom = -32.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.94118, 0.82745, 0.63137, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.1, 0.9)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("wall_plate")
+text = "EXIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=582202258]
+position = Vector2(48, 151)
+
+[node name="Player" parent="." unique_id=1794048423 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(48, 151)
+fall_limit_y = 700.0
+story_limited = true
+
+[node name="RoomUI" type="CanvasLayer" parent="." unique_id=814980571]
+layer = 9
+
+[node name="Flash" type="ColorRect" parent="RoomUI" unique_id=1278359618]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.74, 0.16, 0.19, 0)
+
+[node name="Bottom" type="PanelContainer" parent="RoomUI" unique_id=778464482]
+anchors_preset = -1
+anchor_left = 0.24
+anchor_top = 1.0
+anchor_right = 0.76
+anchor_bottom = 1.0
+offset_top = -86.0
+offset_bottom = -26.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("HintPanel")
+
+[node name="Hint" type="Label" parent="RoomUI/Bottom" unique_id=502359707]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FallbackHUD" type="Label" parent="RoomUI" unique_id=532059893]
+offset_left = 18.0
+offset_top = 14.0
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 26

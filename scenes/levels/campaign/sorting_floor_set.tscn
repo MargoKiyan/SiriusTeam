@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dk6p6xqppp8b6"]
+
+[ext_resource type="Texture2D" uid="uid://dcijawj3a2j28" path="res://assets/campaign/architecture/foundry_oven.png" id="foundry_oven"]
+[ext_resource type="Texture2D" uid="uid://djncqljgiv2kd" path="res://assets/campaign/architecture/foundry_panels.png" id="foundry_panels"]
+[ext_resource type="Texture2D" uid="uid://4pcl1squinmp" path="res://assets/campaign/architecture/sorting_chute.png" id="sorting_chute"]
+
+[node name="SortingFloorDressing" type="Node2D" unique_id=1287021232]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=896349710]
+position = Vector2(0, -165)
+texture = ExtResource("foundry_panels")
+centered = false
+
+[node name="InspectionHopper" type="Sprite2D" parent="." unique_id=1720247254]
+position = Vector2(264, -51)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("sorting_chute")
+centered = false
+
+[node name="IsolationShutterHousing" type="Sprite2D" parent="." unique_id=193190844]
+position = Vector2(303, -51)
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("sorting_chute")
+centered = false
+
+[node name="ReceiverFoundry" type="Sprite2D" parent="." unique_id=1134829991]
+position = Vector2(619, -46)
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("foundry_oven")
+centered = false

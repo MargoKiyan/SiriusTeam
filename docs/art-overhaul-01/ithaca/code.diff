@@ -1,0 +1,52 @@
+--- a/autoload/global.gd
++++ b/autoload/global.gd
+@@ -44,11 +44,6 @@
+ 	for source in messages:
+ 		uk.add_message(source, messages[source])
+ 	TranslationServer.add_translation(uk)
+-	var theme := preload("res://resources/themes/game_theme.tres")
+-	var cyrillic := FontVariation.new()
+-	cyrillic.base_font = load("res://assets/interface/tiny5/Tiny5-Regular.ttf")
+-	cyrillic.variation_transform = Transform2D.IDENTITY.scaled(Vector2(0.85, 0.85))
+-	theme.default_font.fallbacks = [cyrillic]
+ 	var config := ConfigFile.new()
+ 	config.load("user://menu_settings.cfg")
+ 	set_language(config.get_value("interface", "language", "en"), false)
+--- a/autoload/uk.gd
++++ b/autoload/uk.gd
+@@ -1,6 +1,10 @@
+ extends RefCounted
+ 
+ const MESSAGES := {
++	"Marharyta Kyian": "Маргарита Киян",
++	"Artemii Vyhovskyi": "Артемій Виговський",
++	"Vladyslav Kolchanov": "Владислав Колчанов",
++	"Maksym Stetyi": "Максим Стетий",
+ 	"Down": "Переможено",
+ 	"The story save is damaged.": "Файл збереження пошкоджено.",
+ 	"This story save uses an unsupported version.": "Ця версія збереження не підтримується.",
+@@ -230,10 +234,10 @@
+ 	"ANCHOR  [%s]": "ЗАЧІП  [%s]",
+ 	"End of Chapter 01": "Кінець розділу 01",
+ 	"The last broadcast of Dr Morgan": "Остання передача доктора Моргана",
+-	"Game design & production    /    Maksym Stetyi": "Геймдизайн і виробництво    /    Maksym Stetyi",
+-	"Creative direction    /    Vladyslav Kolchanov": "Творче керівництво    /    Vladyslav Kolchanov",
+-	"Art direction & story    /    Artemii Vyhovskyi": "Художнє керівництво й сюжет    /    Artemii Vyhovskyi",
+-	"Sound, pixel art & macOS testing    /    Marharyta Kyian": "Звук, піксельна графіка й тести macOS    /    Marharyta Kyian",
++	"Game design & production    /    Maksym Stetyi": "Геймдизайн і виробництво    /    Максим Стетий",
++	"Creative direction    /    Vladyslav Kolchanov": "Творче керівництво    /    Владислав Колчанов",
++	"Art direction & story    /    Artemii Vyhovskyi": "Художнє керівництво й сюжет    /    Артемій Виговський",
++	"Sound, pixel art & macOS testing    /    Marharyta Kyian": "Звук, піксельна графіка й тести macOS    /    Маргарита Киян",
+ 	"Play again": "Зіграти ще раз",
+ 	"Main menu": "Головне меню",
+ 	"Technology.   Power.   Control.": "Технології.   Влада.   Контроль.",
+--- a/resources/themes/game_theme.tres
++++ b/resources/themes/game_theme.tres
+@@ -1,6 +1,6 @@
+ [gd_resource type="Theme" format=3 uid="uid://pght2fcl5j61"]
+ 
+-[ext_resource type="FontFile" uid="uid://delannm8waoir" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/fonts/originals/jersey10/Jersey10-Regular.ttf" id="font"]
++[ext_resource type="FontFile" uid="uid://dgvi6bbn1fhkn" path="res://assets/interface/ithaca/Ithaca.ttf" id="font"]
+ [ext_resource type="Texture2D" uid="uid://dxvxibhu40sna" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_normal.png" id="knob"]
+ [ext_resource type="Texture2D" uid="uid://vxgo2ncp2827" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_disabled.png" id="knob_disabled"]
+ [ext_resource type="Texture2D" uid="uid://bfma2smyplo27" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_hover.png" id="knob_hover"]

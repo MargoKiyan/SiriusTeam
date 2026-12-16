@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://0nyxj6rb08sc"]
+
+[ext_resource type="Texture2D" uid="uid://b77gyw0pb7g38" path="res://assets/sprites/door.png" id="1_1rud4"]
+[ext_resource type="Script" uid="uid://b7gt6py4no3d" path="res://scenes/levels/area_exit.gd" id="1_bxiww"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bpjbn"]
+radius = 14.0
+
+[node name="AreaExit" type="Area2D" unique_id=660179769 groups=["area_exits"]]
+collision_layer = 65536
+script = ExtResource("1_bxiww")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2069797408]
+z_index = -10
+texture = ExtResource("1_1rud4")
+region_enabled = true
+region_rect = Rect2(22, 0, 22, 22)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=497710533]
+shape = SubResource("CircleShape2D_bpjbn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

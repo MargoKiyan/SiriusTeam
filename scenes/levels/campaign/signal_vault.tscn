@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bcx7w787grm32"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/signal_vault_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=1015946940]
+script = ExtResource("room")
+title = "5 / SIGNAL VAULT"
+lesson = "Short hop past the low header. Take the two anchors across the broken vault."
+line = "The radio is still on. The evacuation signal never went out."
+theme_id = 4
+bounds = Rect2(0, -172, 801, 473)
+kill_y = 239
+decks = Array[Rect2]([Rect2(0, 155, 147, 36), Rect2(178, 128, 144, 33), Rect2(590, 104, 211, 31)])
+overhangs = Array[Rect2]([Rect2(25, 83, 127, 12)])
+return_shelves = Array[Rect2]([Rect2(405, 181, 52, 8), Rect2(515, 179, 50, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(213, 128)])
+anchors = Array[Vector2]([Vector2(397, -1), Vector2(515, -26)])
+door_at = Vector2(753, 104)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=513688649]
+position = Vector2(49, 146)
+
+[node name="Player" parent="." unique_id=1873520038 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(49, 146)
+fall_limit_y = 389

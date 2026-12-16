@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cyvu7v3ty0f8v"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/counterweight_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=1891159383]
+script = ExtResource("room")
+title = "2 / COUNTERWEIGHT"
+lesson = "Let the cable pull before you steer past the ring."
+lesson_zones = Dictionary[Rect2, String]({
+Rect2(29, 124, 120, 114): "Wait for the platform lamps to turn green, then step onto the carrier.",
+Rect2(244, 48, 92, 96): "Cross the live strip on green, then jump and hold {charge} for the inspection shelf.",
+Rect2(367, -8, 87, 106): "Catch the higher ring when it lights up. Let the rise carry you toward the dry lip."
+})
+line = "The counterweight still runs. The stairs above it are gone."
+theme_id = 1
+bounds = Rect2(0, -225, 810, 555)
+kill_y = 294
+decks = Array[Rect2]([Rect2(0, 204, 133, 34), Rect2(224, 129, 96, 34), Rect2(363, 84, 69, 27), Rect2(537, 24, 79, 31), Rect2(669, -15, 141, 37)])
+ledges = Array[Rect2]([Rect2(267, 185, 57, 8), Rect2(437, 143, 49, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(251, 129), Vector2(395, 84), Vector2(554, 24)])
+anchors = Array[Vector2]([Vector2(315, -5), Vector2(481, -69)])
+pulses = Array[Vector3]([Vector3(274, 129, 28), Vector3(572, 24, 25)])
+lifts = Array[Vector4]([Vector4(121, 203, 179, 128)])
+door_at = Vector2(758, -15)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=701107047]
+position = Vector2(45, 196)
+
+[node name="Player" parent="." unique_id=1852329146 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(45, 196)
+fall_limit_y = 440

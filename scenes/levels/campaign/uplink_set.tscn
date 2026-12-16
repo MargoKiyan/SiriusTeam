@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://div3l7bn5k7mq"]
+
+[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+
+[node name="UplinkDressing" type="Node2D" unique_id=1027638653]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=323521701]
+position = Vector2(0, -254)
+texture = ExtResource("relay_masonry")
+centered = false
+
+[node name="DistributionCabinet" type="Sprite2D" parent="." unique_id=868315593]
+position = Vector2(189, -75)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("relay_insulator")
+centered = false
+
+[node name="DistributionOne" type="Sprite2D" parent="." unique_id=1610399987]
+position = Vector2(577, -81)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("relay_insulator")
+centered = false
+
+[node name="DistributionTwo" type="Sprite2D" parent="." unique_id=310025791]
+position = Vector2(880, -57)
+scale = Vector2(0.93, 0.93)
+texture = ExtResource("relay_insulator")
+centered = false
+
+[node name="BeaconPowerBank" type="Sprite2D" parent="." unique_id=1857218242]
+position = Vector2(1031, -92)
+scale = Vector2(1.23, 1.23)
+texture = ExtResource("relay_insulator")
+centered = false

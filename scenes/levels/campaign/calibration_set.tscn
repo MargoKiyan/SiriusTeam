@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c2nn2cecogqf7"]
+
+[ext_resource type="Texture2D" uid="uid://dueshabeppv8e" path="res://assets/campaign/architecture/load_frame_wall.png" id="load_frame_wall"]
+[ext_resource type="Texture2D" uid="uid://br4aa3t64n00r" path="res://assets/campaign/architecture/load_jig.png" id="load_jig"]
+[ext_resource type="Texture2D" uid="uid://dmitolofim4pl" path="res://assets/campaign/architecture/service_board.png" id="service_board"]
+
+[node name="CalibrationDressing" type="Node2D" unique_id=739934564]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=1145216363]
+position = Vector2(0, -140)
+scale = Vector2(1.09, 1)
+texture = ExtResource("load_frame_wall")
+centered = false
+
+[node name="ToolRack" type="Sprite2D" parent="." unique_id=1714083605]
+position = Vector2(37, 41)
+texture = ExtResource("service_board")
+centered = false
+
+[node name="PressureGauge" type="Sprite2D" parent="." unique_id=2108631789]
+position = Vector2(262, -38)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("load_jig")
+centered = false
+
+[node name="ReceiverControls" type="Sprite2D" parent="." unique_id=1230646138]
+position = Vector2(548, -2)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("service_board")
+centered = false

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bahenigw3quk"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campaign/test_bay_set.tscn" id="dressing"]
+[ext_resource type="PackedScene" uid="uid://ddmt8c7maqsqr" path="res://scenes/entities/player/player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://dscmooevm2787" path="res://scenes/levels/campaign/route_room.gd" id="room"]
+
+[node name="RouteRoom" type="Node2D" unique_id=1611417874]
+script = ExtResource("room")
+title = "1 / FIELD TEST"
+lesson = "Jump to a perch when a drone lines up its charge. Drop and strike [{attack}] or dash [{dash}] when its core opens."
+lesson_zones = Dictionary[Rect2, String]({
+Rect2(378, 60, 182, 74): "The second drone turns for another pass. Wait on an upper ledge for the open core."
+})
+line = "Assistant: The company reassigned our clinic units to security."
+bounds = Rect2(0, -129, 744, 450)
+kill_y = 230
+decks = Array[Rect2]([Rect2(0, 146, 137, 37), Rect2(174, 146, 159, 37), Rect2(373, 128, 187, 42), Rect2(592, 140, 152, 33)])
+ledges = Array[Rect2]([Rect2(214, 104, 47, 8), Rect2(335, 174, 36, 8), Rect2(432, 83, 63, 8), Rect2(512, 94, 40, 8)])
+set_dressing = ExtResource("dressing")
+checkpoints = Array[Vector2]([Vector2(190, 146), Vector2(391, 128)])
+drones = Array[Vector4]([Vector4(260, 135, 45, 54), Vector4(492, 117, 64, 53)])
+guarded_drones = true
+door_at = Vector2(685, 140)
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1288910082]
+position = Vector2(40, 137)
+
+[node name="Player" parent="." unique_id=1478428742 instance=ExtResource("player")]
+z_index = 3
+position = Vector2(40, 137)
+fall_limit_y = 380

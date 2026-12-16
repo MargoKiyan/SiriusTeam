@@ -1,0 +1,115 @@
+[gd_resource type="Theme" format=3 uid="uid://pght2fcl5j61"]
+
+[ext_resource type="FontFile" uid="uid://dgvi6bbn1fhkn" path="res://assets/interface/ithaca/Ithaca.ttf" id="font"]
+[ext_resource type="Texture2D" uid="uid://dxvxibhu40sna" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_normal.png" id="knob"]
+[ext_resource type="Texture2D" uid="uid://vxgo2ncp2827" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_disabled.png" id="knob_disabled"]
+[ext_resource type="Texture2D" uid="uid://bfma2smyplo27" path="res://assets/game_assets/ui/gothic-manor-pixel-ui-kit-ravenhollow-lite-v1.0/1x/inputs/slider_knob_round_hover.png" id="knob_hover"]
+[ext_resource type="Texture2D" uid="uid://b1rah0vltf2xp" path="res://assets/interface/instrument_frame.png" id="panel"]
+
+[sub_resource type="StyleBoxFlat" id="Disabled"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.12, 0.154, 0.161, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.21, 0.27, 0.27, 1)
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.96, 0.68, 0.39, 1)
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.15, 0.25, 0.31, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.51, 0.45, 1)
+
+[sub_resource type="StyleBoxFlat" id="Normal"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.072, 0.116, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.34, 0.32, 0.31, 1)
+
+[sub_resource type="StyleBoxFlat" id="Pressed"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.247, 0.309, 0.28, 1)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.63, 0.55, 0.38, 1)
+
+[sub_resource type="StyleBoxFlat" id="Fill"]
+bg_color = Color(0.23, 0.64, 0.72, 1)
+border_width_top = 2
+border_color = Color(0.74, 0.81, 0.64, 1)
+
+[sub_resource type="StyleBoxFlat" id="Track"]
+bg_color = Color(0.089, 0.126, 0.137, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.38, 0.36, 1)
+
+[sub_resource type="StyleBoxTexture" id="Panel"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+texture = ExtResource("panel")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 24
+Button/colors/font_color = Color(0.91, 0.91, 0.82, 1)
+Button/colors/font_disabled_color = Color(0.53, 0.6, 0.56, 1)
+Button/colors/font_hover_color = Color(1, 0.95, 0.8, 1)
+Button/font_sizes/font_size = 26
+Button/styles/disabled = SubResource("Disabled")
+Button/styles/focus = SubResource("Focus")
+Button/styles/hover = SubResource("Hover")
+Button/styles/normal = SubResource("Normal")
+Button/styles/pressed = SubResource("Pressed")
+HSlider/icons/grabber = ExtResource("knob")
+HSlider/icons/grabber_disabled = ExtResource("knob_disabled")
+HSlider/icons/grabber_highlight = ExtResource("knob_hover")
+HSlider/styles/grabber_area = SubResource("Fill")
+HSlider/styles/grabber_area_highlight = SubResource("Fill")
+HSlider/styles/slider = SubResource("Track")
+Label/colors/font_color = Color(0.91, 0.91, 0.82, 1)
+PanelContainer/styles/panel = SubResource("Panel")
+ProgressBar/styles/background = SubResource("Track")
+ProgressBar/styles/fill = SubResource("Fill")

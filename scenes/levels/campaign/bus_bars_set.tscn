@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cql1mb683v563"]
+
+[ext_resource type="Texture2D" uid="uid://cnlybro311iyp" path="res://assets/campaign/architecture/bus_transformer.png" id="bus_transformer"]
+[ext_resource type="Texture2D" uid="uid://d3ijxiatftvsq" path="res://assets/campaign/architecture/shaft_recess.png" id="shaft_recess"]
+[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+
+[node name="BusBarsDressing" type="Node2D" unique_id=1094881731]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=20464277]
+position = Vector2(0, -229)
+texture = ExtResource("shaft_recess")
+centered = false
+
+[node name="FeedTransformers" type="Sprite2D" parent="." unique_id=630226874]
+position = Vector2(289, -48)
+scale = Vector2(0.89, 0.89)
+texture = ExtResource("bus_transformer")
+centered = false
+
+[node name="MainInsulators" type="Sprite2D" parent="." unique_id=557687772]
+position = Vector2(634, -38)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("bus_transformer")
+centered = false
+
+[node name="ReceiverDrum" type="Sprite2D" parent="." unique_id=826162749]
+position = Vector2(878, -97)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("winch")
+centered = false

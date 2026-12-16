@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bdddecbba4lpu"]
+
+[ext_resource type="Texture2D" uid="uid://ds5a8b5rsdpsc" path="res://assets/campaign/architecture/relay_insulator.png" id="relay_insulator"]
+[ext_resource type="Texture2D" uid="uid://c0pprmna37hh5" path="res://assets/campaign/architecture/relay_masonry.png" id="relay_masonry"]
+[ext_resource type="Texture2D" uid="uid://ct0jww754dfqp" path="res://assets/campaign/architecture/winch.png" id="winch"]
+
+[node name="CrownChannelDressing" type="Node2D" unique_id=1766604508]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=1697503943]
+position = Vector2(0, -252)
+texture = ExtResource("relay_masonry")
+centered = false
+
+[node name="CrownSeal" type="Sprite2D" parent="." unique_id=219571608]
+position = Vector2(216, -151)
+texture = ExtResource("relay_insulator")
+centered = false
+
+[node name="CrownHoist" type="Sprite2D" parent="." unique_id=2000446243]
+position = Vector2(325, -177)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("winch")
+centered = false
+
+[node name="ReceivingInsulator" type="Sprite2D" parent="." unique_id=292429796]
+position = Vector2(588, -124)
+scale = Vector2(1.13, 1.13)
+texture = ExtResource("relay_insulator")
+centered = false

@@ -1,0 +1,81 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cs3o5cbwxnfhi"]
+
+[ext_resource type="Texture2D" uid="uid://j0xl4d7x70pf" path="res://assets/game_assets/tilesets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Traps/laser_spikes_idle.png" id="1_xmwh8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gna0u"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgw3l"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mkx2"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhd54"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdkph"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdb6w"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ladwl"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbyy5"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad2yg"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kinh3"]
+atlas = ExtResource("1_xmwh8")
+region = Rect2(288, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gna0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgw3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mkx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhd54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdkph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdb6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ladwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbyy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ad2yg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kinh3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 12.0
+}]

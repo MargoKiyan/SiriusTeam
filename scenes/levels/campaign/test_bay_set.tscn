@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cjobncajtbwf"]
+
+[ext_resource type="Texture2D" uid="uid://dueshabeppv8e" path="res://assets/campaign/architecture/load_frame_wall.png" id="load_frame_wall"]
+[ext_resource type="Texture2D" uid="uid://djsr4u47661wr" path="res://assets/campaign/architecture/observation_panel.png" id="observation_panel"]
+[ext_resource type="Texture2D" uid="uid://dmitolofim4pl" path="res://assets/campaign/architecture/service_board.png" id="service_board"]
+
+[node name="TestBayDressing" type="Node2D" unique_id=804935565]
+z_index = -7
+texture_filter = 1
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=1871618129]
+position = Vector2(0, -138)
+scale = Vector2(0.89, 1)
+texture = ExtResource("load_frame_wall")
+centered = false
+
+[node name="LowerObservationWindow" type="Sprite2D" parent="." unique_id=1754984705]
+position = Vector2(182, 9)
+texture = ExtResource("observation_panel")
+centered = false
+
+[node name="RaisedObservationWindow" type="Sprite2D" parent="." unique_id=1119634948]
+position = Vector2(380, -12)
+texture = ExtResource("observation_panel")
+centered = false
+
+[node name="Intercom" type="Sprite2D" parent="." unique_id=686625165]
+position = Vector2(626, 38)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("service_board")
+centered = false
